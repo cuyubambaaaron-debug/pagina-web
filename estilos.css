@@ -1,0 +1,774 @@
+/* Psyches AI · Atlas Clínico Interactivo (psychesai.com)
+   Tipografía oficial: Figtree + JetBrains Mono (códigos CIE-10 / DSM-5-TR).
+   Estilo de la casa: tarjetas limpias con sombra suave y acento izquierdo/inferior, sin bordes cerrados de 4 lados. */
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-2: #edf2f9;
+  --ink: #131e2e;
+  --ink-2: #334155;
+  --muted: #64748b;
+  --blue: #0073ea;
+  --blue-dark: #0056b3;
+  --blue-soft: #e6f1fe;
+  --green: #0ea574;
+  --green-soft: #e6f8f2;
+  --amber: #d97706;
+  --amber-soft: #fef3c7;
+  --red: #e11d48;
+  --dark-1: #091322;
+  --dark-2: #101f36;
+  --shadow: 0 2px 6px rgba(15, 23, 42, 0.04), 0 12px 28px rgba(15, 23, 42, 0.06);
+  --shadow-hover: 0 8px 18px rgba(0, 115, 234, 0.10), 0 18px 36px rgba(15, 23, 42, 0.09);
+  --radius: 18px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 16px/1.55 "Figtree", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button, input { font: inherit; }
+
+.wrap { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+/* ---------- Barra superior ---------- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.06);
+}
+.topbar-in {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 68px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+.brand em { font-style: normal; color: var(--blue); }
+.brand-tag {
+  font: 600 11px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--blue-soft);
+  color: var(--blue);
+  padding: 5px 9px;
+  border-radius: 99px;
+}
+.topnav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 12px;
+}
+.topnav a {
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink-2);
+  transition: background 0.15s, color 0.15s;
+}
+.topnav a:hover { background: var(--surface-2); color: var(--blue); }
+.topbar-cta {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  font-size: 14.5px;
+  padding: 10px 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 115, 234, 0.25);
+  transition: transform 0.15s, background 0.15s;
+}
+.topbar-cta:hover { background: var(--blue-dark); transform: translateY(-1px); }
+.topbar-cta small {
+  font: 600 11px/1 "JetBrains Mono", monospace;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 3px 7px;
+  border-radius: 99px;
+}
+
+/* ---------- Hero directo ---------- */
+.hero {
+  padding: 46px 0 28px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  align-items: stretch;
+}
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 12px/1 "JetBrains Mono", monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--blue);
+  background: var(--blue-soft);
+  padding: 7px 12px;
+  border-radius: 99px;
+}
+.hero h1 {
+  font-size: clamp(32px, 4.3vw, 54px);
+  line-height: 1.06;
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  margin: 16px 0 14px;
+}
+.hero h1 span { color: var(--blue); }
+.hero-sub {
+  font-size: 18px;
+  color: var(--ink-2);
+  max-width: 58ch;
+  margin: 0 0 22px;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.hpill {
+  background: var(--surface);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--blue);
+}
+
+/* Tarjeta lateral destacada hacia Psyches Studio */
+.studio-hero-card {
+  background: var(--dark-1);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 24px 26px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--blue);
+  border-bottom: 5px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.sh-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sh-badge {
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #7cc4ff;
+  background: rgba(0, 115, 234, 0.24);
+  padding: 6px 10px;
+  border-radius: 99px;
+}
+.sh-price {
+  font-weight: 900;
+  font-size: 22px;
+  color: #fff;
+  white-space: nowrap;
+}
+.sh-price small { font-weight: 600; font-size: 13px; color: #94a3b8; }
+.studio-hero-card h2 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  font-weight: 800;
+}
+.studio-hero-card p {
+  margin: 0;
+  font-size: 14.5px;
+  color: #cbd5e1;
+}
+.sh-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.sh-list span::before {
+  content: "✓ ";
+  color: #34d399;
+  font-weight: 900;
+}
+.sh-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--blue);
+  color: #fff;
+  font-weight: 800;
+  padding: 12px 18px;
+  border-radius: 12px;
+  text-align: center;
+  transition: background 0.15s, transform 0.15s;
+}
+.sh-btn:hover { background: #1d86ff; transform: translateY(-1px); }
+
+/* ---------- Controles de filtro y búsqueda ---------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 12px 0 22px;
+}
+.search-box {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--surface);
+  padding: 11px 16px;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border-left: 4px solid var(--blue);
+}
+.search-box svg { width: 18px; height: 18px; color: var(--muted); flex-shrink: 0; }
+.search-box input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15.5px;
+  font-weight: 600;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.fbtn {
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink-2);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 9px 14px;
+  border-radius: 11px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.fbtn:hover { background: #dfe8f5; }
+.fbtn.on { background: var(--blue); color: #fff; }
+
+/* ---------- Grilla de Cards de Trastornos ---------- */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+  gap: 18px;
+}
+.dcard {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--blue);
+  border-bottom: 4px solid var(--blue);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.dcard:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-hover);
+}
+.dcard-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.fcode {
+  font: 700 13px/1 "JetBrains Mono", monospace;
+  background: var(--blue-soft);
+  color: var(--blue);
+  padding: 6px 10px;
+  border-radius: 8px;
+}
+.dgroup {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.dcard h3 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.22;
+  font-weight: 800;
+  color: var(--ink);
+}
+.dcard p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--ink-2);
+  line-height: 1.45;
+  flex: 1;
+}
+.dcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--green-soft);
+  color: var(--green);
+  padding: 5px 10px;
+  border-radius: 99px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.live-pill i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  display: inline-block;
+}
+.dcard-open { color: var(--blue); font-weight: 800; }
+
+/* ---------- Banner publicitario horizontal (Studio CRM) ---------- */
+.ad-banner {
+  margin: 34px 0;
+  background: var(--surface);
+  border-radius: 20px;
+  padding: 24px 28px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--blue);
+  border-bottom: 5px solid var(--blue);
+  display: grid;
+  grid-template-columns: 1.4fr 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+.ad-kicker {
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--blue);
+}
+.ad-banner h3 { margin: 6px 0; font-size: 23px; font-weight: 900; }
+.ad-banner p { margin: 0; color: var(--ink-2); font-size: 15px; }
+.ad-feats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px 14px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ad-feats span::before { content: "● "; color: var(--blue); }
+
+/* ---------- Secciones Terapias y Fase 2 Cerebro 3D ---------- */
+.sec { padding: 42px 0 24px; }
+.sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+.sec-head h2 { margin: 6px 0 0; font-size: clamp(26px, 3vw, 36px); font-weight: 900; letter-spacing: -0.025em; }
+.sec-head p { margin: 0; color: var(--ink-2); max-width: 56ch; }
+
+.terapias-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.tcard {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  box-shadow: var(--shadow);
+  border-left: 5px solid var(--blue);
+  border-bottom: 4px solid var(--blue);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tcard small {
+  font: 700 11.5px/1 "JetBrains Mono", monospace;
+  color: var(--blue);
+  text-transform: uppercase;
+}
+.tcard h3 { margin: 0; font-size: 19px; font-weight: 800; }
+.tcard p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+.tcard .tmeta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+/* Escenario Fase 2 · Explorador Cerebral 3D General */
+.brain-showcase {
+  background: var(--dark-1);
+  color: #fff;
+  border-radius: 22px;
+  padding: 26px;
+  box-shadow: var(--shadow);
+  border-left: 6px solid var(--blue);
+  border-bottom: 5px solid var(--blue);
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 26px;
+  align-items: center;
+}
+.brain-canvas-wrap {
+  position: relative;
+  height: 390px;
+  background: radial-gradient(circle at 50% 48%, #183059 0%, #091322 72%);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.brain-canvas-wrap canvas { width: 100% !important; height: 100% !important; display: block; cursor: grab; }
+.brain-canvas-wrap canvas:active { cursor: grabbing; }
+.brain-controls {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: flex;
+  gap: 8px;
+  z-index: 3;
+}
+.bctrl {
+  border: 0;
+  background: rgba(15, 23, 42, 0.78);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 7px 12px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.bctrl:hover, .bctrl.on { background: var(--blue); color: #fff; }
+.brain-hint {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  font: 600 11px/1 "JetBrains Mono", monospace;
+  color: #93c5fd;
+  background: rgba(9, 19, 34, 0.72);
+  padding: 6px 10px;
+  border-radius: 99px;
+  pointer-events: none;
+}
+.phase2-tag {
+  display: inline-block;
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: rgba(245, 158, 11, 0.2);
+  color: #fbbf24;
+  padding: 6px 10px;
+  border-radius: 99px;
+}
+.reg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+.rchip {
+  border: 0;
+  background: rgba(255, 255, 255, 0.09);
+  color: #e2e8f0;
+  font-weight: 700;
+  font-size: 13px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.rchip.on, .rchip:hover { background: var(--blue); color: #fff; }
+.reg-info {
+  background: rgba(255, 255, 255, 0.06);
+  border-left: 4px solid #38bdf8;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+.reg-info b { display: block; font-size: 16px; margin-bottom: 4px; color: #fff; }
+.reg-info p { margin: 0; font-size: 14.5px; color: #cbd5e1; }
+
+/* ---------- Modal Interactivo del Trastorno ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(9, 19, 34, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.modal-backdrop[hidden] { display: none; }
+.modal-sheet {
+  background: var(--surface);
+  width: min(1060px, 100%);
+  max-height: 92vh;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.42);
+}
+.ms-head {
+  padding: 18px 24px;
+  background: var(--surface);
+  box-shadow: 0 1px 0 rgba(15, 23, 42, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ms-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ms-title-wrap h2 { margin: 0; font-size: clamp(20px, 2.5vw, 27px); font-weight: 900; }
+.ms-close {
+  border: 0;
+  background: var(--surface-2);
+  color: var(--ink);
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 20px;
+  font-weight: 800;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ms-tabs {
+  display: flex;
+  gap: 8px;
+  padding: 12px 24px;
+  background: var(--bg);
+  overflow-x: auto;
+}
+.mtab {
+  border: 0;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-weight: 800;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mtab.on { background: var(--blue); color: #fff; }
+.ms-body {
+  padding: 22px 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* Simulador en 1.ª persona (dentro del modal) */
+.sim-stage {
+  background: var(--dark-1);
+  color: #fff;
+  border-radius: 18px;
+  padding: 22px 24px;
+  border-left: 5px solid var(--blue);
+  border-bottom: 4px solid var(--blue);
+}
+.sim-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sim-meter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 700 12.5px/1 "JetBrains Mono", monospace;
+  color: #cbd5e1;
+}
+.sim-bar {
+  width: 150px;
+  height: 9px;
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 99px;
+  overflow: hidden;
+}
+.sim-bar i {
+  display: block;
+  height: 100%;
+  background: #f59e0b;
+  transition: width 0.35s ease, background 0.35s ease;
+}
+.sim-scene {
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: #f8fafc;
+  margin: 0 0 14px;
+}
+.sim-thought {
+  background: rgba(245, 158, 11, 0.14);
+  border-left: 4px solid #fbbf24;
+  padding: 12px 15px;
+  border-radius: 11px;
+  font-size: 15px;
+  color: #fde68a;
+  margin-bottom: 18px;
+}
+.sim-thought small {
+  display: block;
+  font: 700 11px/1 "JetBrains Mono", monospace;
+  text-transform: uppercase;
+  color: #fbbf24;
+  margin-bottom: 5px;
+}
+.sim-opts {
+  display: grid;
+  gap: 10px;
+}
+.sopt {
+  border: 0;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding: 13px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  border-left: 4px solid #38bdf8;
+  transition: background 0.15s, transform 0.12s;
+}
+.sopt:hover { background: rgba(56, 189, 248, 0.22); transform: translateX(3px); }
+.sim-feedback {
+  margin-top: 14px;
+  background: rgba(14, 165, 116, 0.16);
+  border-left: 4px solid #34d399;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: #ecfdf5;
+  font-size: 15px;
+}
+.sim-3d-cta {
+  margin-top: 16px;
+  padding: 14px 18px;
+  background: rgba(0, 115, 234, 0.22);
+  border-left: 4px solid #60a5fa;
+  border-radius: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* Ficha clínica al grano */
+.clin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.cbox {
+  background: var(--bg);
+  border-radius: 14px;
+  padding: 16px 18px;
+  border-left: 4px solid var(--blue);
+}
+.cbox h4 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--blue);
+  font-weight: 800;
+}
+.cbox ul { margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14.5px; }
+.cbox li { margin-bottom: 6px; }
+.cbox p { margin: 0; color: var(--ink-2); font-size: 14.5px; }
+
+.modal-ad {
+  margin-top: 20px;
+  background: var(--blue-soft);
+  border-left: 5px solid var(--blue);
+  border-radius: 14px;
+  padding: 14px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-ad b { color: var(--ink); font-size: 15px; }
+.modal-ad span { display: block; font-size: 13.5px; color: var(--ink-2); }
+
+/* Footer */
+.site-footer {
+  margin-top: 48px;
+  padding: 28px 0 40px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 13.5px;
+}
+.footer-in {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: center;
+}
+
+@media (max-width: 920px) {
+  .hero-grid, .ad-banner, .brain-showcase, .clin-grid { grid-template-columns: 1fr; }
+  .topnav { display: none; }
+  .topbar-in { gap: 10px; }
+  .brand-tag { display: none; }
+  .brain-canvas-wrap { height: 300px; }
+}
+@media (max-width: 540px) {
+  .topbar-cta { padding: 9px 14px; font-size: 13.5px; white-space: nowrap; }
+  .topbar-cta small { display: none; }
+  .topbar-cta span::after { content: " →"; }
+  .sh-list { grid-template-columns: 1fr; }
+}

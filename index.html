@@ -1,345 +1,176 @@
 <!doctype html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PsychesAi — lo viste en 50 segundos, aquí está el resto</title>
-<meta name="description" content="Lo que no cupo en nuestros vídeos: prompts, código y trucos de IA, curiosidades con sus fuentes, historias completas, mapas y poemas. Y nuestros ensayos sobre inteligencia artificial.">
-<link rel="canonical" href="https://psychesai.com/">
-<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
-<link rel="manifest" href="site.webmanifest">
-<meta name="theme-color" content="#0a0a0f">
-<meta name="google-site-verification" content="oKpOTwwQu_Ckek6xr2xeMCURYMbFDeuK2JUjktdqG5Q">
-<meta property="og:title" content="PsychesAi — lo viste en 50 segundos, aquí está el resto">
-<meta property="og:description" content="Prompts, código, curiosidades, historias, mapas y poemas: lo que no cupo en el vídeo.">
-<meta property="og:image" content="https://psychesai.com/assets/canales/cur-beso.webp">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,400;12..96,600;12..96,800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="inicio.css?v=f2798a5e95">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Psyches AI · Trastornos de la Personalidad y Psicopatología Interactiva (DSM-5-TR / CIE-10)</title>
+  <meta name="description" content="Explora gratis trastornos de la personalidad y psicopatología con su código F (DSM-5-TR / CIE-10), simulaciones en primera persona, cerebro 3D interactivo y síntesis clínica directa.">
+  <link rel="canonical" href="https://psychesai.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#f4f7fb">
+  <meta name="google-site-verification" content="oKpOTwwQu_Ckek6xr2xeMCURYMbFDeuK2JUjktdqG5Q">
+  <meta property="og:title" content="Psyches AI · Psicopatología y Trastornos en Primera Persona">
+  <meta property="og:description" content="Cada trastorno explicado al grano: código F (DSM-5-TR), juego para vivirlo en primera persona y cerebro 3D interactivo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estilos.css?v=20261128c">
 </head>
 <body>
 
-<header class="top">
-  <a class="brand" href="./">Psyches<span>Ai</span></a>
-  <button class="menu" aria-expanded="false" aria-controls="nav">Menú</button>
-  <nav id="nav">
-    <a href="#ia">IA</a><a href="#curiosidades">Curiosidades</a><a href="#historias">Historias</a><a href="#mapas">Mapas</a><a href="#poemas">Poemas</a><a href="#opinion">Opinión</a><a href="cursos/">Cursos</a><a class="cta" href="#apps">Apps</a>
-  </nav>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">Psyches<em>Ai</em> <span class="brand-tag">Acceso libre</span></a>
+    <nav class="topnav" aria-label="Secciones principales">
+      <a href="#trastornos">Trastornos (DSM-5 / CIE-10)</a>
+      <a href="#terapias">Terapias</a>
+      <a href="#cerebro-3d">Cerebro 3D · Fase 2</a>
+    </nav>
+    <a class="topbar-cta" data-studio href="https://studio.psychesai.com/" target="_blank" rel="noopener">
+      <span>Psyches Studio</span>
+      <small>CRM Psicólogos →</small>
+    </a>
+  </div>
 </header>
 
 <main>
+  <!-- HERO + TARJETA DIRECTA A STUDIO.PSYCHESAI.COM -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">Acceso libre · DSM-5-TR y códigos F (CIE-10)</span>
+        <h1>Entiende cada trastorno <span>viviéndolo por dentro</span>, sin relleno eterno.</h1>
+        <p class="hero-sub">Material clínico y psicoeducativo abierto para psicólogos, estudiantes y curiosos: cada ficha integra simulación en primera persona, cerebro 3D interactivo y criterios esenciales al grano.</p>
+        <div class="hero-pills">
+          <span class="hpill">Simulación en 1.ª persona en cada card</span>
+          <span class="hpill">Modelo anatómico 3D con vista rayos X</span>
+          <span class="hpill">Códigos F (CIE-10 / DSM-5-TR) y diferencial</span>
+        </div>
+      </div>
 
-<!-- PORTADA: la pared de vídeos -->
-<section class="hero">
-  <div class="hero-copy">
-    <p class="mono r" style="--d:0"><i class="dot"></i> Viniste de TikTok, YouTube o Instagram</p>
-    <h1 class="r" style="--d:1">Lo viste en <span class="thin">50 segundos.</span> Aquí está <span class="grad">el resto.</span></h1>
-    <p class="lede r" style="--d:2">Los prompts completos, el código, las fuentes de cada dato, la historia entera, los mapas en grande y los poemas para dedicar.</p>
-    <a class="btn r" style="--d:3" href="#canales">Elige tu canal <span>↓</span></a>
-  </div>
-  <div class="wall" aria-hidden="true">
-    <div class="col c1">
-      <img src="assets/canales/cur-beso.webp" alt=""><a tabindex="-1" class="spon s-rainy" data-app href="https://rainy.goodcallia.com/" aria-label="Anuncio: Rainy">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/rainy.webp" alt="Logo de Rainy">
-  <b class="spon-h">Tus pendientes no se hacen solos. Rainy sí.</b>
-  <span class="spon-ui"><i class="me">Llama al proveedor y confirma lo de mañana</i><i class="her">Listo. Llegan antes de las 10 ✓</i></span>
-  <span class="spon-foot"><img src="assets/apps/rainy.webp" alt=""><span><b>Rainy</b><small>rainy.goodcallia.com</small></span></span>
-  <span class="spon-cta">Conocer a Rainy <em>›</em></span>
-</a><img src="assets/canales/his-titanic.webp" alt=""><img src="assets/canales/map-nemo.webp" alt=""><img src="assets/canales/poe3.webp" alt=""><img src="assets/canales/his-eiffel.webp" alt="">
-      <img src="assets/canales/cur-beso.webp" alt=""><a tabindex="-1" class="spon s-rainy" data-app href="https://rainy.goodcallia.com/" aria-label="Anuncio: Rainy">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/rainy.webp" alt="Logo de Rainy">
-  <b class="spon-h">Tus pendientes no se hacen solos. Rainy sí.</b>
-  <span class="spon-ui"><i class="me">Llama al proveedor y confirma lo de mañana</i><i class="her">Listo. Llegan antes de las 10 ✓</i></span>
-  <span class="spon-foot"><img src="assets/apps/rainy.webp" alt=""><span><b>Rainy</b><small>rainy.goodcallia.com</small></span></span>
-  <span class="spon-cta">Conocer a Rainy <em>›</em></span>
-</a><img src="assets/canales/his-titanic.webp" alt=""><img src="assets/canales/map-nemo.webp" alt=""><img src="assets/canales/poe3.webp" alt=""><img src="assets/canales/his-eiffel.webp" alt="">
+      <aside class="studio-hero-card" aria-label="Psyches Studio para psicólogos">
+        <div class="sh-top">
+          <span class="sh-badge">studio.psychesai.com</span>
+          <span class="sh-price">S/ 29 <small>/ mes</small></span>
+        </div>
+        <h2>¿Eres psicólogo? Abre tu consultorio digital en Psyches Studio</h2>
+        <p>Pasa de la evaluación en papel a tener pacientes, pruebas e informes ordenados y cifrados en un solo lugar.</p>
+        <div class="sh-list">
+          <span>Tests por QR + tus Excel</span>
+          <span>Firma digital en celular</span>
+          <span>Baremos + borrador Word</span>
+          <span>Fichas, sesiones y cobros</span>
+        </div>
+        <a class="sh-btn" data-studio href="https://studio.psychesai.com/" target="_blank" rel="noopener">Entrar a studio.psychesai.com →</a>
+      </aside>
     </div>
-    <div class="col c2">
-      <img src="assets/canales/his-pompeya.webp" alt=""><img src="assets/canales/ia-rainy-emu.webp" alt=""><img src="assets/canales/cur-dedos.webp" alt=""><img src="assets/canales/map-sentinel.webp" alt=""><img src="assets/canales/poe1-1.webp" alt=""><img src="assets/canales/cur-espacio.webp" alt="">
-      <img src="assets/canales/his-pompeya.webp" alt=""><img src="assets/canales/ia-rainy-emu.webp" alt=""><img src="assets/canales/cur-dedos.webp" alt=""><img src="assets/canales/map-sentinel.webp" alt=""><img src="assets/canales/poe1-1.webp" alt=""><img src="assets/canales/cur-espacio.webp" alt="">
+  </section>
+
+  <!-- CATÁLOGO DE CARDS CON CÓDIGO F -->
+  <section class="wrap" id="trastornos">
+    <div class="toolbar">
+      <label class="search-box" aria-label="Buscar trastorno o código F">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+        <input id="qInput" type="search" placeholder="Buscar por código F o nombre (ej. F60.3, Límite, F40.10, Narcisista, Evitativo…)">
+      </label>
+      <div class="filters" role="tablist" aria-label="Filtrar por familia diagnóstica">
+        <button class="fbtn on" data-fam="todos">Todos (12)</button>
+        <button class="fbtn" data-fam="grupoB">Personalidad · Grupo B</button>
+        <button class="fbtn" data-fam="grupoC">Personalidad · Grupo C</button>
+        <button class="fbtn" data-fam="grupoA">Personalidad · Grupo A</button>
+        <button class="fbtn" data-fam="ansiedad">Ansiedad y TOC</button>
+      </div>
     </div>
-    <div class="col c3">
-      <img src="assets/canales/map-africa.webp" alt=""><a tabindex="-1" class="spon s-studio" data-app href="https://studio.goodcallia.com/" aria-label="Anuncio: GoodCall Studio">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/studio.webp" alt="Logo de GoodCall Studio">
-  <b class="spon-h">Tu negocio contesta WhatsApp a las 3&nbsp;a.&nbsp;m. Tú no.</b>
-  <span class="spon-ui wa"><i class="me">¿Tienen delivery? 🙏</i><i class="her">¡Sí! En 30 min. ¿Te paso la carta?</i></span>
-  <span class="spon-foot"><img src="assets/apps/studio.webp" alt=""><span><b>GoodCall Studio</b><small>studio.goodcallia.com</small></span></span>
-  <span class="spon-cta">Crear mi bot <em>›</em></span>
-</a><img src="assets/canales/his-cooper.webp" alt=""><img src="assets/canales/cur-hormiga.webp" alt=""><img src="assets/canales/map-50000.webp" alt=""><img src="assets/canales/poe2-1.webp" alt="">
-      <img src="assets/canales/map-africa.webp" alt=""><a tabindex="-1" class="spon s-studio" data-app href="https://studio.goodcallia.com/" aria-label="Anuncio: GoodCall Studio">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/studio.webp" alt="Logo de GoodCall Studio">
-  <b class="spon-h">Tu negocio contesta WhatsApp a las 3&nbsp;a.&nbsp;m. Tú no.</b>
-  <span class="spon-ui wa"><i class="me">¿Tienen delivery? 🙏</i><i class="her">¡Sí! En 30 min. ¿Te paso la carta?</i></span>
-  <span class="spon-foot"><img src="assets/apps/studio.webp" alt=""><span><b>GoodCall Studio</b><small>studio.goodcallia.com</small></span></span>
-  <span class="spon-cta">Crear mi bot <em>›</em></span>
-</a><img src="assets/canales/his-cooper.webp" alt=""><img src="assets/canales/cur-hormiga.webp" alt=""><img src="assets/canales/map-50000.webp" alt=""><img src="assets/canales/poe2-1.webp" alt="">
+
+    <div class="cards-grid" id="cardsGrid"></div>
+
+    <!-- BANNER NATIVO DEL CRM STUDIO.PSYCHESAI.COM -->
+    <div class="ad-banner">
+      <div>
+        <span class="ad-kicker">Herramienta profesional · studio.psychesai.com</span>
+        <h3>Tu consultorio psicológico completo, sin perder noches redactando a mano</h3>
+        <p>Envía Sacks, Machover, Familia, H.T.P., Persona bajo la Lluvia o tus propios cuestionarios por enlace QR; califica con tus baremos y descarga el informe editable en Word.</p>
+      </div>
+      <div class="ad-feats">
+        <span>Historias clínicas niño / adulto</span>
+        <span>Consentimiento firmado con el dedo</span>
+        <span>Control de pagos y % de comisión</span>
+        <span>Cifrado AES-256 · Ley 29733 (Perú)</span>
+      </div>
+      <a class="topbar-cta" data-studio href="https://studio.psychesai.com/" target="_blank" rel="noopener" style="padding:14px 22px;font-size:15.5px">Probar Studio · S/ 29/mes →</a>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- Burbujas tipo historias -->
-<section class="stories" id="canales">
-  <p class="mono">¿De qué vídeo vienes?</p>
-  <div class="ring-row">
-    <a class="ring" href="#ia" style="--a:#4d7cff;--b:#00e0ff"><span><img src="assets/canales/ia-rainy-emu.webp" alt=""></span><b>IA</b></a>
-    <a class="ring" href="#curiosidades" style="--a:#b26bff;--b:#ffd23f"><span><img src="assets/canales/cur-beso.webp" alt=""></span><b>Curiosidades</b></a>
-    <a class="ring" href="#historias" style="--a:#f0a03c;--b:#ff5a36"><span><img src="assets/canales/his-eiffel.webp" alt=""></span><b>Historias</b></a>
-    <a class="ring" href="#mapas" style="--a:#ff4b4b;--b:#3d6bff"><span><img src="assets/canales/map-nemo.webp" alt=""></span><b>Mapas</b></a>
-    <a class="ring" href="#poemas" style="--a:#ff8fa8;--b:#ffb36b"><span><img src="assets/canales/poe3.webp" alt=""></span><b>Poemas</b></a>
-  </div>
-</section>
+  <!-- ESPACIO DE TERAPIAS BASADAS EN EVIDENCIA -->
+  <section class="sec" id="terapias">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <span class="eyebrow">Intervención clínica</span>
+          <h2>Terapias explicadas sin rodeos</h2>
+        </div>
+        <p>Qué entrena cada enfoque terapéutico, en qué códigos diagnósticos tiene mayor evidencia y cómo aterriza en consulta real.</p>
+      </div>
+      <div class="terapias-grid" id="terapiasGrid"></div>
+    </div>
+  </section>
 
-<!-- 01 IA -->
-<section class="chan" id="ia" style="--acc:#4d7cff;--acc2:#00e0ff">
-  <div class="chan-copy">
-    <p class="mono"><b>01</b> · de <span>@rainy.ia</span></p>
-    <h2>Contenido <span class="thin">IA</span></h2>
-    <p class="desc">Para los que construyen con inteligencia artificial: lo que mostramos en pantalla, completo y listo para usar.</p>
-    <ul class="subs">
-      <li id="prompts"><a href="ia/prompts.html"><b>Trucos y prompts</b><span>Los 24 de nuestros vídeos, para copiar y pegar</span><em>Abrir</em></a></li>
-      <li id="codigo"><a href="ia/codigo/"><b>Códigos y proyectos</b><span>Código abierto y escaneado, con etiqueta de seguridad</span><em>Abrir</em></a></li>
-      <li id="programas"><a href="ia/programas.html"><b id="apps-ia">Programas recomendados</b><span>Las IAs gratis que probamos y el ranking del mes</span><em>Abrir</em></a></li>
-      <li id="tutoriales"><b id="lives">Tutoriales</b><span>Paso a paso, en vídeo y por escrito</span><em>Pronto</em></li>
-    </ul>
-  </div>
-  <div class="fan"><img src="assets/canales/ia-prompts.webp" alt="Prompts de ChatGPT en uno de nuestros vídeos" loading="lazy"><a class="spon s-rainy" data-app href="https://rainy.goodcallia.com/" aria-label="Anuncio: Rainy">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/rainy.webp" alt="Logo de Rainy">
-  <b class="spon-h">Tus pendientes no se hacen solos. Rainy sí.</b>
-  <span class="spon-ui"><i class="me">Llama al proveedor y confirma lo de mañana</i><i class="her">Listo. Llegan antes de las 10 ✓</i></span>
-  <span class="spon-foot"><img src="assets/apps/rainy.webp" alt=""><span><b>Rainy</b><small>rainy.goodcallia.com</small></span></span>
-  <span class="spon-cta">Conocer a Rainy <em>›</em></span>
-</a><img src="assets/canales/ia-gratis.webp" alt="Vídeo: 3 IAs gratis que destruyen a las de pago" loading="lazy"></div>
-</section>
-
-<!-- 02 Curiosidades -->
-<section class="chan flip" id="curiosidades" style="--acc:#b26bff;--acc2:#ffd23f">
-  <div class="chan-copy">
-    <p class="mono"><b>02</b> · de <span>@lifeofcuriosities</span></p>
-    <h2>Curio<span class="thin">sidades</span></h2>
-    <p class="desc">Lo que pasa dentro de ti sin que lo veas. Y el estudio detrás de cada dato, para el que no se lo cree.</p>
-    <ul class="subs">
-      <li id="cuerpo"><b>Tu cuerpo por dentro</b><span>La serie completa: del beso al cerebro borracho</span><em>Pronto</em></li>
-      <li id="fuentes"><b>Las fuentes</b><span>Cada vídeo con su referencia científica</span><em>Pronto</em></li>
-    </ul>
-  </div>
-  <div class="fan"><img src="assets/canales/cur-dedos.webp" alt="Vídeo: el médico que se tronó los dedos de una mano durante 60 años" loading="lazy"><img src="assets/canales/cur-beso.webp" alt="Vídeo: un beso de 10 segundos pasa 80 millones de bacterias" loading="lazy"><img src="assets/canales/cur-hormiga.webp" alt="Vídeo: los insectos no tienen superpoderes" loading="lazy"></div>
-</section>
-
-<!-- 03 Historias -->
-<section class="chan" id="historias" style="--acc:#f0a03c;--acc2:#ff5a36">
-  <div class="chan-copy">
-    <p class="mono"><b>03</b> · de <span>El Testigo Directo</span></p>
-    <h2>Histo<span class="thin">rias</span></h2>
-    <p class="desc">Viviste el Titanic, Pompeya y la estafa de la Torre Eiffel en primera persona. Aquí está lo que no cupo en el POV.</p>
-    <ul class="subs">
-      <li id="completas"><b>Historias completas</b><span>El antes, el después y lo que quedó fuera</span><em>Pronto</em></li>
-      <li id="dilemas"><b>Dilemas</b><span>Vota qué harías tú y mira qué eligió el resto</span><em>Pronto</em></li>
-    </ul>
-  </div>
-  <div class="fan"><img src="assets/canales/his-pompeya.webp" alt="POV en Pompeya" loading="lazy"><a class="spon s-studio" data-app href="https://studio.goodcallia.com/" aria-label="Anuncio: GoodCall Studio">
-  <span class="spon-tag">Patrocinado</span>
-  <img class="spon-logo" src="assets/apps/studio.webp" alt="Logo de GoodCall Studio">
-  <b class="spon-h">Tu negocio contesta WhatsApp a las 3&nbsp;a.&nbsp;m. Tú no.</b>
-  <span class="spon-ui wa"><i class="me">¿Tienen delivery? 🙏</i><i class="her">¡Sí! En 30 min. ¿Te paso la carta?</i></span>
-  <span class="spon-foot"><img src="assets/apps/studio.webp" alt=""><span><b>GoodCall Studio</b><small>studio.goodcallia.com</small></span></span>
-  <span class="spon-cta">Crear mi bot <em>›</em></span>
-</a><img src="assets/canales/his-titanic.webp" alt="POV en el Titanic" loading="lazy"></div>
-</section>
-
-<!-- 04 Mapas -->
-<section class="chan flip" id="mapas" style="--acc:#ff4b4b;--acc2:#3d6bff">
-  <div class="chan-copy">
-    <p class="mono"><b>04</b> · de <span>@mapeandoelconocimiento</span></p>
-    <h2>Ma<span class="thin">pas</span></h2>
-    <p class="desc">El lugar donde tu ex no te encuentra, la isla donde te reciben con flechas y todo lo que el mapa de la escuela no te contó.</p>
-    <ul class="subs">
-      <li id="mapas-grandes"><b>Los mapas en grande</b><span>Para verlos con calma y descargarlos</span><em>Pronto</em></li>
-      <li id="coordenadas"><b>Coordenadas</b><span>Cada lugar del vídeo, en Google Maps</span><em>Pronto</em></li>
-    </ul>
-  </div>
-  <div class="fan"><img src="assets/canales/map-sentinel.webp" alt="Vídeo: la isla donde te reciben con flechas" loading="lazy"><img src="assets/canales/map-nemo.webp" alt="Vídeo: Punto Nemo" loading="lazy"><img src="assets/canales/map-africa.webp" alt="Vídeo: el tamaño real de África" loading="lazy"></div>
-</section>
-
-<!-- 05 Poemas -->
-<section class="chan" id="poemas" style="--acc:#ff8fa8;--acc2:#ffb36b">
-  <div class="chan-copy">
-    <p class="mono"><b>05</b> · de <span>@poetryparaqueredores</span></p>
-    <h2>Poe<span class="thin">mas</span></h2>
-    <p class="desc">Para decirlo mejor de lo que te sale. Enteros, para copiarlos, y en tarjeta para mandárselos a esa persona.</p>
-    <ul class="subs">
-      <li id="poemas-completos"><b>Los poemas completos</b><span>Todos los de los vídeos</span><em>Pronto</em></li>
-      <li id="dedicar"><b>Dedícalo</b><span>Hazlo tarjeta y envíaselo. Ya sabes a quién</span><em>Pronto</em></li>
-    </ul>
-  </div>
-  <div class="fan"><img src="assets/canales/poe1-1.webp" alt="Poema: si me amas" loading="lazy"><img src="assets/canales/poe3.webp" alt="Un poema para enamorar" loading="lazy"><img src="assets/canales/poe2-1.webp" alt="Poema: lo que dolió no fue el adiós" loading="lazy"></div>
-</section>
-
-<!-- Opinión -->
-<section class="op" id="opinion">
-  <div class="op-h"><p class="mono">Opinión</p><h2>Ensayos sobre <span class="thin">lo que viene.</span></h2></div>
-  <div class="op-grid">
-    <a class="op-lead" href="nuestro-fin-ia.html">
-      <img src="assets/nuestro-fin-ia-cover.png" alt="Tres caminos luminosos hacia una inteligencia artificial" loading="lazy">
-      <div><p class="mono">Ensayo · Aarón de Jesús</p><h3>Nuestro fin a manos de la IA</h3><p>Tres futuros plausibles para una humanidad que pierde el control de la inteligencia.</p></div>
-    </a>
-    <a class="op-lead" href="ia-agentica-simplicidad.html">
-      <img src="assets/ia-agentica-cover.png" alt="Una red luminosa de agentes llega a una puerta abierta" loading="lazy">
-      <div><p class="mono">IA agéntica · Fabian Molina</p><h3>Los agentes ya saben hacer cosas. Ahora tienen que aprender a no estorbarnos</h3></div>
-    </a>
-    <ul class="op-list">
-      <li><a href="el-macrometro.html"><span class="mono">Working paper · De Jesús</span><b>El Macrómetro: la vía para evitar el colapso nihilista</b></a></li>
-      <li><a href="agentes-ia.html"><span class="mono">Inteligencia artificial</span><b>Los agentes de IA no reemplazan equipos. Rediseñan cómo trabajan</b></a></li>
-      <li><a href="automatizacion-humana.html"><span class="mono">Automatización</span><b>Automatizar no es quitar lo humano: es devolverle tiempo</b></a></li>
-      <li><a href="web-memorable.html"><span class="mono">Producto web</span><b>Una web memorable no necesita gritar</b></a></li>
-    </ul>
-  </div>
-</section>
-
-<!-- Apps -->
-<section class="apps" id="apps">
-  <p class="mono">Hecho por nosotros</p>
-  <div class="app-grid">
-    <a class="app" data-app href="https://rainy.goodcallia.com/" style="--acc:#4d7cff;--acc2:#00e0ff">
-      <div class="app-face logo"><img src="assets/apps/rainy.webp" alt="Logo de Rainy" loading="lazy"></div>
-      <div><h3>Rainy</h3><p>Una asistente con voz. Le encargas tareas como a una persona: llama, investiga, ordena tus documentos y te reporta.</p><span class="go">Probar Rainy →</span></div>
-    </a>
-    <a class="app" data-app href="https://studio.goodcallia.com/" style="--acc:#ff8fa8;--acc2:#ffd23f">
-      <div class="app-face logo"><img src="assets/apps/studio.webp" alt="Logo de GoodCall Studio" loading="lazy"></div>
-      <div><h3>GoodCall Studio</h3><p>El panel de tu negocio: tu bot de WhatsApp, tus redes y tus clientes en un solo lugar.</p><span class="go">Entrar al Studio →</span></div>
-    </a>
-  </div>
-</section>
-
-<section class="news" id="boletin">
-  <h2>Lo nuevo, <span class="thin">primero a ti.</span></h2>
-  <div>
-    <form id="newsletter-form"><label class="sr" for="email">Tu correo</label><input id="email" type="email" placeholder="tu@correo.com" required><button type="submit">Avisarme</button></form>
-    <p class="form-message" aria-live="polite"></p>
-  </div>
-</section>
-
+  <!-- FASE 2: EXPLORADOR Y RECORRIDO EN CEREBRO 3D -->
+  <section class="sec" id="cerebro-3d">
+    <div class="wrap">
+      <div class="brain-showcase">
+        <div class="brain-canvas-wrap" id="homeBrainHost">
+          <span class="brain-hint">Arrastra para girar 360° · Toca cualquier núcleo</span>
+          <div class="brain-controls">
+            <button class="bctrl on" id="hbRayos">Corteza translúcida (Rayos X)</button>
+            <button class="bctrl on" id="hbGiro">Rotación automática</button>
+          </div>
+        </div>
+        <div>
+          <span class="phase2-tag">Activo hoy · Recorrido guiado completo en Fase 2</span>
+          <h2 style="margin:12px 0 8px;font-size:clamp(24px,2.8vw,34px);font-weight:900">Mapa Cerebral 3D en tiempo real</h2>
+          <p style="margin:0;color:#cbd5e1;font-size:15px">Explora hoy mismo las estructuras anatómicas reales implicadas en regulación emocional, amenaza, apego y hábitos. En la <b>Fase 2</b> se habilitará el viaje inmersivo guiado circuito por circuito.</p>
+          <div class="reg-chips" id="homeBrainChips"></div>
+          <div class="reg-info" id="homeBrainInfo"></div>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
-<footer class="foot">
-  <a class="brand" href="./">Psyches<span>Ai</span></a>
-  <nav><a href="#ia">IA</a><a href="#curiosidades">Curiosidades</a><a href="#historias">Historias</a><a href="#mapas">Mapas</a><a href="#poemas">Poemas</a><a href="#opinion">Opinión</a><a href="cursos/">Cursos</a></nav>
-  <span>© 2026 · <a href="mailto:hola@psychesai.com">hola@psychesai.com</a></span>
+<!-- MODAL DE CADA TRASTORNO -->
+<div class="modal-backdrop" id="modal" hidden>
+  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <div class="ms-head">
+      <div class="ms-title-wrap">
+        <span class="fcode" id="mCode"></span>
+        <span class="dgroup" id="mGroup"></span>
+        <h2 id="mTitle"></h2>
+      </div>
+      <button class="ms-close" id="mClose" aria-label="Cerrar">✕</button>
+    </div>
+    <div class="ms-tabs" role="tablist">
+      <button class="mtab on" data-tab="sim">1 · Vivirlo en 1.ª persona</button>
+      <button class="mtab" data-tab="cerebro">2 · Cerebro 3D</button>
+      <button class="mtab" data-tab="clinica">3 · Clínica al grano (DSM-5-TR)</button>
+    </div>
+    <div class="ms-body" id="mBody"></div>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="wrap footer-in">
+    <div>
+      <b style="color:var(--ink)">Psyches AI</b> · Plataforma psicoeducativa y de referencia clínica (DSM-5-TR / CIE-10). No sustituye la evaluación ni el diagnóstico de un profesional colegiado.
+    </div>
+    <div style="display:flex;gap:16px;font-weight:700">
+      <a data-studio href="https://studio.psychesai.com/" style="color:var(--blue)">studio.psychesai.com (CRM)</a>
+      <a href="mailto:hola@psychesai.com">hola@psychesai.com</a>
+    </div>
+  </div>
 </footer>
 
-<!-- Anuncios que asoman: Studio abajo a la derecha, Rainy abajo a la izquierda (en el móvil, arriba) -->
-<aside class="asomo a-studio" data-estado="oculto" aria-label="Anuncio: GoodCall Studio">
-  <a class="asomo-card" data-app href="https://studio.goodcallia.com/">
-    <span class="asomo-notif">
-      <img class="asomo-logo" src="assets/apps/studio.webp" alt="">
-      <span class="asomo-txt"><small>GoodCall Studio · ahora</small><b class="asomo-q">¿Tienes un negocio???</b></span>
-      <i class="asomo-badge">1</i>
-    </span>
-    <span class="asomo-cuerpo"><span>
-      <span class="asomo-chat"><i class="me">¿Tienen delivery? 🙏</i><i class="typing"><s></s><s></s><s></s></i><i class="her">¡Sí! En 30 min. ¿Te paso la carta?</i></span>
-      <span class="asomo-oferta"><small>Superdescuento</small><b>$15</b><span>el primer mes por un bot que contesta, vende y agenda en tu WhatsApp mientras duermes</span></span>
-      <span class="asomo-cta"><span>Quiero mi bot a $15</span> <em>›</em></span>
-    </span></span>
-  </a>
-  <button class="asomo-x" type="button" aria-label="Cerrar anuncio">×</button>
-  <button class="asomo-bur" type="button" aria-label="Abrir anuncio de GoodCall Studio"><img src="assets/apps/studio.webp" alt=""><i>1</i></button>
-</aside>
-<aside class="asomo a-rainy" data-estado="oculto" aria-label="Anuncio: Rainy">
-  <a class="asomo-card" data-app href="https://rainy.goodcallia.com/">
-    <span class="asomo-notif">
-      <img class="asomo-logo" src="assets/apps/rainy.webp" alt="">
-      <span class="asomo-txt"><small>Rainy · ahora</small><b class="asomo-q">Te habla como GPT.</b></span>
-      <i class="asomo-badge">1</i>
-    </span>
-    <span class="asomo-cuerpo"><span>
-      <span class="asomo-trio"><i>Habla como <b>GPT</b></i><i>Aconseja como <b>Claude</b></i><i>Te hace reír como <b>Grok</b></i></span>
-      <span class="asomo-chat"><i class="me">Mi ex subió foto con otra 😭</i><i class="typing"><s></s><s></s><s></s></i><i class="her">Respira. Bloquéala, sal a caminar… y fíjate que la foto tiene filtro de 2019 😏</i></span>
-      <span class="asomo-cta"><span>Hablar con Rainy</span> <em>›</em></span>
-    </span></span>
-  </a>
-  <button class="asomo-x" type="button" aria-label="Cerrar anuncio">×</button>
-  <button class="asomo-bur" type="button" aria-label="Abrir anuncio de Rainy"><img src="assets/apps/rainy.webp" alt=""><i>1</i></button>
-</aside>
-
-<script>
-var b=document.querySelector('.menu'),n=document.getElementById('nav');
-b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.textContent=o?'Cerrar':'Menú';});
-n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.textContent='Menú';}});
-// De qué canal viene la visita (?de=poemas): se guarda y viaja a las apps
-var de=new URLSearchParams(location.search).get('de');
-try{if(de)localStorage.setItem('psy_de',de);else de=localStorage.getItem('psy_de');}catch(e){}
-document.querySelectorAll('[data-app]').forEach(function(a){var u=new URL(a.href);u.searchParams.set('ref','psychesai'+(de?'-'+de:''));a.href=u.toString();});
-// Las secciones aparecen al llegar a ellas
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.18});
-document.querySelectorAll('.chan,.op,.apps').forEach(function(s){s.classList.add('wait');io.observe(s);});}
-// Boletín: todavía no guarda el correo
-var f=document.getElementById('newsletter-form');
-f.addEventListener('submit',function(e){e.preventDefault();f.nextElementSibling.textContent='Gracias. Te avisamos cuando salga lo próximo.';f.reset();});
-
-// ===== Anuncios que asoman =====
-(function(){
-  var quieto=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var movil=matchMedia('(max-width:760px)'), raton=matchMedia('(hover:hover)').matches;
-  function reinicia(el,c){el.classList.remove(c);void el.offsetWidth;el.classList.add(c);}
-  var FRASES={
-    'a-studio':['¿Tienes un negocio???','Automatízalo.','Superdescuento: $15 el primer mes','Un bot que vende por ti 24/7'],
-    'a-rainy':['Te habla como GPT.','Te aconseja como Claude.','Te hace reír como Grok.','Se llama Rainy. Pruébala.']
-  };
-  var ads=[].map.call(document.querySelectorAll('.asomo'),function(A){
-    var o={A:A,card:A.querySelector('.asomo-card'),q:A.querySelector('.asomo-q'),bur:A.querySelector('.asomo-bur'),
-           qs:FRASES[A.classList[1]],i:0,t:null,y0:0};
-    o.card.href=o.card.href.replace(/ref=([^&]*)/,function(m,r){return 'ref='+r+'-asomo';});
-    o.estado=function(e){
-      A.dataset.estado=e; clearInterval(o.t);
-      if(e==='asoma'){ if(!quieto) o.t=setInterval(o.rotar,2400); reinicia(A,'buzz'); }
-      if(e==='abierto'){ reinicia(A,'play'); o.y0=scrollY; }
-    };
-    o.rotar=function(){ o.i=(o.i+1)%o.qs.length; o.q.textContent=o.qs[o.i]; reinicia(o.q,'cambia'); if(o.i===0) reinicia(A,'buzz'); };
-    if(raton){
-      A.addEventListener('mouseenter',function(){if(A.dataset.estado==='asoma')o.estado('abierto');});
-      A.addEventListener('mouseleave',function(){if(A.dataset.estado==='abierto')o.estado('asoma');});
-    }
-    // Primer toque: abre. Segundo: entra a la app
-    o.card.addEventListener('click',function(e){ if(A.dataset.estado!=='abierto'){e.preventDefault();o.estado('abierto');} });
-    A.querySelector('.asomo-x').addEventListener('click',function(){o.estado('mini');});
-    o.bur.addEventListener('click',function(){o.estado('abierto');});
-    return o;
-  });
-  if(!ads.length) return;
-  var S=ads[0],R=ads[1],enApps=false,turno=0,tick=0;
-  function libre(o){return o.A.dataset.estado==='oculto'||o.A.dataset.estado==='asoma';}
-  // Los dos se quedan, cada uno en su sitio (móvil: Rainy arriba, Studio abajo). Rainy entra primero
-  function colocar(){
-    ads.forEach(function(o){
-      if(enApps){ if(libre(o)) o.estado('oculto'); }
-      else if(o.listo&&o.A.dataset.estado==='oculto') o.estado('asoma');
-    });
-  }
-  setTimeout(function(){R.listo=1;colocar();},1500);
-  setTimeout(function(){S.listo=1;colocar();},3500);
-  setInterval(function(){
-    tick++;
-    ads.forEach(function(o,k){
-      if(tick%4===k*2){                                         // vibran por turnos, no a la vez
-        if(o.A.dataset.estado==='asoma'&&!quieto) reinicia(o.A,'buzz');
-        if(o.A.dataset.estado==='mini'&&!quieto) reinicia(o.bur,'salta');
-      }
-    });
-  },2000);
-  movil.addEventListener&&movil.addEventListener('change',colocar);
-  // Si abres uno en el móvil y sigues bajando, vuelve a asomar
-  addEventListener('scroll',function(){
-    ads.forEach(function(o){ if(o.A.dataset.estado==='abierto'&&!raton&&Math.abs(scrollY-o.y0)>140) o.estado('asoma'); });
-  },{passive:true});
-  // En la sección Apps se retiran, para no repetir
-  var apps=document.getElementById('apps');
-  if(apps&&'IntersectionObserver' in window) new IntersectionObserver(function(es){enApps=es[0].isIntersecting;colocar();},{threshold:.25}).observe(apps);
-})();
-</script>
+<script type="module" src="./app.js?v=20261128c"></script>
 </body>
 </html>

@@ -2,17 +2,8 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-/ia/codigo/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
-  X-Frame-Options: DENY
-  Cross-Origin-Opener-Policy: same-origin
+/assets/cerebro3d/*
+  Cache-Control: public, max-age=2592000, immutable
 
-/ia/descargas/*
-  Content-Disposition: attachment
-  X-Content-Type-Options: nosniff
-  Cache-Control: no-cache
-
-/cursos/*
-  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://studio.goodcallia.com; media-src https://studio.goodcallia.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; upgrade-insecure-requests
-  X-Frame-Options: DENY
-  Cache-Control: no-cache
+/assets/vendor3d/*
+  Cache-Control: public, max-age=2592000, immutable
