@@ -3,174 +3,51 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Psyches AI · Trastornos de la Personalidad y Psicopatología Interactiva (DSM-5-TR / CIE-10)</title>
-  <meta name="description" content="Explora gratis trastornos de la personalidad y psicopatología con su código F (DSM-5-TR / CIE-10), simulaciones en primera persona, cerebro 3D interactivo y síntesis clínica directa.">
+  <title>Psyches AI · Trastornos de la Personalidad y Psicopatología (DSM-5-TR / CIE-10)</title>
+  <meta name="description" content="Explora trastornos de la personalidad y psicopatología con su código F (DSM-5-TR / CIE-10), página dedicada por trastorno, experiencia en primera persona y cerebro 3D interactivo.">
   <link rel="canonical" href="https://psychesai.com/">
   <link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any">
   <link rel="manifest" href="site.webmanifest">
-  <meta name="theme-color" content="#f4f7fb">
+  <meta name="theme-color" content="#f2f5fa">
   <meta name="google-site-verification" content="oKpOTwwQu_Ckek6xr2xeMCURYMbFDeuK2JUjktdqG5Q">
-  <meta property="og:title" content="Psyches AI · Psicopatología y Trastornos en Primera Persona">
-  <meta property="og:description" content="Cada trastorno explicado al grano: código F (DSM-5-TR), juego para vivirlo en primera persona y cerebro 3D interactivo.">
+  <meta property="og:title" content="Psyches AI · Trastornos de la Personalidad y Psicopatología">
+  <meta property="og:description" content="Cada trastorno en su propia página: código F, experiencia en primera persona, cerebro 3D y síntesis clínica.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./estilos.css?v=20261128c">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./estilos.css?v=20261128e">
 </head>
 <body>
 
 <header class="topbar">
-  <div class="wrap topbar-in">
-    <a class="brand" href="./">Psyches<em>Ai</em> <span class="brand-tag">Acceso libre</span></a>
-    <nav class="topnav" aria-label="Secciones principales">
-      <a href="#trastornos">Trastornos (DSM-5 / CIE-10)</a>
-      <a href="#terapias">Terapias</a>
-      <a href="#cerebro-3d">Cerebro 3D · Fase 2</a>
-    </nav>
-    <a class="topbar-cta" data-studio href="https://consultorio.psychesai.com/" target="_blank" rel="noopener">
-      <span>Consultorio</span>
-      <small>CRM Psicólogos →</small>
+  <div class="shell topbar-in">
+    <a class="marca" id="brandLink" href="./">
+      <img src="./logo.png" alt="Psyches AI">
+      <span class="marca-sep"></span>
+      <span class="marca-sub">Psicopatología</span>
     </a>
+    <nav class="topnav" aria-label="Secciones">
+      <a href="#trastornos" data-nav="trastornos">Trastornos</a>
+      <a href="#terapias" data-nav="terapias">Terapias</a>
+      <a href="#cerebro-3d" data-nav="cerebro-3d">Cerebro 3D</a>
+    </nav>
+    <span class="sp"></span>
+    <a class="btn btn-pri" href="https://consultorio.psychesai.com/" target="_blank" rel="noopener">Consultorio CRM →</a>
   </div>
 </header>
 
-<main>
-  <!-- HERO + TARJETA DIRECTA A CONSULTORIO.PSYCHESAI.COM -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="eyebrow">Acceso libre · DSM-5-TR y códigos F (CIE-10)</span>
-        <h1>Entiende cada trastorno <span>viviéndolo por dentro</span>, sin relleno eterno.</h1>
-        <p class="hero-sub">Material clínico y psicoeducativo abierto para psicólogos, estudiantes y curiosos: cada ficha integra simulación en primera persona, cerebro 3D interactivo y criterios esenciales al grano.</p>
-        <div class="hero-pills">
-          <span class="hpill">Simulación en 1.ª persona en cada card</span>
-          <span class="hpill">Modelo anatómico 3D con vista rayos X</span>
-          <span class="hpill">Códigos F (CIE-10 / DSM-5-TR) y diferencial</span>
-        </div>
-      </div>
+<main id="app"></main>
 
-      <aside class="studio-hero-card" aria-label="Consultorio Psyches AI para psicólogos">
-        <div class="sh-top">
-          <span class="sh-badge">consultorio.psychesai.com</span>
-          <span class="sh-price">S/ 29 <small>/ mes</small></span>
-        </div>
-        <h2>¿Eres psicólogo? Abre tu consultorio digital en Psyches AI</h2>
-        <p>Pasa de la evaluación en papel a tener pacientes, pruebas e informes ordenados y cifrados en un solo lugar.</p>
-        <div class="sh-list">
-          <span>Tests por QR + tus Excel</span>
-          <span>Firma digital en celular</span>
-          <span>Baremos + borrador Word</span>
-          <span>Fichas, sesiones y cobros</span>
-        </div>
-        <a class="sh-btn" data-studio href="https://consultorio.psychesai.com/" target="_blank" rel="noopener">Entrar a consultorio.psychesai.com →</a>
-      </aside>
-    </div>
-  </section>
-
-  <!-- CATÁLOGO DE CARDS CON CÓDIGO F -->
-  <section class="wrap" id="trastornos">
-    <div class="toolbar">
-      <label class="search-box" aria-label="Buscar trastorno o código F">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
-        <input id="qInput" type="search" placeholder="Buscar por código F o nombre (ej. F60.3, Límite, F40.10, Narcisista, Evitativo…)">
-      </label>
-      <div class="filters" role="tablist" aria-label="Filtrar por familia diagnóstica">
-        <button class="fbtn on" data-fam="todos">Todos (12)</button>
-        <button class="fbtn" data-fam="grupoB">Personalidad · Grupo B</button>
-        <button class="fbtn" data-fam="grupoC">Personalidad · Grupo C</button>
-        <button class="fbtn" data-fam="grupoA">Personalidad · Grupo A</button>
-        <button class="fbtn" data-fam="ansiedad">Ansiedad y TOC</button>
-      </div>
-    </div>
-
-    <div class="cards-grid" id="cardsGrid"></div>
-
-    <!-- BANNER NATIVO DEL CRM CONSULTORIO.PSYCHESAI.COM -->
-    <div class="ad-banner">
-      <div>
-        <span class="ad-kicker">Herramienta profesional · consultorio.psychesai.com</span>
-        <h3>Tu consultorio psicológico completo, sin perder noches redactando a mano</h3>
-        <p>Envía Sacks, Machover, Familia, H.T.P., Persona bajo la Lluvia o tus propios cuestionarios por enlace QR; califica con tus baremos y descarga el informe editable en Word.</p>
-      </div>
-      <div class="ad-feats">
-        <span>Historias clínicas niño / adulto</span>
-        <span>Consentimiento firmado con el dedo</span>
-        <span>Control de pagos y % de comisión</span>
-        <span>Cifrado AES-256 · Ley 29733 (Perú)</span>
-      </div>
-      <a class="topbar-cta" data-studio href="https://consultorio.psychesai.com/" target="_blank" rel="noopener" style="padding:14px 22px;font-size:15.5px">Probar Consultorio · S/ 29/mes →</a>
-    </div>
-  </section>
-
-  <!-- ESPACIO DE TERAPIAS BASADAS EN EVIDENCIA -->
-  <section class="sec" id="terapias">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">Intervención clínica</span>
-          <h2>Terapias explicadas sin rodeos</h2>
-        </div>
-        <p>Qué entrena cada enfoque terapéutico, en qué códigos diagnósticos tiene mayor evidencia y cómo aterriza en consulta real.</p>
-      </div>
-      <div class="terapias-grid" id="terapiasGrid"></div>
-    </div>
-  </section>
-
-  <!-- FASE 2: EXPLORADOR Y RECORRIDO EN CEREBRO 3D -->
-  <section class="sec" id="cerebro-3d">
-    <div class="wrap">
-      <div class="brain-showcase">
-        <div class="brain-canvas-wrap" id="homeBrainHost">
-          <span class="brain-hint">Arrastra para girar 360° · Toca cualquier núcleo</span>
-          <div class="brain-controls">
-            <button class="bctrl on" id="hbRayos">Corteza translúcida (Rayos X)</button>
-            <button class="bctrl on" id="hbGiro">Rotación automática</button>
-          </div>
-        </div>
-        <div>
-          <span class="phase2-tag">Activo hoy · Recorrido guiado completo en Fase 2</span>
-          <h2 style="margin:12px 0 8px;font-size:clamp(24px,2.8vw,34px);font-weight:900">Mapa Cerebral 3D en tiempo real</h2>
-          <p style="margin:0;color:#cbd5e1;font-size:15px">Explora hoy mismo las estructuras anatómicas reales implicadas en regulación emocional, amenaza, apego y hábitos. En la <b>Fase 2</b> se habilitará el viaje inmersivo guiado circuito por circuito.</p>
-          <div class="reg-chips" id="homeBrainChips"></div>
-          <div class="reg-info" id="homeBrainInfo"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- MODAL DE CADA TRASTORNO -->
-<div class="modal-backdrop" id="modal" hidden>
-  <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="mTitle">
-    <div class="ms-head">
-      <div class="ms-title-wrap">
-        <span class="fcode" id="mCode"></span>
-        <span class="dgroup" id="mGroup"></span>
-        <h2 id="mTitle"></h2>
-      </div>
-      <button class="ms-close" id="mClose" aria-label="Cerrar">✕</button>
-    </div>
-    <div class="ms-tabs" role="tablist">
-      <button class="mtab on" data-tab="sim">1 · Vivirlo en 1.ª persona</button>
-      <button class="mtab" data-tab="cerebro">2 · Cerebro 3D</button>
-      <button class="mtab" data-tab="clinica">3 · Clínica al grano (DSM-5-TR)</button>
-    </div>
-    <div class="ms-body" id="mBody"></div>
-  </div>
-</div>
-
-<footer class="site-footer">
-  <div class="wrap footer-in">
-    <div>
-      <b style="color:var(--ink)">Psyches AI</b> · Plataforma psicoeducativa y de referencia clínica (DSM-5-TR / CIE-10). No sustituye la evaluación ni el diagnóstico de un profesional colegiado.
-    </div>
-    <div style="display:flex;gap:16px;font-weight:700">
-      <a data-studio href="https://consultorio.psychesai.com/" style="color:var(--blue)">consultorio.psychesai.com (CRM)</a>
+<footer class="foot">
+  <div class="shell foot-in">
+    <div><b style="color:var(--tx2)">Psyches AI</b> · Material psicoeducativo y de apoyo clínico (DSM-5-TR / CIE-10). No sustituye evaluación profesional.</div>
+    <div style="display:flex;gap:18px;font-weight:700">
+      <a href="https://consultorio.psychesai.com/" target="_blank" rel="noopener" style="color:var(--azul)">consultorio.psychesai.com</a>
       <a href="mailto:hola@psychesai.com">hola@psychesai.com</a>
     </div>
   </div>
 </footer>
 
-<script type="module" src="./app.js?v=20261128c"></script>
+<script type="module" src="./app.js?v=20261128e"></script>
 </body>
 </html>
