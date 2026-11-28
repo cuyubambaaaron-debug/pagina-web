@@ -5,21 +5,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
-// Enlace inteligente hacia studio.psychesai.com (con respaldo automático mientras propaga DNS)
-let STUDIO_URL = 'https://studio.psychesai.com/';
-(async () => {
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 2200);
-  try {
-    await fetch('https://studio.psychesai.com/psyapi/yo', { mode: 'no-cors', signal: ctrl.signal, cache: 'no-store' });
-    clearTimeout(timer);
-    STUDIO_URL = 'https://studio.psychesai.com/';
-  } catch {
-    clearTimeout(timer);
-    STUDIO_URL = 'https://canvas.psychesai.com/consultorio';
-  }
-  $$('[data-studio]').forEach(a => { a.href = STUDIO_URL; });
-})();
+const STUDIO_URL = 'https://consultorio.psychesai.com/';
 
 let filtroFam = 'todos';
 let busqueda = '';
@@ -260,10 +246,10 @@ function bloqueAdModal() {
   return `
     <div class="modal-ad">
       <div>
-        <b>¿Eres psicólogo? Lleva tus pacientes y evaluaciones en Psyches Studio</b>
-        <span>Tests por QR con firma digital en celular, baremos automáticos, informes en Word y cobros en <b>studio.psychesai.com</b> · S/ 29/mes.</span>
+        <b>¿Eres psicólogo? Lleva tus pacientes y evaluaciones en Psyches Consultorio</b>
+        <span>Tests por QR con firma digital en celular, baremos automáticos, informes en Word y cobros en <b>consultorio.psychesai.com</b> · S/ 29/mes.</span>
       </div>
-      <a class="topbar-cta" data-studio href="${esc(STUDIO_URL)}" target="_blank" rel="noopener">Abrir Studio →</a>
+      <a class="topbar-cta" data-studio href="${esc(STUDIO_URL)}" target="_blank" rel="noopener">Abrir Consultorio →</a>
     </div>
   `;
 }
