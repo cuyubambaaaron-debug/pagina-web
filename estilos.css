@@ -694,11 +694,16 @@ button, input { font: inherit; }
 }
 
 @media (max-width: 1040px) {
-  .hero-band, .promo-strip, .cerebro-panel, .pt-hero, .pt-grid { grid-template-columns: 1fr; }
+  .hero-band, .promo-strip, .cerebro-panel, .pt-hero, .pt-grid { grid-template-columns: minmax(0, 1fr); }
+  .hero-band > *, .promo-strip > *, .cerebro-panel > *, .pt-hero > *, .pt-grid > * { min-width: 0; max-width: 100%; }
 }
 @media (max-width: 720px) {
   .topnav, .marca-sep, .marca-sub { display: none; }
   .topbar-in { gap: 10px; }
+  .hero-band, .consultorio-promo, .promo-strip, .modulo { padding: 18px 16px; }
+  .kicker, .cp-tag { max-width: 100%; line-height: 1.35; white-space: normal; }
+  .cp-top { flex-wrap: wrap; }
+  .btn { white-space: normal; text-align: center; }
   .cp-checks, .promo-pts { grid-template-columns: 1fr; }
-  .grid-trastornos, .grid-terapias { grid-template-columns: 1fr; }
+  .grid-trastornos, .grid-terapias { grid-template-columns: minmax(0, 1fr); }
 }
