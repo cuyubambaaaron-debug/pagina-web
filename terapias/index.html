@@ -1,13 +1,885 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Terapias · Psyches AI</title><meta name="description" content="Cómo funciona cada terapia, para qué sirve y qué dice la evidencia."><link rel="icon" href="/favicon.svg">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terapias · Psyches AI</title>
+<meta name="description" content="Cómo funciona cada terapia psicológica por dentro: qué es, cómo es una sesión, qué técnicas usa y para qué trastornos tiene evidencia. TCC, DBT, EMDR, ACT, esquemas, EPR y más.">
+<link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vw;font-family:Figtree,sans-serif;color:#0f1f3d;
-background:radial-gradient(900px 600px at 85% 10%,#dceafe,transparent 70%),radial-gradient(700px 500px at 0% 100%,#fff4d6,transparent 70%),#f2f6fd}
-.k{font:700 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#0073ea}
-h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(64px,12vw,170px);letter-spacing:-.05em;line-height:.95;margin:18px 0 24px}
-h1 span{background:#ffc94a;padding:0 .1em;border-radius:.1em}p{font-size:clamp(19px,2vw,24px);max-width:620px;color:#33415c}
-.b{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}a{font-weight:700;text-decoration:none;padding:14px 24px;border-radius:14px;font-size:18px}
-.p{background:#0073ea;color:#fff}.s{background:#fff;color:#0f1f3d;box-shadow:0 6px 20px rgba(15,31,61,.08)}</style></head>
-<body><div class="k">PSYCHES AI · EN CONSTRUCCIÓN</div><h1><span>Terapias</span></h1><p>Cómo funciona cada terapia, para qué sirve y qué dice la evidencia. Esta sección llega pronto.</p>
-<div class="b"><a class="p" href="/trastornos/">Ver los 50 trastornos</a><a class="s" href="/">Volver al inicio</a></div></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6fd;--papel:#fff;--tinta:#0f1f3d;--mut:#55627a;--azul:#0073ea;--sol:#ffc94a;--rosa:#ff8fab;--menta:#2fbf9b;--hielo:#e3edfc;--linea:#d6e1f1;
+--disp:'Bricolage Grotesque',Figtree,sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(.2,.8,.2,1);--sombra:0 18px 50px rgba(15,31,61,.08);
+--ev-p:#14a38b;--ev-e:#0073ea;--ev-a:#8a97ad}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,sans-serif;color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background-image:radial-gradient(900px 500px at 85% -10%,#dbe8ff,transparent 70%),radial-gradient(700px 500px at -10% 30%,#fff3d6,transparent 70%);background-repeat:no-repeat}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+.shell{width:min(1720px,100% - 56px);margin:0 auto}
+.top{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(242,246,253,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,31,61,.06)}
+.top .shell{display:flex;align-items:center;gap:36px;height:78px}
+.top img{height:30px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a.act{color:var(--azul);font-weight:700}
+.top .der{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-azul{background:var(--azul);color:#fff;box-shadow:0 10px 24px rgba(0,115,234,.22)}
+.btn-blanco{background:#fff;color:var(--tinta);box-shadow:0 8px 20px rgba(15,31,61,.06)}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;color:var(--azul);box-shadow:0 8px 20px rgba(0,115,234,.08)}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sol)}
+.marca{display:inline-block;background:var(--sol);padding:0 .14em;border-radius:.18em;rotate:-1.5deg}
+.anim{opacity:0;transform:translateY(22px);animation:subir .9s var(--ease) forwards}
+@keyframes subir{to{opacity:1;transform:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.ct{color:color-mix(in srgb,var(--c) 78%,#0f1f3d)}
+
+/* ===== índice ===== */
+.hero{padding:56px 0 34px;display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(46px,6vw,104px);line-height:.95;letter-spacing:-.04em;margin:18px 0 0}
+.hero h1 .az{color:var(--azul)}
+.hero p{font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--mut);margin:22px 0 0;max-width:640px}
+.buscar{position:relative;background:#fff;border-radius:26px;box-shadow:var(--sombra);padding:8px 8px 8px 22px;display:flex;align-items:center;gap:12px}
+.buscar input{flex:1;border:0;outline:0;font:500 18px Figtree,sans-serif;color:var(--tinta);padding:14px 0;background:transparent;min-width:0}
+.buscar svg{flex:none;color:var(--azul)}
+.buscar kbd{font-family:var(--mono);font-size:12px;background:var(--bg);border-radius:8px;padding:6px 9px;color:var(--mut)}
+.cifras{display:flex;gap:30px;margin-top:22px;flex-wrap:wrap}
+.cifras div b{display:block;font-family:var(--disp);font-size:38px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.cifras div span{font-size:13.5px;color:var(--mut)}
+
+/* antes de empezar */
+.antes{margin:20px auto 10px;background:#fff;color:var(--tinta);box-shadow:var(--sombra);border-radius:40px;padding:46px 48px;position:relative;overflow:hidden}
+.antes::before{content:"";position:absolute;right:-160px;top:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#dbe8ff,transparent 70%)}
+.antes::after{content:"";position:absolute;left:-120px;bottom:-220px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,#fff3d6,transparent 70%)}
+.antes-cab{position:relative;display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:34px}
+.antes h2{font-family:var(--disp);font-weight:800;font-size:clamp(32px,3.2vw,56px);letter-spacing:-.035em;line-height:1;margin:0}
+.antes h2 .marca{color:var(--tinta)}
+.antes-cab p{margin:0;max-width:520px;color:var(--mut);font-size:17px;line-height:1.55}
+.cuatro{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.cuatro article{background:var(--bg);border-radius:26px;padding:26px 24px}
+.cuatro i{font-style:normal;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--azul);letter-spacing:.08em}
+.cuatro h3{font-family:var(--disp);font-size:23px;letter-spacing:-.015em;line-height:1.15;margin:12px 0 10px}
+.cuatro p{margin:0;color:#3d4a60;font-size:15.5px;line-height:1.55}
+.cuatro b{color:var(--tinta)}
+.alianza{position:relative;margin-top:16px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center;background:var(--sol);color:var(--tinta);border-radius:26px;padding:22px 28px}
+.alianza b{font-family:var(--disp);font-weight:800;font-size:52px;line-height:.9;letter-spacing:-.04em}
+.alianza p{margin:0;font-size:16.5px;line-height:1.5}
+
+/* buscador por trastorno */
+.finder{margin:34px auto 0;display:grid;grid-template-columns:minmax(280px,.7fr) 2fr;gap:44px;align-items:start;padding:40px 0 8px;border-top:1px solid #e2eaf6;scroll-margin-top:90px}
+.finder h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,2.8vw,46px);letter-spacing:-.03em;line-height:1;margin:10px 0 14px}
+.finder .izq p{margin:0 0 18px;color:var(--mut);font-size:16px;line-height:1.55}
+.sel{position:relative}
+.sel select{appearance:none;width:100%;border:0;background:#fff;border-radius:18px;padding:17px 48px 17px 20px;font:600 17px Figtree,sans-serif;color:var(--tinta);box-shadow:var(--sombra);cursor:pointer}
+.sel::after{content:"";position:absolute;right:20px;top:50%;width:10px;height:10px;border-right:2.5px solid var(--azul);border-bottom:2.5px solid var(--azul);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.ley{display:flex;flex-direction:column;gap:9px;margin-top:20px;font-size:14px;color:var(--mut);line-height:1.45}
+.ley span{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.ev{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:8px;color:#fff;white-space:nowrap}
+.ev.p{background:var(--ev-p)}.ev.e{background:var(--ev-e)}.ev.a{background:var(--ev-a)}
+.res-vacio{background:#fff;border-radius:30px;padding:40px;box-shadow:var(--sombra);color:var(--mut);font-size:17px;line-height:1.6;min-height:220px;display:grid;place-items:center;text-align:center}
+.res-vacio b{display:block;font-family:var(--disp);font-size:24px;color:var(--tinta);margin-bottom:6px}
+.res-cab{display:flex;align-items:center;gap:18px;margin-bottom:16px;flex-wrap:wrap}
+.res-cab img{width:84px;height:62px;border-radius:14px;object-fit:cover}
+.res-cab small{display:block;font-family:var(--mono);font-size:12px;font-weight:700;color:var(--mut)}
+.res-cab b{font-family:var(--disp);font-size:26px;letter-spacing:-.02em}
+.res-cab a{margin-left:auto;font-weight:700;font-size:14px;color:var(--azul)}
+.res-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.res-lista a{display:grid;grid-template-columns:72px 1fr;gap:16px;align-items:center;background:#fff;border-radius:20px;padding:12px 16px 12px 12px;box-shadow:0 6px 18px rgba(15,31,61,.05);transition:transform .35s var(--ease),box-shadow .35s;animation:subir .6s var(--ease) both}
+.res-lista a:hover{transform:translateY(-3px);box-shadow:0 16px 30px rgba(15,31,61,.1)}
+.res-lista img{width:72px;height:72px;border-radius:14px;object-fit:cover}
+.res-lista b{display:block;font-family:var(--disp);font-size:17.5px;line-height:1.2;margin:6px 0 3px}
+.res-lista em{display:block;font-style:normal;font-size:13.5px;color:var(--mut);line-height:1.4}
+
+.fams{position:sticky;top:78px;z-index:30;padding:14px 0;margin-top:30px;background:linear-gradient(var(--bg) 70%,transparent)}
+.fams .shell{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fams .shell::-webkit-scrollbar{display:none}
+.fams button{flex:none;border:0;background:#fff;border-radius:99px;padding:9px 15px 9px 11px;font:600 14px Figtree,sans-serif;color:var(--tinta);cursor:pointer;display:flex;align-items:center;gap:8px;box-shadow:0 4px 12px rgba(15,31,61,.05);transition:background .3s,color .3s}
+.fams button i{width:10px;height:10px;border-radius:50%}
+.fams button small{font-family:var(--mono);font-size:11px;color:var(--mut)}
+.fams button.on{background:var(--tinta);color:#fff}.fams button.on small{color:#c9d5e8}
+.bloq{position:relative;margin:26px 0;border-radius:40px;padding:38px 36px 36px;background:color-mix(in srgb,var(--c) 9%,#fff);scroll-margin-top:150px;overflow:hidden}
+.bloq::before{content:"";position:absolute;right:-140px;top:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--c) 22%,transparent),transparent 70%)}
+.b-cab{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:26px;align-items:end;margin-bottom:28px}
+.b-num{font-family:var(--mono);font-weight:700;font-size:15px;color:#fff;background:var(--c);border-radius:14px;padding:12px 16px;line-height:1.1;text-align:center}
+.b-num small{display:block;font-size:10.5px;font-weight:500;opacity:.85;margin-top:4px}
+.bloq[style*="ffc94a"] .b-num{color:var(--tinta)}
+.b-cab h2{font-family:var(--disp);font-weight:800;font-size:clamp(30px,3vw,52px);letter-spacing:-.035em;line-height:1;margin:0 0 8px}
+.b-cab p{margin:0;color:var(--mut);font-size:16px;line-height:1.55;max-width:640px}
+.b-cab .cnt{font-family:var(--disp);font-weight:800;font-size:56px;line-height:.8;letter-spacing:-.04em}
+.b-cab .cnt small{display:block;font-family:Figtree,sans-serif;font-size:13px;font-weight:600;color:var(--mut);letter-spacing:0;text-align:right;margin-top:6px}
+.tarjs{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px}
+.tarj{display:flex;flex-direction:column;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 8px 22px rgba(15,31,61,.06);transition:transform .4s var(--ease),box-shadow .4s}
+.tarj:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(15,31,61,.12)}
+.tarj .ph{position:relative;aspect-ratio:4/3;overflow:hidden;background:var(--hielo)}
+.tarj .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.tarj:hover .ph img{transform:scale(1.07)}
+.tarj .cod{position:absolute;left:14px;top:14px;font-family:var(--mono);font-weight:700;font-size:12px;background:#fff;color:var(--tinta);border-radius:10px;padding:6px 9px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.tarj .tx{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.tarj h3{margin:0;font-family:var(--disp);font-weight:700;font-size:19px;letter-spacing:-.01em;line-height:1.15}
+.tarj p{margin:0;font-size:14px;line-height:1.45;color:var(--mut);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tarj .ir{margin-top:auto;padding-top:8px;font-weight:700;font-size:13.5px;display:flex;align-items:center;gap:6px}
+.vacio{padding:60px 0;text-align:center;color:var(--mut);font-size:17px;display:none}
+
+/* ===== ficha ===== */
+#ficha{display:none;padding:26px 0 60px;max-width:1560px;margin:0 auto}
+body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
+.volver{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:14.5px;color:var(--mut);padding:8px 0}
+.volver:hover{color:var(--azul)}
+.f-cab{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;margin:14px 0 10px;padding-bottom:40px}
+.f-cab>div:first-child{display:flex;flex-direction:column;justify-content:center}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:13.5px;border-radius:99px;padding:7px 14px;background:#fff;box-shadow:0 6px 16px rgba(15,31,61,.05)}
+.chip.c{color:#fff;background:var(--c)}
+.f-cab[style*="ffc94a"] .chip.c{color:var(--tinta)}
+.chip.m{font-family:var(--mono);font-size:12.5px}
+.f-cab h1{font-family:var(--disp);font-weight:800;font-size:clamp(42px,5vw,90px);letter-spacing:-.04em;line-height:.96;margin:18px 0 22px}
+.f-cab .lead{font-size:clamp(20px,1.5vw,26px);line-height:1.5;margin:0 0 26px;max-width:680px;color:var(--mut)}
+.f-foto{border-radius:32px;overflow:hidden;box-shadow:var(--sombra);min-height:420px;position:relative}
+.f-foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.idea{display:flex;gap:16px;align-items:flex-start;max-width:640px}
+.idea i{flex:none;font-style:normal;font-family:var(--disp);font-weight:800;font-size:64px;line-height:.7;color:var(--c)}
+.idea p{margin:0;font-family:var(--disp);font-weight:700;font-size:clamp(22px,1.8vw,30px);line-height:1.2;letter-spacing:-.02em}
+.f-sec{display:grid;gap:18px;counter-reset:sec}
+.sec{counter-increment:sec;display:grid;grid-template-columns:330px minmax(0,1fr);background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(15,31,61,.06);opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .8s var(--ease)}
+.sec.in{opacity:1;transform:none}
+.sec>*{grid-column:2;margin-left:48px;margin-right:48px}
+.sec>*:nth-child(2){margin-top:44px}
+.sec>*:last-child{margin-bottom:44px}
+.sec>h2{grid-column:1;grid-row:1/span 30;margin:0;padding:40px 36px;background:color-mix(in srgb,var(--c) 13%,#fff);font-family:var(--disp);font-weight:800;font-size:32px;letter-spacing:-.025em;line-height:1.1}
+.sec>h2::before{content:counter(sec,decimal-leading-zero);display:block;font-family:var(--disp);font-size:120px;font-weight:800;line-height:.85;letter-spacing:-.06em;color:var(--c);margin-bottom:22px}
+.f-cab[style*="ffc94a"]~.f-sec .sec>h2::before,#ficha[data-amarillo] .sec>h2::before{color:#e0a800}
+.sec>h2 .desc{display:block;font-family:Figtree,sans-serif;font-weight:500;font-size:16px;letter-spacing:0;line-height:1.5;color:#4a5872;margin-top:12px}
+.sub{font-family:var(--mono);font-size:12.5px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;margin:0 0 14px}
+.expl{font-size:21px;line-height:1.65;margin:0 0 26px}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);background:color-mix(in srgb,var(--c) 6%,#fff);border-radius:20px}
+.datos div{padding:22px 26px}
+.datos div+div{border-left:1.5px solid #fff}
+.datos small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:6px}
+.datos p{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.ori{margin:18px 0 0;font-size:15px;color:var(--mut)}
+.ori b{color:var(--tinta)}
+
+/* sesión por dentro (firma) */
+.sesion{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,.85fr);gap:36px;align-items:start}
+.chat{background:var(--bg);border-radius:26px;padding:26px 24px 20px;display:flex;flex-direction:column;gap:12px;min-height:200px;position:relative}
+.chat .cab{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.chat .cab span{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;color:var(--mut);text-transform:uppercase;display:flex;align-items:center;gap:8px}
+.chat .cab span::before{content:"";width:8px;height:8px;border-radius:50%;background:#ef5a5a;animation:rec 1.6s ease-in-out infinite}
+@keyframes rec{50%{opacity:.25}}
+.chat .cab button{border:0;background:#fff;border-radius:99px;padding:7px 13px;font-weight:700;font-size:13px;cursor:pointer;color:var(--tinta);box-shadow:0 4px 12px rgba(15,31,61,.06)}
+.lin{display:flex;flex-direction:column;max-width:84%;opacity:0;transform:translateY(10px) scale(.98);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.lin.v{opacity:1;transform:none}
+.lin small{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:0 6px 5px}
+.lin p{margin:0;padding:14px 18px;border-radius:20px;font-size:17px;line-height:1.5}
+.lin.T,.lin.D{align-self:flex-start}
+.lin.T p,.lin.D p{background:#fff;border-bottom-left-radius:6px;box-shadow:0 6px 16px rgba(15,31,61,.05)}
+.lin.T small,.lin.D small{color:var(--azul)}
+.lin.P,.lin.F{align-self:flex-end;align-items:flex-end}
+.lin.P p{background:var(--tinta);color:#fff;border-bottom-right-radius:6px}
+.lin.F p{background:#dff5ee;border-bottom-right-radius:6px}
+.lin.n{align-self:center;max-width:92%;text-align:center}
+.lin.n p{background:transparent;padding:4px 10px;font-size:14.5px;font-style:italic;color:var(--mut)}
+.lin.n p::before{content:"— ";}
+.escribe{align-self:flex-start;display:flex;gap:5px;padding:12px 16px;background:#fff;border-radius:16px;opacity:0;transition:opacity .2s}
+.escribe.v{opacity:1}
+.escribe i{width:7px;height:7px;border-radius:50%;background:#b7c4d9;animation:pt 1s infinite}
+.escribe i:nth-child(2){animation-delay:.15s}.escribe i:nth-child(3){animation-delay:.3s}
+@keyframes pt{50%{transform:translateY(-4px);background:var(--azul)}}
+.escribe.der{align-self:flex-end}
+.tarea{background:linear-gradient(145deg,#fff3d1,#ffe39a);border-radius:24px;padding:26px 26px}
+.tarea small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;color:#7a5a00;margin-bottom:10px}
+.tarea p{margin:0;font-size:17px;line-height:1.55;color:#3d2f00}
+.que-nota{margin-top:16px;font-size:15px;line-height:1.55;color:var(--mut)}
+.que-nota b{color:var(--tinta)}
+
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;position:relative;counter-reset:p}
+.paso{position:relative;padding:0 22px 0 0}
+.paso .bol{width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:22px;position:relative;z-index:1;box-shadow:0 0 0 8px #fff}
+.f-cab[style*="ffc94a"]~.f-sec .paso .bol{color:var(--tinta)}
+.paso::before{content:"";position:absolute;left:54px;right:0;top:26px;height:3px;background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,#fff) 0 8px,transparent 8px 14px)}
+.paso:last-child::before{display:none}
+.paso b{display:block;font-family:var(--disp);font-size:21px;letter-spacing:-.01em;margin:18px 0 8px}
+.paso p{margin:0;font-size:16px;line-height:1.55;color:#3d4a60}
+
+/* técnicas */
+.tecs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.tec{border-radius:22px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:8px;transition:background .3s,transform .35s var(--ease)}
+.tec:hover{background:color-mix(in srgb,var(--c) 10%,#fff);transform:translateY(-3px)}
+.tec b{font-family:var(--disp);font-size:19px;line-height:1.2;letter-spacing:-.01em}
+.tec span{font-size:16px;line-height:1.5;color:#3d4a60}
+
+/* para qué sirve */
+.paras{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.para{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--bg);transition:transform .35s var(--ease),box-shadow .35s}
+.para:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,31,61,.1)}
+.para .im{position:relative;aspect-ratio:16/9;overflow:hidden}
+.para img{width:100%;height:100%;object-fit:cover}
+.para .ev{position:absolute;left:12px;top:12px}
+.para span.tx{padding:14px 18px 18px;display:flex;flex-direction:column;gap:4px}
+.para small{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--mut)}
+.para b{font-family:var(--disp);font-size:18.5px;line-height:1.2}
+.para em{font-style:normal;font-size:14.5px;line-height:1.45;color:#3d4a60}
+.leyenda{display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:14px;color:var(--mut)}
+.leyenda span{display:inline-flex;align-items:center;gap:8px}
+
+/* mitos */
+.mitos{display:grid;gap:12px}
+.mito{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.mito div{border-radius:20px;padding:20px 24px}
+.mito div:first-child{background:#fff0f0}
+.mito div:last-child{background:#e2f7f1}
+.mito small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.08em;margin-bottom:8px}
+.mito div:first-child small{color:#c24848}
+.mito div:last-child small{color:#0f7d69}
+.mito p{margin:0;font-size:17px;line-height:1.5}
+.mito div:first-child p{text-decoration:line-through;text-decoration-color:rgba(194,72,72,.45);text-decoration-thickness:2px}
+.lim{margin:22px 0 0;font-size:16.5px;line-height:1.55;border-left:4px solid var(--sol);padding:4px 0 4px 18px}
+.lim b{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-bottom:4px}
+
+/* relacionadas */
+.rels{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.rels a{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:var(--bg);transition:transform .35s var(--ease),box-shadow .35s}
+.rels a:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(15,31,61,.1)}
+.rels img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.rels span{padding:16px 18px 20px;display:flex;flex-direction:column;gap:5px}
+.rels small{font-family:var(--mono);font-size:11.5px;font-weight:700}
+.rels b{font-family:var(--disp);font-size:19px;line-height:1.2}
+.rels em{font-style:normal;font-size:14.5px;line-height:1.45;color:var(--mut)}
+.aviso{font-size:14.5px;color:var(--mut);border-left:4px solid var(--sol);padding:4px 0 4px 18px;line-height:1.55;margin:28px 0 0}
+.nav-fichas{display:flex;justify-content:space-between;gap:16px;margin-top:26px}
+.nav-fichas a{flex:1;background:#fff;border-radius:22px;padding:20px 24px;box-shadow:0 8px 22px rgba(15,31,61,.05);transition:transform .3s var(--ease)}
+.nav-fichas a:hover{transform:translateY(-3px)}
+.nav-fichas small{display:block;font-family:var(--mono);font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.08em;margin-bottom:4px}
+.nav-fichas b{font-family:var(--disp);font-size:19px}
+.nav-fichas a+a{text-align:right}
+
+footer{padding:40px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid #e2eaf6;margin-top:40px;line-height:1.6}
+
+@media(max-width:1200px){.cuatro{grid-template-columns:1fr 1fr}.sesion{grid-template-columns:1fr}}
+@media(max-width:1000px){.sec{grid-template-columns:1fr}.sec>*,.sec>h2{grid-column:1}.sec>h2{grid-row:auto;padding:28px 24px}.sec>h2::before{font-size:72px}.sec>*{margin-left:22px;margin-right:22px}.sec>*:nth-child(2){margin-top:26px}.sec>*:last-child{margin-bottom:28px}
+ .finder{grid-template-columns:1fr;gap:22px}.pasos{grid-template-columns:1fr 1fr;gap:26px 0}.paso:nth-child(2)::before{display:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px}.top nav{display:none}.f-cab{grid-template-columns:1fr;gap:24px;padding-bottom:30px}.f-foto{min-height:260px}.b-cab{grid-template-columns:1fr;gap:12px}.b-cab .cnt{display:none}.b-num{justify-self:start}.antes{padding:34px 26px;border-radius:30px}}
+@media(max-width:640px){.shell{width:calc(100% - 28px)}.cuatro{grid-template-columns:1fr}.alianza{grid-template-columns:1fr;gap:6px}.datos{grid-template-columns:1fr}.datos div+div{border-left:0;border-top:1.5px solid #fff}
+ .bloq{padding:24px 16px;border-radius:28px}.tarjs{grid-template-columns:1fr 1fr;gap:10px}.tarj{border-radius:18px}.tarj .tx{padding:10px 12px 12px}.tarj h3{font-size:15px}.tarj p,.tarj .ir{display:none}.tarj .cod{left:8px;top:8px;font-size:10px;padding:4px 6px}
+ .sec>h2{font-size:26px}.sec>h2::before{font-size:60px;margin-bottom:10px}.expl{font-size:18px}.lin{max-width:94%}.lin p{font-size:16px}.pasos{grid-template-columns:1fr;gap:22px}.paso::before{display:none}.mito{grid-template-columns:1fr;gap:6px}.res-lista{grid-template-columns:1fr}.nav-fichas{flex-direction:column}.nav-fichas a+a{text-align:left}.top .der .btn{padding:10px 16px;font-size:14px}.cifras{gap:22px}.cifras div b{font-size:30px}.res-cab a{margin-left:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.anim,.sec,.lin{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top" id="cab"><div class="shell">
+  <a href="/"><img src="/logo.png" alt="Psyches AI"></a>
+  <nav><a href="/trastornos/">Trastornos</a><a class="act" href="/terapias/">Terapias</a><a href="/biologia/">Biología</a><a href="/clases/">Clases</a></nav>
+  <div class="der"><a class="btn btn-azul" href="https://consultorio.psychesai.com">Soy psicólogo</a></div>
+</div></header>
+
+<main id="indice">
+  <section class="shell hero">
+    <div>
+      <span class="kick anim">Psicoterapias con evidencia</span>
+      <h1 class="anim" style="animation-delay:.1s">Cada terapia,<br><span class="az">por dentro</span> <span class="marca">y claro.</span></h1>
+      <p class="anim" style="animation-delay:.2s">Qué es, cómo suena una sesión de verdad, qué técnicas usa, cuánto dura y para qué trastornos tiene evidencia. Contado para que cualquiera lo entienda antes de sentarse frente a un terapeuta.</p>
+    </div>
+    <div class="anim" style="animation-delay:.3s">
+      <label class="buscar"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" placeholder="Busca: TCC, EMDR, insomnio, TOC…" autocomplete="off"><kbd>/</kbd></label>
+      <div class="cifras"><div><b id="nT">0</b><span>terapias explicadas</span></div><div><b id="nF">0</b><span>familias</span></div><div><b id="nC">0</b><span>trastornos conectados</span></div></div>
+    </div>
+  </section>
+
+  <section class="shell antes rv">
+    <div class="antes-cab"><h2>Antes de tu <span class="marca">primera sesión</span></h2><p>Lo que casi nadie explica y todos se preguntan antes de ir.</p></div>
+    <div class="cuatro">
+      <article><i>01 · QUÉ ES</i><h3>Hablar, pero con método</h3><p>Una psicoterapia no es un consejo ni una charla amistosa: tiene <b>objetivos</b>, <b>técnicas</b> y una forma de medir si funciona. Cada terapia de esta página tiene estudios detrás.</p></article>
+      <article><i>02 · EL PRIMER DÍA</i><h3>Primero se escucha</h3><p>La primera o las primeras dos sesiones son de <b>evaluación</b>: qué te trae, desde cuándo, cómo es tu vida. Al final se acuerdan metas. Puedes preguntar todo: método, duración, costo.</p></article>
+      <article><i>03 · CUÁNTO DURA</i><h3>Menos de lo que se cree</h3><p>Muchas terapias breves duran <b>entre 8 y 20 sesiones</b> de unos 50 minutos, una por semana. Los problemas de personalidad suelen requerir <b>uno o dos años</b>.</p></article>
+      <article><i>04 · ¿PSICÓLOGO O PSIQUIATRA?</i><h3>Se complementan</h3><p>El <b>psicólogo</b> evalúa y hace psicoterapia. El <b>psiquiatra</b> es médico: diagnostica y puede recetar. En muchos casos lo mejor es trabajar con los dos.</p></article>
+    </div>
+    <div class="alianza"><b>+1</b><p><strong>Lo que más predice que una terapia funcione</strong> es una buena relación con el terapeuta: sentirte escuchado y de acuerdo con las metas. Si después de unas sesiones no lo sientes, se puede decir, y también se puede cambiar.</p></div>
+  </section>
+
+  <section class="shell finder" id="buscador">
+    <div class="izq">
+      <span class="kick">Buscador</span>
+      <h2>¿Qué terapia sirve para…?</h2>
+      <p>Elige un trastorno y verás qué terapias tienen evidencia para él, ordenadas por respaldo.</p>
+      <label class="sel"><select id="selT"><option value="">Elige un trastorno</option></select></label>
+      <div class="ley">
+        <span><i class="ev p">Primera opción</i>Recomendada en las guías clínicas como tratamiento de elección.</span>
+        <span><i class="ev e">Con evidencia</i>Estudios controlados a favor, aunque no sea la primera opción.</span>
+        <span><i class="ev a">Como apoyo</i>Útil junto a otro tratamiento, o con evidencia aún limitada.</span>
+      </div>
+    </div>
+    <div id="resT"></div>
+  </section>
+
+  <div class="fams"><div class="shell" id="fams"></div></div>
+  <div class="shell" id="grupos"></div>
+  <p class="vacio shell" id="vacio">No hay ninguna terapia con esa palabra. Prueba con otra o usa el buscador por trastorno.</p>
+</main>
+
+<main id="ficha" class="shell"></main>
+
+<footer><div class="shell">Psyches AI explica; no diagnostica ni receta. Los niveles de evidencia son un resumen orientativo de guías clínicas (como NICE, APA y OMS) y de la literatura científica, con fines educativos. Si estás en crisis en Perú, llama gratis a la Línea 113, opción 5. Fotos libres vía Wikimedia Commons y Openverse: Alexander Dummer (CC0) · Ali Inay (CC0) · Andre Hunter (CC0) · Anna Vander Stel (CC0) · Anthony DELANOIX (CC0) · Austin Neill (CC0) · Autumn Goodman (CC0) · Cindy Chen (CC0) · Dani Corona (CC0) · Jakob Owens (CC0) · Jean Lakosnyk (CC0) · Julia Caesar (CC0) · Ján Jakub Naništa (CC0) · Katie Treadway (CC0) · Les Anderson (CC0) · Leslie Science & Nature Center (CC BY-SA 2.0) · Levi Guzman (CC0) · Naassom Azevedo (CC0) · PICSELI (CC0) · Pablo Heimplatz (CC0) · Thought Catalog (CC0) · Tim Wright (CC0) · Toa Heftiba (CC0) · frank mckenna (CC0) · freestocks.org (CC0) · kosal ley (CC0) · rawpixel.com (CC0).</div></footer>
+
+<script>
+const FAMT=[
+ {k:'cc',n:'Cognitivo-conductuales',d:'Trabajan con lo que piensas y lo que haces hoy. Son estructuradas, con tareas entre sesiones y las que más se han medido.',c:'#0073ea'},
+ {k:'to',n:'Tercera generación',d:'No pelean con la emoción: enseñan a notarla, aceptarla y actuar igual hacia lo que importa.',c:'#14a38b'},
+ {k:'tr',n:'Trauma',d:'Ayudan a que un recuerdo muy fuerte deje de vivirse como si estuviera pasando otra vez.',c:'#5a55d6'},
+ {k:'re',n:'Relacionales y profundas',d:'Miran los patrones que se repiten con los demás y de dónde vienen.',c:'#23468f'},
+ {k:'fa',n:'Familia y motivación',d:'Suman a la familia o trabajan las ganas de cambiar, que no siempre están desde el inicio.',c:'#0b98c9'},
+ {k:'me',n:'Apoyo médico',d:'Medicación indicada por un médico, que muchas veces se combina con psicoterapia.',c:'#ffc94a'}
+];
+/* dial: [quien, texto] · quien: T terapeuta, P paciente, F familiar, D médico, n narración */
+const TE=[
+/* ======================= COGNITIVO-CONDUCTUALES ======================= */
+{id:'tcc',s:'TCC',n:'Terapia cognitivo-conductual',fam:'cc',ori:'Aaron T. Beck y Albert Ellis · años 60',
+res:'Revisa los pensamientos automáticos y prueba nuevas conductas para cambiar cómo te sientes.',
+exp:'Parte de una idea sencilla: no nos altera solo lo que pasa, sino lo que nos decimos sobre lo que pasa. Esos pensamientos llegan solos, rápidos y suenan a verdad. La TCC enseña a cazarlos, a revisarlos como si fueran hipótesis y a comprobarlos con hechos. Cuando el pensamiento cambia, cambian la emoción y la conducta, y al revés.',
+idea:'Tus pensamientos son hipótesis, no hechos.',
+dat:['Entre 12 y 20 sesiones','Semanal, unos 50 minutos','Individual o en grupo'],
+dial:[['T','¿Qué pasó por tu mente cuando tu jefe no respondió tu mensaje?'],['P','Que hice algo mal. Que me van a despedir.'],['T','Del 0 al 100, ¿cuánto te lo creíste en ese momento?'],['P','Noventa.'],['T','¿Qué datos tienes a favor? ¿Y en contra?'],['P','Bueno… la semana pasada me felicitó. Y tarda en responderle a todos.'],['T','Si un amigo te contara esto, ¿qué le dirías?'],['P','Que seguro estaba ocupado.'],['n','Ahora se lo cree un 40 %. La angustia baja con el número.']],
+tarea:'Registro de pensamientos: cada vez que el ánimo cae, anotar la situación, el pensamiento, la emoción del 0 al 100 y una respuesta alternativa.',
+pasos:[['Evaluación','Se define el problema y se miden los síntomas al inicio.'],['Formulación','Terapeuta y paciente dibujan juntos el círculo: situación, pensamiento, emoción, conducta.'],['Intervención','Se revisan pensamientos y se prueban conductas nuevas, sesión a sesión.'],['Prevención de recaídas','Se arma un plan propio para cuando vuelvan las señales.']],
+tec:[['Cuestionamiento socrático','Preguntas que ayudan a revisar un pensamiento en vez de discutirlo.'],['Registro de pensamientos','Una tabla para atrapar el pensamiento automático y responderle.'],['Experimentos conductuales','Poner a prueba una predicción en la vida real.'],['Psicoeducación','Entender cómo funciona el problema quita miedo y culpa.']],
+para:[['f32','p'],['f41-1','p'],['f40-1','p'],['f41-0','p'],['f45-22','p'],['f45-21','p'],['f50-81','p'],['f20','e','TCC para psicosis, junto a la medicación'],['f22','e'],['f34-0','e'],['f45-1','e'],['f48-1','e'],['tdah','e','Versión para adultos'],['f60-6','e'],['f63-0','e'],['f60-7','e','Con entrenamiento en asertividad'],['f44-4','e','Junto a fisioterapia especializada'],['f31','a','Junto a la medicación']],
+mit:[['Es pensar en positivo.','Es pensar con datos. A veces el pensamiento negativo es correcto, y entonces se trabaja el problema real.'],['Ignora el pasado.','Se centra en el presente, pero mira de dónde vienen las creencias cuando hace falta.'],['Es fría, de manual.','La relación con el terapeuta pesa mucho en el resultado; el manual es el mapa, no el viaje.']],
+lim:'Pide tareas entre sesiones. En una depresión muy profunda, al principio cuesta pensar: suele empezarse por la activación conductual.',
+rel:['ac','exp','act','tcce']},
+
+{id:'ac',s:'AC',n:'Activación conductual',fam:'cc',ori:'Peter Lewinsohn · años 70; Neil Jacobson y Christopher Martell · 2000',
+res:'En la depresión no se espera a tener ganas: se hace primero, y las ganas vuelven después.',
+exp:'La depresión empuja a dejar de hacer cosas: se cancela, se queda en cama, se evita. A corto plazo alivia, pero quita todo lo que daba placer o sentido y el ánimo cae más. La activación conductual rompe ese círculo con un plan concreto: actividades pequeñas, elegidas según lo que a la persona le importa, que se programan como citas. En un estudio grande funcionó tan bien como los antidepresivos en depresión moderada y grave.',
+idea:'No esperes a tener ganas para hacer. Haz, y las ganas vuelven.',
+dat:['Entre 12 y 24 sesiones','Semanal','Individual o en grupo'],
+dial:[['T','Miremos tu registro. ¿Qué hiciste el martes?'],['P','Nada. Me quedé en la cama porque no tenía ganas.'],['T','¿Y cómo estaba tu ánimo después, del 0 al 10?'],['P','En 2. Peor.'],['T','¿Y el jueves, cuando saliste a comprar pan?'],['P','Un 4… raro, porque no quería ir.'],['T','Ahí está la pista: el ánimo siguió a la acción, no al revés. ¿Qué actividad pequeña probamos esta semana?'],['P','Caminar quince minutos después del almuerzo.']],
+tarea:'Agenda de actividades: anotar cada hora qué se hizo y el ánimo del 0 al 10, y cumplir 3 actividades programadas.',
+pasos:[['Registro','Una semana anotando actividades y ánimo, hora por hora.'],['Valores','Qué importa: familia, salud, trabajo, disfrute.'],['Programación','Actividades pequeñas y concretas, de menos a más.'],['Evitación','Se detectan los escapes y se cambian por acciones.']],
+tec:[['Registro de actividad y ánimo','Muestra qué sube y qué baja el ánimo.'],['Programación graduada','Empezar por lo mínimo posible y subir de a poco.'],['Análisis de la evitación','Qué se evita, qué alivio da y qué cuesta a la larga.'],['Actividades según valores','No cualquier cosa: lo que le da sentido a esa persona.']],
+para:[['f32','p'],['f34-1','e'],['f43-2','a']],
+mit:[['Es decirle a alguien deprimido «anímate y sal».','Es un plan medido, con pasos mínimos y ajustados a la energía de cada día.'],['Si no disfruto la actividad, no sirve.','Al principio casi nunca se disfruta. El placer vuelve después de varias repeticiones.']],
+lim:'Si hay ideas de muerte, primero va la seguridad. Si la depresión es bipolar, se coordina con el psiquiatra.',
+rel:['tcc','tip','mbct']},
+
+{id:'exp',s:'EXP',n:'Terapia de exposición',fam:'cc',ori:'Joseph Wolpe · años 50; versión actual de Michelle Craske',
+res:'Acercarse paso a paso a lo que da miedo, hasta que el cerebro aprende que no era peligroso.',
+exp:'El miedo se mantiene porque se evita: cada vez que uno escapa, el cerebro confirma que había peligro. En la exposición se arma una escalera de situaciones de menor a mayor miedo y se sube peldaño a peldaño, quedándose el tiempo suficiente para comprobar que lo temido no ocurre o se puede soportar. Puede ser en vivo, en imaginación, con sensaciones del cuerpo o con realidad virtual.',
+idea:'El miedo se aprende. Y lo que se aprende se puede reaprender.',
+dat:['Entre 8 y 16 sesiones','A veces una sola sesión larga','Siempre gradual y pactada'],
+dial:[['n','Fobia a los ascensores. Escalón 6 de 10.'],['T','Estamos dentro. ¿Cuánta ansiedad ahora, del 0 al 100?'],['P','Ochenta. Quiero salir.'],['T','Es normal. Quédate, respira normal. ¿Qué te dice tu mente que va a pasar?'],['P','Que me voy a quedar sin aire.'],['T','Subamos y bajemos cinco veces y anotamos qué pasa de verdad.'],['n','En la quinta vuelta, 35. La predicción no se cumplió: eso es lo que aprende el cerebro.']],
+tarea:'Practicar el escalón de la semana todos los días, sin conductas de seguridad, y anotar la ansiedad al inicio y al final.',
+pasos:[['Entender el miedo','Por qué evitar lo mantiene y qué predice la mente.'],['Escalera','Una lista de situaciones de 0 a 100 de miedo.'],['Subir','Cada peldaño se repite hasta que deja de ser una amenaza.'],['Soltar apoyos','Se quitan las conductas de seguridad: el agua, el acompañante, el celular.']],
+tec:[['En vivo','Enfrentar la situación real: el ascensor, el perro, la reunión.'],['Interoceptiva','Provocar a propósito las sensaciones temidas: girar, correr, respirar por una pajita.'],['En imaginación','Recorrer mentalmente un recuerdo o una escena temida.'],['Realidad virtual','Alturas, aviones o público, sin salir de la consulta.']],
+para:[['f40-2','p','A veces en una sola sesión de unas 3 horas'],['f40-0','p'],['f41-0','p','Exposición a las sensaciones del cuerpo'],['f40-1','p'],['f93-0','p'],['f43-1','p','Exposición prolongada'],['f41-1','e','Exposición a la incertidumbre'],['f45-21','e']],
+mit:[['Es tirar a alguien a lo que más miedo le da.','Es gradual, pactada y nunca por sorpresa. La persona decide cada paso.'],['Basta con aguantar.','Funciona cuando se dejan las conductas de seguridad y se comprueba la predicción.']],
+lim:'En el trauma, la exposición la guía un profesional formado. Con algunos problemas médicos, la exposición interoceptiva se ajusta.',
+rel:['epr','tcct','tcc']},
+
+{id:'epr',s:'EPR',n:'Exposición con prevención de respuesta',fam:'cc',ori:'Victor Meyer · 1966; Edna Foa',
+res:'El tratamiento central del TOC: exponerse a la duda sin hacer el ritual.',
+exp:'En el TOC aparece una duda o una imagen que angustia y la persona hace algo para calmarla: lavar, revisar, preguntar, rezar, contar. El alivio dura poco y enseña que el ritual era necesario. En la EPR se toca a propósito lo que dispara la obsesión y se deja pasar la ansiedad sin hacer el ritual. Al no obedecer, la angustia baja sola y el TOC pierde su premio.',
+idea:'Puedes sentir las ganas sin obedecerlas.',
+dat:['Entre 12 y 20 sesiones','Semanal o intensiva (varias por semana)','Con práctica diaria'],
+dial:[['T','Hoy tocamos el pomo de la puerta del baño y no nos lavamos durante una hora.'],['P','¿Y si me contagio de algo?'],['T','Esa es la duda del TOC. No vamos a responderla: vamos a convivir con ella. ¿Qué número marca ahora?'],['P','Setenta. No puedo no lavarme.'],['T','Puedes sentir las ganas sin obedecerlas. Volvemos a medir en diez minutos.'],['n','A la hora, 30. Sin lavarse y sin preguntar «¿seguro que está bien?».']],
+tarea:'Dos ejercicios diarios de la lista, de 45 a 60 minutos, sin rituales y sin pedir que alguien tranquilice.',
+pasos:[['Mapa del TOC','Obsesiones, rituales visibles y rituales mentales.'],['Jerarquía','Situaciones ordenadas por la angustia que generan.'],['Exposición','Se enfrenta cada nivel bloqueando el ritual.'],['Familia','Se acuerda dejar de participar en los rituales y de dar seguridad.']],
+tec:[['Exposición en vivo','Contacto real con lo temido: tocar, dejar sin revisar, dejar desordenado.'],['Prevención de respuesta','No lavar, no revisar, no preguntar, no neutralizar.'],['Exposición en imaginación','Para obsesiones que no se pueden tocar, como un pensamiento.'],['Fin de la reaseguración','Preguntar «¿seguro?» también es un ritual, y se trabaja.']],
+para:[['f42','p'],['f45-22','p'],['f42-3','e','Adaptada a la acumulación'],['f45-21','e']],
+mit:[['Basta con entender de dónde viene la obsesión.','Entenderla rara vez la calma: lo que funciona es dejar de obedecerla.'],['Hay que hacerlo todo de golpe.','Se sube de forma gradual, al ritmo que la persona acuerda.']],
+lim:'Si el TOC es grave, se combina con medicación (ISRS). Requiere constancia: la práctica entre sesiones es la mitad del tratamiento.',
+rel:['exp','act','med']},
+
+{id:'tcci',s:'TCC-I',n:'TCC para el insomnio',fam:'cc',ori:'Richard Bootzin · 1972; Arthur Spielman; Charles Morin',
+res:'El primer tratamiento para el insomnio, antes que las pastillas: reeduca al cerebro para dormir.',
+exp:'El insomnio suele empezar por un estrés puntual y se queda por lo que hacemos para compensar: acostarnos antes, quedarnos en la cama despiertos, dormir siesta, preocuparnos por dormir. El cerebro termina asociando la cama con estar despierto. La TCC-I concentra el sueño con un horario fijo, devuelve a la cama su función y trabaja la preocupación. Sus efectos duran más que los de los hipnóticos.',
+idea:'Menos horas en cama, mejor sueño.',
+dat:['Entre 4 y 8 sesiones','Semanal o quincenal','Individual, en grupo o digital'],
+dial:[['T','Tu diario dice que estás 9 horas en la cama y duermes 5 y media.'],['P','Sí, me acuesto temprano para recuperar.'],['T','Por eso el sueño se vuelve ligero y cortado. Esta semana tu horario será de 12:30 a 6:30, sin siestas.'],['P','¿Dormir menos? Voy a estar muerto.'],['T','Los primeros días cuesta. Pero el sueño se concentra. Cuando duermas casi todo el tiempo que estás en cama, sumamos 15 minutos.']],
+tarea:'Diario de sueño cada mañana: hora de acostarse, cuánto tardó en dormirse, despertares y hora de levantarse.',
+pasos:[['Diario de sueño','Dos semanas para ver el patrón real.'],['Ventana de sueño','Horario fijo ajustado a lo que se duerme de verdad.'],['Control de estímulos','La cama solo para dormir; si no hay sueño, levantarse.'],['Ajuste','Se amplía la ventana según la eficiencia del sueño.']],
+tec:[['Restricción del tiempo en cama','Concentra y profundiza el sueño.'],['Control de estímulos','Acostarse solo con sueño; salir de la cama si no llega en unos 20 minutos.'],['Reestructuración','Cambiar la idea «si no duermo 8 horas, mañana será un desastre».'],['Higiene del sueño','Luz, café, alcohol y pantallas, como complemento.']],
+para:[['f51-0','p'],['f32','a','Si hay insomnio junto a la depresión'],['f43-1','a','Si el insomnio persiste tras tratar el trauma']],
+mit:[['La higiene del sueño basta.','Sola tiene poco efecto. Lo que funciona es el paquete completo, sobre todo la restricción.'],['Las pastillas funcionan mejor.','Ayudan a corto plazo, pero la TCC-I gana a largo plazo y no crea tolerancia.']],
+lim:'La restricción del sueño se hace con supervisión en trastorno bipolar, epilepsia o trabajos de riesgo (por ejemplo, conducir).',
+rel:['ipsrt','tcc','irt']},
+
+{id:'tcce',s:'TCC-E',n:'TCC mejorada para alimentarios',fam:'cc',ori:'Christopher Fairburn · 2008',
+res:'Rompe el círculo de restricción, atracón y compensación, y trabaja el peso que tiene la imagen corporal.',
+exp:'En los trastornos alimentarios el valor personal queda atado al peso y a la figura. Eso lleva a dietas estrictas; la restricción prepara el atracón, y el atracón trae culpa y más restricción o conductas para compensar. La TCC-E ataca ese motor: comidas regulares, registro en el momento y trabajo con la sobrevaloración del cuerpo. Es transdiagnóstica: sirve para bulimia, atracón y otras formas.',
+idea:'La restricción prepara el atracón.',
+dat:['Unas 20 sesiones','40 si el peso es bajo','Individual'],
+dial:[['T','Veamos tu registro. El atracón del jueves, ¿qué habías comido antes ese día?'],['P','Casi nada. Quería compensar lo del miércoles.'],['T','Ese es el motor: la restricción prepara el atracón. Esta semana: tres comidas y dos meriendas, cada tres o cuatro horas, aunque no tengas hambre.'],['P','Me da miedo engordar.'],['T','Por eso nos pesaremos juntos una vez por semana, aquí. Datos en vez de suposiciones.']],
+tarea:'Registro en el momento de cada comida, con lo que se pensó y sintió, y cumplir el horario de comidas regulares.',
+pasos:[['Arranque','Comer regular y pesaje compartido semanal.'],['Revisión','Qué mantiene el problema en cada persona.'],['Núcleo','Imagen corporal, dieta, emociones y disparadores.'],['Futuro','Plan para sostener los cambios y detectar recaídas.']],
+tec:[['Alimentación regular','Comidas cada 3-4 horas para cortar el hambre extrema.'],['Pesaje colaborativo','Una vez por semana, en sesión, para desactivar el chequeo constante.'],['Exposición a alimentos','Reintroducir de a poco los alimentos prohibidos.'],['Imagen corporal','Reducir el chequeo en el espejo y la comparación.']],
+para:[['f50-2','p'],['f50-81','p'],['f50-0','e','En adultos, junto al seguimiento médico']],
+mit:[['Es una dieta controlada.','Es lo contrario: se trabaja salir de la lógica de la dieta.'],['Si el peso es normal, no es grave.','La bulimia y el atracón pueden ser graves con peso normal.']],
+lim:'Con peso muy bajo o riesgo médico, primero va la estabilización física. En adolescentes con anorexia, la primera opción es el tratamiento basado en la familia.',
+rel:['fbt','tcc','dbt']},
+
+{id:'cbit',s:'CBIT',n:'Reversión de hábitos (CBIT)',fam:'cc',ori:'Nathan Azrin y Gregory Nunn · 1973; CBIT · 2010',
+res:'Aprender a notar el aviso antes del tic o del tirón y responder con un movimiento que lo impide.',
+exp:'Muchos tics y conductas como tirarse del pelo vienen precedidos de una sensación: un cosquilleo, una tensión, una urgencia. La reversión de hábitos entrena a detectar ese aviso y a responder con una conducta incompatible durante un minuto, hasta que la urgencia pasa. CBIT suma el análisis de las situaciones que empeoran los tics y el apoyo de alguien cercano.',
+idea:'Cada tic avisa antes de llegar.',
+dat:['Entre 8 y 10 sesiones','Semanal','Individual, con un familiar de apoyo'],
+dial:[['T','¿Qué sientes justo antes de tirar del pelo?'],['P','Un cosquilleo en la ceja… y casi siempre pasa viendo series.'],['T','Ese es el aviso. Cuando aparezca, cierra el puño y aprieta suave un minuto: con la mano ocupada no se puede tirar.'],['P','¿Solo eso?'],['T','Eso y preparar el sofá: una pelota a mano mientras ves series. Lo anotamos cada día.']],
+tarea:'Contar los episodios cada día y practicar la respuesta competitiva frente al espejo 3 veces.',
+pasos:[['Registro','Cuándo, dónde y cuántas veces.'],['Conciencia','Aprender a notar el aviso previo.'],['Respuesta competitiva','Un movimiento que hace imposible el tic o el tirón.'],['Entorno','Cambiar lo que facilita la conducta.']],
+tec:[['Entrenamiento en conciencia','Detectar el aviso y el inicio del movimiento.'],['Respuesta competitiva','Por ejemplo, cerrar el puño o respirar lento con el diafragma.'],['Apoyo social','Alguien cercano reconoce los avances.'],['Relajación','Reduce la tensión que aumenta los tics.']],
+para:[['f95-2','p'],['f63-3','p']],
+mit:[['Reprimir un tic hace que vuelva más fuerte.','Los estudios no muestran ese efecto rebote.'],['Es solo fuerza de voluntad.','Es una habilidad que se entrena con práctica.']],
+lim:'Si los tics son muy intensos o hay TDAH o TOC asociado, se combina con otros tratamientos.',
+rel:['epr','pad','tcc']},
+
+{id:'irt',s:'IRT',n:'Ensayo en imaginación',fam:'cc',ori:'Barry Krakow · años 90',
+res:'Reescribir una pesadilla despierto y ensayar el nuevo final cada día.',
+exp:'Las pesadillas que se repiten funcionan como un hábito del cerebro. En esta terapia se elige una pesadilla, se cambia lo que la persona quiera (el final, un detalle o toda la historia) y se ensaya el nuevo sueño en la imaginación unos minutos al día. No hace falta revivir el trauma con detalle: basta con cambiar el guion.',
+idea:'Si el cerebro aprendió la pesadilla, puede aprender otro final.',
+dat:['Entre 1 y 4 sesiones','Ensayo diario de 10-20 minutos','Individual o en grupo'],
+dial:[['T','Escribe la pesadilla y cambia lo que quieras: el final, un detalle, todo.'],['P','En el sueño me persiguen por un pasillo. ¿Puedo poner que la puerta se abre a una playa?'],['T','Perfecto. Ahora, cada día, diez minutos, imagina el sueño nuevo con todos los detalles.'],['P','¿Y eso cambia lo que sueño?'],['T','Con práctica, muchas veces sí: las pesadillas bajan en número y en intensidad.']],
+tarea:'Leer e imaginar el sueño reescrito 10 minutos al día, y anotar las pesadillas de la semana.',
+pasos:[['Psicoeducación','Las pesadillas como un hábito aprendido.'],['Elegir','Empezar por una pesadilla menos intensa.'],['Reescribir','Cambiar el guion a gusto de la persona.'],['Ensayar','Imaginar la versión nueva cada día.']],
+tec:[['Reescritura','El cambio puede ser pequeño o total.'],['Ensayo en imaginación','Repetir el nuevo guion despierto.'],['Diario de pesadillas','Medir frecuencia e intensidad.'],['Relajación previa','Para dormir con menos activación.']],
+para:[['f51-5','p'],['f43-1','e','Para las pesadillas del trauma']],
+mit:[['Hay que interpretar qué significa el sueño.','Aquí no se interpreta: se cambia.'],['Hay que revivir el trauma.','No es necesario; el foco está en el guion nuevo.']],
+lim:'Si las pesadillas son parte de un TEPT activo, se suele tratar también el trauma.',
+rel:['tcct','tcci','exp']},
+
+{id:'rp',s:'TRP',n:'Terapia de resolución de problemas',fam:'cc',ori:'Thomas D\'Zurilla y Arthur Nezu · 1971',
+res:'Convertir un «todo está mal» en problemas concretos, con soluciones que se prueban.',
+exp:'Cuando uno está agobiado, los problemas se ven como una sola masa imposible. Esta terapia enseña un método en cinco pasos: definir el problema de forma concreta, pensar muchas soluciones sin juzgarlas, evaluarlas, poner una en marcha y revisar qué pasó. También trabaja la actitud ante los problemas: verlos como algo que se puede abordar, no como una amenaza.',
+idea:'Un problema bien definido ya está medio resuelto.',
+dat:['Entre 6 y 12 sesiones','Semanal','Individual o en grupo; breve'],
+dial:[['P','Todo está mal: el trabajo, las deudas, mi pareja.'],['T','Escojamos uno y hagámoslo concreto. ¿Cuál te quita más el sueño?'],['P','Las deudas.'],['T','Dime todas las salidas posibles, aunque suenen absurdas. Después las puntuamos.'],['P','Vender la moto, hablar con el banco, pedir a mi hermano, trabajar los sábados…'],['T','Bien. ¿Cuál tiene mejor balance entre esfuerzo y resultado para empezar esta semana?']],
+tarea:'Hoja de resolución de problemas con un solo problema concreto y un primer paso con fecha.',
+pasos:[['Definir','Qué pasa, cuándo, quién y qué se quiere lograr.'],['Generar','Muchas alternativas, sin criticarlas.'],['Decidir','Pros y contras, y elegir.'],['Probar y revisar','Ejecutar y evaluar el resultado.']],
+tec:[['Lluvia de ideas','Cantidad antes que calidad.'],['Análisis de pros y contras','A corto y a largo plazo.'],['Plan de acción','Pasos pequeños con fecha.'],['Orientación al problema','Cambiar «no puedo» por «¿qué puedo probar?».']],
+para:[['f43-2','e'],['f32','e'],['f41-1','a']],
+mit:[['Es dar consejos.','El terapeuta no da la solución: enseña el método para encontrarla.'],['Solo sirve para problemas prácticos.','También se usa con conflictos de pareja o familiares.']],
+lim:'Si la depresión es grave, se combina con otros tratamientos.',
+rel:['tcc','ac','pap']},
+
+{id:'cbasp',s:'CBASP',n:'CBASP para la depresión crónica',fam:'cc',ori:'James McCullough · 2000',
+res:'Para la depresión que dura años: ver cómo la propia conducta influye en lo que pasa con los demás.',
+exp:'En la depresión crónica muchas personas sienten que nada de lo que hacen cambia nada. CBASP trabaja con situaciones concretas recientes: qué pasó, qué quería la persona y qué consiguió. Así se descubre la conexión entre conducta y resultado. El terapeuta también se implica de forma personal y explícita, para mostrar que esta relación es distinta de las que hicieron daño.',
+idea:'Lo que haces cambia lo que pasa.',
+dat:['Entre 16 y 24 sesiones','Semanal','Individual'],
+dial:[['T','Cuéntame la situación del lunes: principio, medio y final.'],['P','Le pedí ayuda a mi hermana, me dijo que no podía y me fui sin decir nada.'],['T','¿Qué querías que pasara?'],['P','Que me ayudara.'],['T','¿Y qué pasó?'],['P','Nada… porque me fui.'],['T','¿Qué podrías hacer distinto para acercarte a lo que querías?']],
+tarea:'Hoja de análisis de situaciones con una interacción de la semana.',
+pasos:[['Historia','Lista de personas importantes y lo que dejaron.'],['Análisis de situaciones','Resultado deseado frente a resultado real.'],['Relación terapéutica','Se usa a propósito como experiencia distinta.'],['Generalizar','Nuevas formas de actuar con los demás.']],
+tec:[['Análisis de situaciones','Paso a paso de una interacción concreta.'],['Implicación personal disciplinada','El terapeuta dice cómo le afecta la conducta del paciente.'],['Discriminación interpersonal','Diferenciar al terapeuta de quienes hicieron daño.'],['Entrenamiento en asertividad','Pedir, decir que no, poner límites.']],
+para:[['f34-1','e','La terapia diseñada para la depresión crónica'],['f32','e','Depresión recurrente o que no remite']],
+mit:[['La depresión crónica no tiene tratamiento.','Responde, sobre todo combinando psicoterapia y medicación.'],['Es carácter, no se cambia.','Muchos patrones se aprendieron y pueden reaprenderse.']],
+lim:'En depresión crónica la combinación con antidepresivos suele funcionar mejor que cada uno solo.',
+rel:['tip','tcc','esq']},
+
+/* ======================= TERCERA GENERACIÓN ======================= */
+{id:'dbt',s:'DBT',n:'Terapia dialéctica conductual',fam:'to',ori:'Marsha Linehan · 1993',
+res:'Habilidades concretas para emociones que suben muy rápido y muy alto, y para no hacerse daño.',
+exp:'La DBT nació para personas con emociones muy intensas, impulsos difíciles de frenar y conductas de riesgo. Su nombre viene de unir dos cosas opuestas: aceptarse tal como uno es y, a la vez, cambiar. Combina terapia individual, un grupo semanal donde se enseñan habilidades como en una clase, apoyo telefónico para usarlas en el momento difícil y un equipo que cuida a los terapeutas.',
+idea:'Aceptarte y cambiar, las dos cosas a la vez.',
+dat:['Programa de 6 a 12 meses','Individual semanal y grupo de habilidades','Apoyo telefónico en momentos de crisis'],
+dial:[['T','Hagamos el análisis en cadena del sábado. ¿Qué pasó justo antes de que todo explotara?'],['P','Él no contestó en dos horas. Pensé que me iba a dejar.'],['T','¿Qué sentiste en el cuerpo y qué hiciste?'],['P','Calor en la cara. Le mandé veinte mensajes.'],['T','¿En qué eslabón podrías haber usado una habilidad?'],['P','Cuando sentí el calor. Agua fría en la cara, como practicamos.'],['T','Exacto. La ola iba a subir igual. La cuestión es si la surfeas o te revuelca.']],
+tarea:'Tarjeta diaria: emociones del día, impulsos del 0 al 5 y qué habilidad se usó.',
+pasos:[['Compromiso','Metas y acuerdos claros desde el inicio.'],['Seguridad','Lo primero es reducir las conductas que ponen en riesgo la vida.'],['Habilidades','Cuatro módulos que se aprenden en grupo.'],['Vida que valga la pena','Metas propias más allá de la crisis.']],
+tec:[['Mindfulness','Observar lo que pasa dentro sin reaccionar en automático.'],['Tolerancia al malestar','Pasar una crisis sin empeorarla: frío, ejercicio intenso, respiración.'],['Regulación emocional','Entender las emociones y hacer lo contrario de lo que la emoción empuja.'],['Efectividad interpersonal','Pedir y decir que no sin romper la relación.'],['Análisis en cadena','Reconstruir eslabón por eslabón lo que llevó a una conducta problema.']],
+para:[['f60-3','p'],['f50-81','e'],['f50-2','a'],['f43-1','e','Versión adaptada para trauma'],['f10','e','Versión adaptada para consumo']],
+mit:[['Es solo para el trastorno límite.','Nació ahí, pero se adaptó a adolescentes, alimentarios, consumo y trauma.'],['Las habilidades son trucos para calmarse.','Son un sistema completo que se practica durante meses.']],
+lim:'Exige compromiso con el programa completo. Si hay riesgo suicida, el plan de seguridad va primero. En Perú, Línea 113, opción 5.',
+rel:['mbt','esq','act']},
+
+{id:'act',s:'ACT',n:'Terapia de aceptación y compromiso',fam:'to',ori:'Steven C. Hayes · 1999',
+res:'Dejar de pelear con lo que se siente y moverse hacia lo que importa, con la emoción a cuestas.',
+exp:'Muchas veces el sufrimiento crece por la lucha para no sentir: evitar, distraerse, controlar. ACT propone otra relación con los pensamientos y emociones: notarlos como lo que son, palabras y sensaciones que pasan, sin dejar que manden. Después se aclaran los valores de la persona y se dan pasos concretos hacia ellos, aunque la ansiedad o la tristeza vengan de acompañantes.',
+idea:'No tienes que sentirte bien para vivir bien.',
+dat:['Entre 8 y 16 sesiones','Semanal','Individual o en grupo'],
+dial:[['P','Necesito quitarme esta ansiedad antes de volver a la universidad.'],['T','¿Cuánto tiempo llevas intentando quitarla?'],['P','Dos años.'],['T','¿Y si la pregunta no fuera cómo quitarla, sino qué harías si la ansiedad viniera contigo?'],['P','Volvería a clase… con miedo.'],['T','Probemos algo: di «tengo el pensamiento de que voy a fracasar» en lugar de «voy a fracasar». ¿Notas la diferencia?'],['P','Se siente más… lejos. Como un comentario.']],
+tarea:'Una acción pequeña al día hacia un valor elegido, anotando qué pensamientos aparecieron y si se hizo igual.',
+pasos:[['Desesperanza creativa','Ver que la lucha contra la emoción no ha funcionado.'],['Aceptar y separarse','Hacer espacio a lo que se siente y tomar distancia de los pensamientos.'],['Valores','Qué tipo de persona se quiere ser.'],['Acción comprometida','Pasos concretos, con la emoción incluida.']],
+tec:[['Defusión','Ver el pensamiento como pensamiento: «estoy teniendo la idea de que…».'],['Aceptación','Abrir espacio a la emoción en vez de empujarla.'],['Valores','Una brújula, no una meta que se tacha.'],['Metáforas','El tablero de ajedrez, los pasajeros del autobús, las arenas movedizas.']],
+para:[['f41-1','e'],['f45-1','e','Muy usada en dolor crónico'],['f32','e'],['f42','e'],['f45-21','e'],['f20','a','Junto al tratamiento habitual']],
+mit:[['Aceptar es resignarse.','Aceptar la emoción no es aceptar la situación: es dejar de gastar energía en no sentir.'],['Es una terapia espiritual.','Viene de la ciencia de la conducta y se ha medido en cientos de estudios.']],
+lim:'Para algunos trastornos, como el TOC o el pánico, suele ir junto a la exposición.',
+rel:['mbct','dbt','exp']},
+
+{id:'mbct',s:'MBCT',n:'Terapia cognitiva basada en mindfulness',fam:'to',ori:'Zindel Segal, Mark Williams y John Teasdale · 2002',
+res:'Un curso de 8 semanas para notar a tiempo el pensamiento que arrastra hacia otra depresión.',
+exp:'Quien ha tenido varias depresiones tiene un camino muy marcado: basta una tristeza normal para que la mente empiece a rumiar y se active la caída. MBCT une la práctica de mindfulness con ideas de la TCC para notar ese arrastre a tiempo y bajarse del tren antes de que acelere. No busca relajarse ni dejar la mente en blanco, sino darse cuenta.',
+idea:'Darte cuenta de que te fuiste ya es la práctica.',
+dat:['8 sesiones semanales','2 horas y media, en grupo','Práctica en casa de 40 minutos diarios'],
+dial:[['n','Sesión 1 del grupo. Ejercicio de la pasa.'],['T','¿Qué notaron al comer la pasa despacio?'],['P','Que nunca miro lo que como. Y que mi mente se fue tres veces a la reunión de mañana.'],['T','Perfecto. Darse cuenta de que uno se fue es la práctica. Sin juzgar, volvemos.'],['P','¿Y si se va cien veces?'],['T','Se vuelve cien veces. Ese músculo es el que frena la rumiación.']],
+tarea:'Escaneo corporal guiado cada día y un momento cotidiano (ducharse, lavar platos) con atención plena.',
+pasos:[['Piloto automático','Notar cuánto se vive sin darse cuenta.'],['Cuerpo','Volver a las sensaciones como ancla.'],['Pensamientos','Verlos como eventos mentales, no como hechos.'],['Plan propio','Señales de recaída y qué hacer con ellas.']],
+tec:[['Escaneo corporal','Recorrer el cuerpo con la atención.'],['Espacio de respiración de 3 minutos','Una pausa breve para el día a día.'],['Meditación sentada','Respiración, sonidos, pensamientos.'],['Plan de acción','Qué hacer cuando aparecen las señales.']],
+para:[['f32','p','Para prevenir recaídas tras 3 o más episodios'],['f41-1','e'],['f34-1','a']],
+mit:[['Es dejar la mente en blanco.','Es notar a dónde va la mente y volver, una y otra vez.'],['Sirve para salir de una depresión grave.','Está pensada sobre todo para prevenir recaídas, cuando la persona ya está mejor.']],
+lim:'Durante una depresión grave o un trauma reciente, la meditación larga puede resultar difícil; se adapta o se pospone.',
+rel:['act','tcc','ac']},
+
+/* ======================= TRAUMA ======================= */
+{id:'tcct',s:'TCC-T',n:'TCC centrada en el trauma',fam:'tr',ori:'Patricia Resick (TPC) y Edna Foa (exposición prolongada) · años 80-90',
+res:'Procesar el recuerdo del trauma y revisar las ideas que dejó: culpa, peligro, desconfianza.',
+exp:'Después de un trauma el recuerdo queda guardado de forma desordenada, se mete sin permiso y se evita todo lo que lo recuerde. Además quedan ideas que pesan: «fue mi culpa», «nada es seguro», «no puedo confiar». Este grupo de terapias incluye la terapia de procesamiento cognitivo, la exposición prolongada y la versión para niños con sus padres. Todas comparten algo: acercarse al recuerdo de forma segura para que deje de mandar.',
+idea:'No se busca olvidar: se busca que el recuerdo deje de mandar.',
+dat:['Entre 8 y 16 sesiones','Semanal, a veces de 90 minutos','Individual; en niños, con los padres'],
+dial:[['P','Si hubiera salido cinco minutos antes, no habría pasado. Fue mi culpa.'],['T','Eso es lo que llamamos un punto de bloqueo. ¿Sabías en ese momento lo que iba a pasar?'],['P','No… nadie podía saberlo.'],['T','Entonces, ¿es culpa o es dolor por algo que no podías prever?'],['P','Es dolor.'],['T','El dolor se puede sentir y procesar. La culpa que no te corresponde, la vamos soltando.']],
+tarea:'Escribir el relato del trauma o leerlo cada día, y completar la hoja de puntos de bloqueo.',
+pasos:[['Estabilizar','Seguridad, psicoeducación y herramientas para la ansiedad.'],['Relato','Contar o escribir lo que pasó, a un ritmo pactado.'],['Revisar ideas','Culpa, seguridad, confianza, control, intimidad.'],['Volver a vivir','Retomar lo que se dejó de hacer por evitar.']],
+tec:[['Puntos de bloqueo','Ideas que frenan la recuperación y se revisan con preguntas.'],['Exposición en imaginación','Recorrer el recuerdo en voz alta con el terapeuta.'],['Exposición en vivo','Volver a lugares seguros que se evitaban.'],['Relato del trauma','En niños, con dibujos o un cuento propio.']],
+para:[['f43-1','p'],['f43-0','e','Versión breve, a partir de las 2 semanas'],['f51-5','a'],['f44-81','a','Dentro de un tratamiento por fases']],
+mit:[['Hablar del trauma lo empeora.','Evitarlo es lo que lo mantiene. Hablarlo con método y a buen ritmo lo procesa.'],['Hay que esperar a que se pase solo.','Muchas personas mejoran solas en semanas; si sigue meses después, conviene tratarlo.']],
+lim:'Si la persona sigue en peligro (por ejemplo, violencia en casa), lo primero es la seguridad.',
+rel:['emdr','exp','pap']},
+
+{id:'emdr',s:'EMDR',n:'EMDR',fam:'tr',ori:'Francine Shapiro · 1987',
+res:'Recordar el trauma mientras se siguen movimientos de lado a lado, hasta que pierde su carga.',
+exp:'EMDR significa desensibilización y reprocesamiento por movimientos oculares. La persona trae a la mente la imagen más difícil del trauma, la creencia negativa que dejó y lo que siente en el cuerpo, mientras sigue con los ojos los dedos del terapeuta o recibe toques alternos. En tandas cortas, el recuerdo se va transformando. La OMS la recomienda para el estrés postraumático. Por qué funcionan los movimientos se sigue estudiando.',
+idea:'El recuerdo no se borra: se guarda donde debía.',
+dat:['Entre 6 y 12 sesiones','Menos si es un solo trauma','Individual'],
+dial:[['T','Trae la imagen del accidente, la frase «estoy en peligro» y nota dónde lo sientes en el cuerpo. Sigue mis dedos.'],['n','Tanda de unos 30 segundos de movimientos de ojos.'],['T','Respira. ¿Qué aparece ahora?'],['P','El ruido… y que después llegó la ambulancia. Que salí.'],['T','Sigue con eso.'],['n','La molestia baja de 8 a 2 en la sesión. Después se instala otra frase: «ya pasó, estoy a salvo».']],
+tarea:'Un breve diario de lo que aparezca entre sesiones y práctica del lugar seguro.',
+pasos:[['Historia y preparación','Se eligen los recuerdos y se enseña el lugar seguro.'],['Evaluación','Imagen, creencia negativa, creencia deseada y molestia de 0 a 10.'],['Reprocesamiento','Tandas de estimulación bilateral hasta que la molestia baja.'],['Instalación y cierre','Se refuerza la creencia positiva y se revisa el cuerpo.']],
+tec:[['Estimulación bilateral','Movimientos oculares, toques o sonidos alternos.'],['Lugar seguro','Un recurso para calmarse dentro y fuera de la sesión.'],['Escala de molestia','Del 0 al 10, para medir el avance.'],['Escaneo corporal','Comprobar que no queda tensión ligada al recuerdo.']],
+para:[['f43-1','p'],['f43-0','a']],
+mit:[['Es hipnosis.','La persona está despierta, consciente y con control en todo momento.'],['Los movimientos de ojos son la magia.','El mecanismo se debate; parte del efecto parece venir del contacto con el recuerdo.']],
+lim:'En disociación grave hace falta una fase larga de estabilización antes de reprocesar.',
+rel:['tcct','exp','pap']},
+
+{id:'pap',s:'PAP',n:'Primeros auxilios psicológicos',fam:'tr',ori:'Guía de la OMS · 2011',
+res:'Lo que se hace en las primeras horas tras una emergencia: proteger, calmar y conectar.',
+exp:'No son una terapia, sino una forma humana de acompañar justo después de algo muy fuerte: un sismo, un accidente, una pérdida repentina. Los puede dar cualquier persona entrenada. Se resumen en tres verbos: observar (quién necesita ayuda y si hay peligro), escuchar (sin presionar a contar) y conectar (con agua, abrigo, información, familia y servicios). No se obliga a nadie a relatar lo que vivió.',
+idea:'Observar, escuchar, conectar.',
+dat:['Un solo encuentro','Minutos u horas','Cualquier persona entrenada'],
+dial:[['n','Media hora después de un sismo.'],['T','Hola, soy voluntaria. ¿Estás herido? ¿Tienes frío? Tengo agua.'],['P','No encuentro a mi hermana.'],['T','Vamos juntos al punto de registro de familias. Me quedo contigo mientras tanto.'],['P','No puedo dejar de temblar.'],['T','Es una reacción normal del cuerpo después de un susto así. Va a ir bajando. Respira conmigo.']],
+tarea:'No hay tareas. Se deja información de dónde pedir ayuda después; en Perú, Línea 113, opción 5.',
+pasos:[['Observar','Seguridad del lugar, necesidades urgentes, reacciones intensas.'],['Escuchar','Acercarse, presentarse, preguntar qué necesita.'],['Conectar','Con necesidades básicas, información, seres queridos y servicios.'],['Cerrar','Dejar recursos y saber a quién derivar.']],
+tec:[['Escucha sin presión','Se escucha a quien quiere hablar, sin pedir detalles.'],['Necesidades básicas','Agua, abrigo, un lugar seguro, información clara.'],['Calmar','Respiración, tono tranquilo, presencia.'],['Derivar','Si alguien no puede cuidarse o tiene riesgo, se busca ayuda profesional.']],
+para:[['f43-0','a','Prevención en las primeras horas'],['f43-1','a','Antes de que aparezca']],
+mit:[['Hay que hacer hablar a todos de lo que pasó.','El relato obligado («debriefing») no se recomienda y puede empeorar.'],['Solo lo pueden dar psicólogos.','Lo puede dar cualquier persona entrenada: rescatistas, docentes, vecinos.']],
+lim:'No reemplaza la atención médica ni la terapia. Si los síntomas siguen varias semanas, se busca evaluación.',
+rel:['tcct','apo','rp']},
+
+/* ======================= RELACIONALES Y PROFUNDAS ======================= */
+{id:'esq',s:'ESQ',n:'Terapia de esquemas',fam:'re',ori:'Jeffrey Young · años 90',
+res:'Detectar los patrones aprendidos en la infancia que se repiten de adulto y cuidar lo que faltó.',
+exp:'Cuando de niños faltó algo básico (seguridad, cariño, límites, ser aceptados), se forman esquemas: lentes que tiñen cómo nos vemos y cómo vemos a los demás. De adultos se activan en momentos concretos y cambiamos de «modo»: el niño herido, el protector que se desconecta, la voz crítica interna. La terapia de esquemas une técnicas cognitivas, vivenciales y de relación, y el terapeuta ofrece, con límites, parte del cuidado que faltó.',
+idea:'Lo que te faltó de niño se puede cuidar de adulto.',
+dat:['De 1 a 3 años en personalidad','Semanal o dos veces por semana','Individual o en grupo'],
+dial:[['T','Siéntate en esta silla y deja hablar a esa voz que te dice que no vales nada.'],['P','«Eres un desastre, siempre lo arruinas todo.»'],['T','¿A quién te recuerda esa voz?'],['P','A mi padre.'],['T','Ahora vuelve a tu silla. Voy a responderle por esa niña que eras: «Era una niña. Necesitaba cuidado, no castigo.»'],['P','Nadie me había defendido así.']],
+tarea:'Tarjeta recordatoria para cuando se active el esquema y diario de modos.',
+pasos:[['Evaluación','Cuestionarios, historia y qué esquemas se activan.'],['Conciencia','Reconocer los modos en el momento.'],['Cambio','Sillas, imaginación, cartas y nuevas conductas.'],['Autonomía','Fortalecer el adulto sano que cuida al niño vulnerable.']],
+tec:[['Rescripción en imaginación','Volver a una escena de la infancia y cambiar lo que pasó, con el terapeuta entrando a proteger.'],['Trabajo con sillas','Dar voz a cada modo y responder a la voz crítica.'],['Reparentalización limitada','El terapeuta da calidez y límites dentro de la relación.'],['Tarjetas recordatorio','Un texto breve para el momento en que se activa el esquema.']],
+para:[['f60-3','e','Una de las tres con más evidencia, junto a DBT y MBT'],['f60-6','e'],['f60-81','e'],['f60-5','e'],['f60-4','a'],['f60-7','a'],['f34-1','a']],
+mit:[['Es culpar a los padres.','Es entender de dónde viene el patrón para cambiarlo, no buscar culpables.'],['Es solo hablar del pasado.','El foco es lo que pasa hoy; el pasado se usa para entenderlo.']],
+lim:'Es larga. En una crisis aguda primero se estabiliza.',
+rel:['dbt','mbt','psd']},
+
+{id:'mbt',s:'MBT',n:'Terapia basada en la mentalización',fam:'re',ori:'Anthony Bateman y Peter Fonagy · años 90',
+res:'Recuperar la capacidad de pensar qué pasa en tu mente y en la de los otros, sobre todo bajo emoción.',
+exp:'Mentalizar es entender lo que uno y los demás hacen según lo que piensan, sienten o desean. Todos lo perdemos un poco cuando la emoción sube, pero algunas personas lo pierden de golpe y leen la mente de los demás con certeza y con lo peor («me odia»). En MBT el terapeuta toma una postura curiosa, de no saber, y frena para pensar juntos qué podría estar pasando en cada mente.',
+idea:'Ponerse curioso por la mente, la tuya y la del otro.',
+dat:['Alrededor de 12 a 18 meses','Individual y grupo semanal','También para adolescentes y familias'],
+dial:[['P','Mi amiga no me saludó. Me odia, seguro.'],['T','Me intriga. ¿Qué otras cosas podrían estar pasando por su cabeza?'],['P','No sé… ¿que no me vio?'],['T','Puede ser. ¿Y qué pasaba por la tuya justo antes de pensar que te odia?'],['P','Ya venía sintiéndome sola.'],['T','Entonces tu propio estado tiñó lo que leíste en ella. Eso es mentalizar: pararse a pensar en mentes.']],
+tarea:'Ante un conflicto, escribir tres explicaciones distintas de por qué la otra persona actuó así.',
+pasos:[['Formulación','Qué dispara la pérdida de la mentalización en cada persona.'],['Grupo psicoeducativo','Qué es mentalizar y por qué se pierde.'],['Trabajo individual y grupal','Frenar, explorar y reconstruir momentos.'],['Cierre','Preparar el fin de la terapia, que suele activar el apego.']],
+tec:[['Postura de no saber','El terapeuta no interpreta: pregunta con curiosidad.'],['Parar y rebobinar','Volver al momento en que se perdió la mentalización.'],['Validación','Reconocer la emoción antes de explorarla.'],['La relación en la sesión','Pensar juntos lo que pasa entre paciente y terapeuta.']],
+para:[['f60-3','e','Una de las tres con más evidencia, junto a DBT y esquemas'],['f60-2','a','Cuando se combina con rasgos límite'],['f32','a']],
+mit:[['Es leer la mente.','Es lo contrario: aceptar que no podemos saber con certeza lo que otro piensa.'],['El terapeuta interpreta lo que te pasa.','El terapeuta pregunta y explora contigo; evita dar explicaciones cerradas.']],
+lim:'Requiere un programa largo. En crisis graves, se coordina con atención psiquiátrica.',
+rel:['dbt','esq','psd']},
+
+{id:'tip',s:'TIP',n:'Terapia interpersonal',fam:'re',ori:'Gerald Klerman y Myrna Weissman · años 70',
+res:'Une el ánimo con lo que pasa en tus relaciones: un duelo, un conflicto, un cambio o la soledad.',
+exp:'La TIP parte de que la depresión casi siempre aparece unida a algo que pasa con los demás. Se elige una de cuatro áreas: un duelo, un conflicto con alguien importante, un cambio de rol (mudarse, jubilarse, ser madre o padre, separarse) o el aislamiento. Durante unas 16 sesiones se trabaja esa área de forma concreta. Es breve, está muy estudiada y se usa en todo el mundo, incluso en grupos comunitarios.',
+idea:'El ánimo vive en las relaciones.',
+dat:['Entre 12 y 16 sesiones','Semanal','Individual o en grupo'],
+dial:[['T','Empezaste a decaer cuando te jubilaste. ¿Qué perdiste con ese cambio, además del sueldo?'],['P','La gente. Mis compañeros. Sentir que servía para algo.'],['T','Entonces el área que vamos a trabajar es un cambio de rol. ¿Qué de lo que te daba el trabajo podrías construir en esta etapa?'],['P','Me gustaría enseñar. A mis nietos o a alguien.'],['T','Empecemos por ahí. ¿A quién podrías llamar esta semana?']],
+tarea:'Un paso concreto con una persona: una llamada, una conversación pendiente, una actividad compartida.',
+pasos:[['Inventario','Quién es importante y cómo están esas relaciones.'],['Área','Duelo, conflicto, cambio de rol o aislamiento.'],['Trabajo','Ensayos de conversaciones, decisiones y nuevas conexiones.'],['Cierre','Revisar lo logrado y las señales de alerta.']],
+tec:[['Inventario interpersonal','Mapa de relaciones actuales.'],['Análisis de la comunicación','Qué se dijo, qué se quiso decir, qué se entendió.'],['Juego de roles','Ensayar una conversación difícil.'],['Rol de enfermo','La depresión se trata como una condición, no como una falla personal.']],
+para:[['f32','p'],['f50-81','e'],['f50-2','e'],['f34-1','e'],['f31-8','e','Junto a los ritmos sociales'],['f32-81','a']],
+mit:[['Es terapia de pareja.','Es individual, aunque se trabajen relaciones.'],['Solo sirve si el problema es con alguien.','También sirve para el aislamiento o los cambios de etapa.']],
+lim:'Si la depresión es grave, se suele combinar con medicación.',
+rel:['ipsrt','cbasp','ac']},
+
+{id:'ipsrt',s:'IPSRT',n:'Terapia de ritmos sociales',fam:'re',ori:'Ellen Frank · 2005',
+res:'Para el trastorno bipolar: proteger los horarios de dormir, comer y moverse, que sostienen el ánimo.',
+exp:'En el trastorno bipolar el reloj interno es especialmente sensible. Una noche sin dormir, un viaje con cambio de horario o una época de fiestas pueden disparar un episodio. Esta terapia une la terapia interpersonal con un registro diario de rutinas, para mantener estables las horas de levantarse, comer, trabajar y dormir, y para manejar los cambios de la vida que alteran esos ritmos.',
+idea:'Horarios estables, ánimo estable.',
+dat:['Semanal al inicio, luego más espaciada','Varios meses','Siempre junto a la medicación'],
+dial:[['T','Tu registro: el viernes te acostaste a las 4 y el sábado almorzaste a las 5 de la tarde.'],['P','Fue la boda de mi primo.'],['T','Pasa. Pero mira: el domingo empezó la aceleración. ¿Qué anclas mantenemos fijas incluso en fiestas?'],['P','Levantarme antes de las 9 y desayunar. Y salir de la fiesta a la 1.'],['T','Bien. Y avisamos a tu pareja: si ve que duermes poco y hablas rápido, te lo dice.']],
+tarea:'Registro de ritmos sociales: hora de levantarse, primer contacto con alguien, comidas, actividad principal y hora de dormir.',
+pasos:[['Historia','Cómo empezaron los episodios anteriores.'],['Ritmos','Registro diario y metas de horario.'],['Área interpersonal','Duelo por la salud perdida, conflictos o cambios.'],['Prevención','Señales tempranas y plan con la familia.']],
+tec:[['Registro de ritmos sociales','Cinco momentos fijos al día.'],['Anclas','Horarios que no se negocian.'],['Duelo por la salud','Aceptar la condición sin rendirse a ella.'],['Plan de señales','Qué hacer ante los primeros síntomas.']],
+para:[['f31','e'],['f31-8','e'],['f34-0','a']],
+mit:[['Con medicación no hace falta.','La medicación es la base, pero los ritmos reducen recaídas.'],['Es solo dormir bien.','Incluye comidas, trabajo, contacto social y manejo de los cambios.']],
+lim:'No reemplaza a los estabilizadores del ánimo. En episodios agudos manda el tratamiento médico.',
+rel:['psi','tip','med']},
+
+{id:'psd',s:'PSD',n:'Terapia psicodinámica',fam:'re',ori:'Raíz en Sigmund Freud; formas breves modernas desde los años 70',
+res:'Descubrir patrones que se repiten sin darse cuenta, también con el propio terapeuta.',
+exp:'Parte de que mucho de lo que sentimos y hacemos tiene motivos que no vemos del todo. En sesión se habla con libertad y el terapeuta ayuda a notar lo que se repite: en las relaciones, en lo que se evita, en lo que pasa con él mismo. Las formas modernas son más activas y breves que el psicoanálisis clásico, y han mostrado eficacia en depresión, ansiedad y personalidad.',
+idea:'Lo que no se mira se repite.',
+dat:['Breve: 16 a 30 sesiones','Larga: uno o más años','Una o dos veces por semana'],
+dial:[['P','Otra vez me fui del trabajo justo cuando me iban a ascender.'],['T','Es la tercera vez que me cuentas que te vas justo antes de que algo salga bien.'],['P','…Nunca lo había visto así.'],['T','¿Qué crees que te da miedo que pase si te quedas?'],['P','Que se den cuenta de que no soy tan bueno.'],['T','Y hoy llegaste diciendo que quizá dejabas la terapia, justo después de una sesión en la que avanzamos.']],
+tarea:'No suele haber tareas: el trabajo ocurre en la sesión, aunque se anima a notar los patrones durante la semana.',
+pasos:[['Exploración','Hablar con libertad sobre lo que preocupa.'],['Foco','Encontrar el conflicto o patrón central.'],['Elaboración','Verlo en la vida, en la historia y en la relación terapéutica.'],['Cierre','Trabajar el final como una despedida.']],
+tec:[['Asociación libre','Decir lo que viene a la mente, sin filtrar.'],['Interpretación','Poner en palabras un patrón que no se veía.'],['Transferencia','Lo que se siente con el terapeuta como espejo de otras relaciones.'],['Defensas','Notar cómo se evita lo que duele.']],
+para:[['f32','e'],['f41-0','e','Versión focalizada en el pánico'],['f60-3','e','Terapia focalizada en la transferencia'],['f60-4','e'],['f60-81','e'],['f45-1','a']],
+mit:[['Es tumbarse en un diván durante años.','Las formas actuales se hacen cara a cara y pueden ser breves.'],['No tiene evidencia.','Las versiones breves y estructuradas tienen estudios controlados a favor.']],
+lim:'Menos indicada como primera opción en TOC, fobias o insomnio, donde otras terapias funcionan más rápido.',
+rel:['esq','mbt','tip']},
+
+{id:'apo',s:'APO',n:'Terapia de apoyo',fam:'re',ori:'Henry Pinsker y otros · siglo XX',
+res:'Una relación estable que sostiene, ordena y fortalece lo que ya funciona en la persona.',
+exp:'La terapia de apoyo no busca transformar la personalidad, sino ayudar a vivir mejor con lo que hay. Ofrece una relación estable y predecible, ayuda a resolver lo de cada semana, refuerza las capacidades de la persona y reduce el aislamiento. Es especialmente útil cuando alguien desconfía mucho, tiene poca energía para cambios grandes o necesita un sostén de largo plazo.',
+idea:'Primero sostener. Desde ahí, crecer.',
+dat:['Duración flexible','Semanal o quincenal','Individual'],
+dial:[['P','Esta semana fue difícil. Casi no salí.'],['T','Y aun así viniste. ¿Qué te ayudó a llegar?'],['P','Pensé que aquí puedo hablar sin que me presionen.'],['T','Aquí vas a tu ritmo. ¿Qué es una cosa pequeña que te gustaría que esta semana saliera un poco mejor?'],['P','Hacer la compra sin sentir que me miran.'],['T','Pensemos juntos a qué hora y en qué tienda sería más fácil.']],
+tarea:'Objetivos pequeños y realistas acordados sesión a sesión.',
+pasos:[['Vínculo','Construir confianza, sin prisas.'],['Ordenar','Problemas concretos de la semana.'],['Fortalecer','Reconocer lo que la persona ya hace bien.'],['Sostener','Acompañar en el tiempo y ante las crisis.']],
+tec:[['Escucha y validación','Que la persona se sienta entendida.'],['Consejo y orientación','Más directo que en otras terapias.'],['Refuerzo de capacidades','Apoyarse en lo que funciona.'],['Psicoeducación','Explicar lo que le pasa en palabras claras.']],
+para:[['f60-1','e'],['f60-0','e'],['f21','e'],['f20','a','Junto a la medicación y la rehabilitación'],['f44-0','a']],
+mit:[['Es solo conversar.','Tiene objetivos y técnicas, aunque sea menos estructurada.'],['Es para casos leves.','Muchas veces se usa justo en los casos más complejos o crónicos.']],
+lim:'Cuando hay una terapia específica con buena evidencia para el problema, suele preferirse esa.',
+rel:['psd','psi','pap']},
+
+/* ======================= FAMILIA Y MOTIVACIÓN ======================= */
+{id:'fbt',s:'FBT',n:'Tratamiento basado en la familia',fam:'fa',ori:'Hospital Maudsley de Londres; James Lock y Daniel Le Grange · 2000',
+res:'En la anorexia adolescente, los padres toman el control de la alimentación hasta que el hijo recupera.',
+exp:'También llamado método Maudsley. En lugar de culpar a la familia, la convierte en el principal recurso. Durante la primera fase los padres deciden qué, cuánto y cuándo come su hijo, como harían con cualquier otra enfermedad grave. La anorexia se trata como algo externo que se apoderó del adolescente. Cuando el peso se recupera, se le devuelve el control poco a poco y se trabaja la adolescencia normal.',
+idea:'La familia no es la causa: es el remedio.',
+dat:['Unas 20 sesiones','Entre 6 y 12 meses','Con toda la familia'],
+dial:[['n','Segunda sesión: la familia trae una comida a la consulta.'],['T','No están discutiendo con su hija: están discutiendo con la anorexia. Ella no eligió esto.'],['F','Pero no quiere comer.'],['T','Sienten que no pueden con ella. Esta comida va a demostrar que sí. Un bocado más, con calma y sin negociar.'],['F','Vamos, hija. Un bocado más.'],['n','La hija come. Los padres descubren que pueden sostenerlo.']],
+tarea:'Los padres planifican y supervisan las comidas; pesaje semanal en consulta.',
+pasos:[['Fase 1','Los padres toman el control de la alimentación.'],['Fase 2','Se devuelve el control al adolescente de forma gradual.'],['Fase 3','Temas de la adolescencia: autonomía, amigos, identidad.'],['Seguimiento','Revisión médica y de peso durante todo el proceso.']],
+tec:[['Externalización','Separar a la persona del trastorno.'],['Comida familiar en sesión','Ver y apoyar cómo comen juntos.'],['Unidad parental','Los padres deciden en equipo.'],['Sin culpa','Se descarta culpar a la familia del trastorno.']],
+para:[['f50-0','p','En adolescentes'],['f50-2','e','En adolescentes']],
+mit:[['La anorexia es culpa de los padres.','No hay evidencia de eso; la familia es el mejor aliado para la recuperación.'],['Hay que esperar a que quiera comer.','La desnutrición mantiene el trastorno; primero va la comida.']],
+lim:'Si hay riesgo médico alto, primero se hospitaliza o se estabiliza. En adultos se usan otras terapias.',
+rel:['tcce','fam','pad']},
+
+{id:'fam',s:'TF',n:'Terapia familiar',fam:'fa',ori:'Salvador Minuchin, grupo de Palo Alto y escuela de Milán · años 50-70',
+res:'Mira el problema como parte de un sistema: lo que hace cada uno afecta a todos.',
+exp:'En la terapia familiar el «paciente» es la familia o la pareja. Se observa cómo se comunican, quién se alía con quién, qué reglas no dichas existen y qué función cumple el síntoma dentro de ese sistema. En trastornos graves como la esquizofrenia, la intervención familiar (información, manejo del estrés y comunicación) reduce de forma clara las recaídas.',
+idea:'Cuando uno cambia, el sistema cambia.',
+dat:['Entre 10 y 20 sesiones','Cada una o dos semanas','Familia o pareja'],
+dial:[['T','Cuando Diego no va al colegio, ¿qué pasa en casa?'],['F','Su papá y yo dejamos de discutir para ocuparnos de él.'],['T','Interesante. Diego, ¿qué notas tú cuando ellos discuten?'],['P','Que me duele la panza y no quiero salir.'],['T','Quizás la panza está cuidando a la familia. Pensemos otras formas de que los padres resuelvan lo suyo sin que Diego tenga que hacerlo.']],
+tarea:'Una tarea para toda la familia: por ejemplo, una conversación de 15 minutos sin interrupciones o un cambio en una rutina.',
+pasos:[['Mapa familiar','Genograma: quiénes son, cómo se relacionan.'],['Patrones','Cómo se mantiene el problema entre todos.'],['Intervención','Cambiar reglas, alianzas y formas de hablar.'],['Consolidar','Que el cambio se sostenga sin el terapeuta.']],
+tec:[['Genograma','Un árbol familiar con las relaciones.'],['Preguntas circulares','Preguntar a uno por lo que pasa entre otros dos.'],['Reencuadre','Ver el síntoma desde otro ángulo, sin culpables.'],['Psicoeducación familiar','En psicosis o bipolaridad: información y manejo del estrés.']],
+para:[['f20','e','Reduce recaídas'],['f25','e'],['f31','e'],['f50-0','e'],['f10','e'],['f93-0','a']],
+mit:[['La familia tiene la culpa.','Se buscan patrones, no culpables.'],['Tienen que venir todos siempre.','Se puede trabajar con parte de la familia según el momento.']],
+lim:'Si hay violencia en la familia, lo primero es la seguridad y no la terapia conjunta.',
+rel:['psi','fbt','pad']},
+
+{id:'psi',s:'PSE',n:'Psicoeducación',fam:'fa',ori:'Desarrollo de los años 80 en adelante',
+res:'Entender lo que te pasa: qué es, qué lo empeora, cómo se trata y cómo detectar las recaídas.',
+exp:'Saber qué le pasa a uno es parte del tratamiento. La psicoeducación explica el trastorno en palabras claras, enseña a reconocer las primeras señales de una recaída, explica por qué y cómo se toma la medicación y ayuda a la familia a acompañar sin chocar. En el trastorno bipolar, un programa en grupo reduce de forma clara las recaídas. Está presente, en mayor o menor medida, en casi todas las terapias.',
+idea:'Entender lo que te pasa ya es tratamiento.',
+dat:['Entre 6 y 21 sesiones','Semanal','Individual, en grupo o con la familia'],
+dial:[['T','Hagamos tu mapa de señales tempranas. ¿Qué fue lo primero que cambió antes del último episodio?'],['P','Dormía cuatro horas y me sentía genial.'],['T','Ese es tu aviso número uno. ¿Quién de tu familia lo nota antes que tú?'],['P','Mi hermana. Dice que hablo más rápido.'],['T','Entonces ella entra en el plan: si lo nota, te avisa y adelantamos la cita.']],
+tarea:'Completar el plan de señales tempranas y compartirlo con una persona de confianza.',
+pasos:[['Qué es','El trastorno explicado sin tecnicismos.'],['Tratamiento','Medicación, efectos y por qué no se deja de golpe.'],['Señales','Mapa personal de los primeros síntomas.'],['Plan','Qué hacer y a quién avisar si aparecen.']],
+tec:[['Grupos psicoeducativos','Personas que viven lo mismo y aprenden juntas.'],['Plan de señales tempranas','Por escrito y compartido.'],['Manejo del estrés','Sueño, rutinas, consumo de alcohol y drogas.'],['Familia','Cómo acompañar sin criticar ni sobreproteger.']],
+para:[['f31','e','Reduce recaídas, junto a la medicación'],['f31-8','e'],['f20','e'],['f25','e'],['tdah','e'],['f41-0','e'],['f48-1','e'],['f44-4','e','Entender el diagnóstico es parte central del tratamiento'],['aprendizaje','a','Junto a la intervención psicopedagógica y las adaptaciones escolares']],
+mit:[['Es solo dar un folleto.','Es un programa con sesiones, práctica y un plan personal.'],['Saber más da más miedo.','Entender el trastorno suele bajar el miedo y la culpa.']],
+lim:'Sola no basta en la mayoría de los trastornos: suele ser la base de otro tratamiento.',
+rel:['ipsrt','fam','med']},
+
+{id:'pad',s:'EP',n:'Entrenamiento a padres',fam:'fa',ori:'Gerald Patterson, Sheila Eyberg (PCIT) y otros · años 60-70',
+res:'Los padres aprenden herramientas concretas para mejorar la conducta y el vínculo con su hijo.',
+exp:'En muchos problemas infantiles, el cambio más potente ocurre en casa. En estos programas el terapeuta enseña a los padres a dar atención positiva, a elogiar de forma concreta, a dar instrucciones claras y a usar consecuencias breves y previsibles. En algunas versiones el terapeuta guía a los padres en vivo, con un auricular, mientras juegan con su hijo.',
+idea:'Lo que se atiende, crece.',
+dat:['Entre 10 y 20 sesiones','Semanal','Padres, con o sin el niño presente'],
+dial:[['T','Esta semana, cinco minutos de juego especial al día: él dirige, tú solo describes lo que hace y lo elogias.'],['F','¿Y cuando se porta mal?'],['T','Primero llenamos el tanque con atención positiva. Después pondremos consecuencias claras y breves.'],['F','¿Elogiar qué, exactamente?'],['T','Algo concreto: «Me encanta cómo guardaste los colores sin que te lo pidiera».']],
+tarea:'Cinco minutos de juego especial cada día y anotar tres elogios concretos.',
+pasos:[['Vínculo','Juego especial y atención positiva.'],['Instrucciones','Órdenes claras, una a la vez.'],['Consecuencias','Breves, previsibles y sin gritos.'],['Generalizar','Llevarlo a la calle, el colegio y las rutinas difíciles.']],
+tec:[['Atención diferencial','Atender lo positivo e ignorar conductas leves.'],['Elogio concreto','Decir exactamente qué se hizo bien.'],['Tiempo fuera breve','Una pausa calmada, no un castigo.'],['Sistema de puntos','Para rutinas como las tareas o la hora de dormir.']],
+para:[['tdah','p','En niños pequeños es la primera opción'],['f93-0','e'],['tea','e','Para conductas difíciles'],['f95-2','a']],
+mit:[['Si el niño va a terapia, los padres no tienen que hacer nada.','En muchos problemas infantiles, el trabajo con los padres es el centro.'],['Elogiar malcría.','El elogio concreto aumenta la conducta que se elogia.']],
+lim:'Si hay maltrato o un problema grave en los padres, se trabaja eso también.',
+rel:['fam','cbit','fbt']},
+
+{id:'em',s:'EM',n:'Entrevista motivacional',fam:'fa',ori:'William Miller y Stephen Rollnick · 1983-1991',
+res:'Ayudar a que la persona encuentre sus propias razones para cambiar, sin sermones.',
+exp:'Casi todos los que tienen un problema con una sustancia o una conducta sienten dos cosas a la vez: quieren cambiar y no quieren. Si alguien empuja hacia el cambio, la persona defiende la otra parte. La entrevista motivacional hace lo contrario: escucha, refleja y ayuda a que sea la persona quien diga en voz alta sus razones para cambiar. Lo que uno mismo dice convence más que lo que le dicen.',
+idea:'Nadie se convence con un sermón.',
+dat:['Entre 1 y 4 sesiones','Puede abrir otro tratamiento','Individual'],
+dial:[['P','No creo que tome tanto. Todos mis amigos toman igual.'],['T','En tu entorno es normal… y aun así viniste hoy.'],['P','Bueno, mi hija dejó de hablarme después de Navidad.'],['T','Eso te dolió.'],['P','Mucho. No quiero que me vea así.'],['T','Del 0 al 10, ¿qué tan importante es para ti cambiar algo?'],['P','Un 6.'],['T','¿Por qué un 6 y no un 3?']],
+tarea:'Una balanza de lo bueno y lo malo de seguir igual y de cambiar.',
+pasos:[['Vincular','Crear una relación sin juicio.'],['Enfocar','Acordar de qué hablar.'],['Evocar','Sacar a la luz las razones propias para cambiar.'],['Planificar','Cuando la persona lo decide, armar un plan.']],
+tec:[['Preguntas abiertas','Que no se respondan con sí o no.'],['Reflejos','Devolver lo que la persona dijo, con sus palabras.'],['Reglas del 0 al 10','Importancia y confianza para cambiar.'],['Rodar con la resistencia','No discutir; explorar.']],
+para:[['f10','e'],['f12','e'],['f63-0','e'],['f50-0','a'],['f50-2','a']],
+mit:[['Hay que tocar fondo para cambiar.','La motivación se puede trabajar mucho antes de llegar al fondo.'],['Confrontar con dureza funciona.','La confrontación suele aumentar la resistencia.']],
+lim:'Es una puerta de entrada: muchas veces se sigue con TCC, grupos o medicación.',
+rel:['mc','tcc','fam']},
+
+{id:'mc',s:'MC',n:'Manejo de contingencias',fam:'fa',ori:'Stephen Higgins · años 90',
+res:'Premios concretos e inmediatos por cada análisis limpio de droga o por cumplir metas.',
+exp:'Las drogas dan una recompensa rápida; dejarlas da beneficios lentos y lejanos. El manejo de contingencias equilibra esa balanza: cada vez que un análisis sale negativo, la persona recibe un vale o un premio que crece si encadena resultados. Si sale positivo, el premio vuelve al inicio, sin regaños. Es uno de los tratamientos con más evidencia para la cocaína, las anfetaminas y el cannabis.',
+idea:'Que dejarlo también tenga premio hoy.',
+dat:['Unas 12 semanas','Controles 2 o 3 veces por semana','Junto a otras terapias'],
+dial:[['T','Análisis negativo: van tres seguidos. Tu vale sube a 15 soles para la tienda.'],['P','Parece cosa de niños, pero me motiva.'],['T','Funciona justo porque el premio llega hoy, igual que llegaba la droga.'],['P','¿Y si un día sale positivo?'],['T','El vale vuelve al inicio, sin regaños. Y al siguiente negativo, a subir otra vez.']],
+tarea:'Asistir a los controles programados y elegir en qué usar los vales.',
+pasos:[['Acuerdo','Qué se mide, cada cuánto y qué premio se gana.'],['Controles','Análisis frecuentes y resultado inmediato.'],['Escalada','El premio crece con cada resultado seguido.'],['Retiro gradual','Los premios se espacian cuando la abstinencia se afianza.']],
+tec:[['Vales escalonados','Más valor cuanto más larga la racha.'],['Sorteo de premios','Una versión más barata con premios al azar.'],['Refuerzo inmediato','Sin esperar.'],['Reinicio sin castigo','Un positivo no se regaña.']],
+para:[['f12','e'],['f10','a']],
+mit:[['Es pagar para que no consuman.','Es usar cómo aprende el cerebro: un premio inmediato compite con la droga.'],['Al quitar los premios, recaen.','Se retiran de a poco y se combinan con otras terapias para sostener el cambio.']],
+lim:'Necesita controles frecuentes y un presupuesto para los premios.',
+rel:['em','tcc','fam']},
+
+/* ======================= APOYO MÉDICO ======================= */
+{id:'med',s:'FX',n:'Psicofármacos',fam:'me',ori:'Psiquiatría · desde los años 50',
+res:'Medicación indicada por un médico que reduce síntomas; muchas veces se combina con psicoterapia.',
+exp:'Los psicofármacos actúan sobre la química del cerebro para bajar síntomas: antidepresivos, estabilizadores del ánimo, antipsicóticos, medicación para el TDAH, ansiolíticos y otros. Solo los recetan médicos (en general, psiquiatras); los psicólogos no recetan. En muchos trastornos lo que mejor funciona es combinar medicación y terapia: la medicación baja el volumen del síntoma y la terapia enseña herramientas que quedan.',
+idea:'La pastilla baja el volumen; la terapia enseña a manejarlo.',
+dat:['Lo indica un médico','Efecto en 2 a 6 semanas en muchos casos','Controles periódicos'],
+dial:[['n','Consulta de psiquiatría.'],['P','¿Me voy a volver dependiente?'],['D','Los antidepresivos no crean adicción. Lo que no se hace es dejarlos de golpe: se bajan poco a poco y juntos.'],['P','¿Cuándo voy a notar algo?'],['D','Entre dos y seis semanas. Los primeros días puede haber náuseas o nervios; suelen pasar. Si no, me avisas y lo ajustamos.'],['P','¿Y la terapia?'],['D','Sigue. Las dos cosas juntas suelen funcionar mejor.']],
+tarea:'Tomar la medicación como se indicó, anotar efectos y no cambiar la dosis por cuenta propia.',
+pasos:[['Evaluación médica','Diagnóstico, salud física y otros medicamentos.'],['Inicio','Dosis baja y subida gradual.'],['Ajuste','Según el efecto y los efectos secundarios.'],['Mantenimiento y retirada','Cuándo y cómo dejarla, siempre con el médico.']],
+tec:[['Antidepresivos (ISRS y otros)','Depresión, ansiedad, TOC, bulimia.'],['Estabilizadores del ánimo','Litio y otros, en el trastorno bipolar.'],['Antipsicóticos','Psicosis, manía y otros usos.'],['Medicación para el TDAH','Estimulantes y no estimulantes.']],
+para:[['f32','p','En depresión moderada o grave'],['f31','p','Estabilizadores del ánimo'],['f20','p','Antipsicóticos'],['f25','p'],['tdah','p','En niños mayores y adultos'],['f32-81','p'],['f42','e'],['f41-1','e'],['f41-0','e'],['f40-1','e'],['f50-2','e'],['f10','e','Para reducir el consumo o mantener la abstinencia']],
+mit:[['Te cambian la personalidad.','Buscan reducir síntomas. Si alguien se siente apagado, se ajusta la dosis o el fármaco.'],['Todas crean adicción.','Los antidepresivos no. Algunas, como las benzodiacepinas, sí pueden crear dependencia y se usan con cuidado.']],
+lim:'Nunca se empieza ni se deja sin indicación médica. Aquí no se dan dosis ni recomendaciones de fármacos.',
+rel:['psi','tcc','ipsrt']}
+];
+
+const TRN={"tdah": "TDAH", "tea": "Trastorno del espectro autista", "f95-2": "Síndrome de Tourette", "aprendizaje": "Trastorno específico del aprendizaje", "f20": "Esquizofrenia", "f25": "Trastorno esquizoafectivo", "f22": "Trastorno delirante", "f31": "Trastorno bipolar I", "f31-8": "Trastorno bipolar II", "f34-0": "Ciclotimia", "f32": "Depresión mayor", "f34-1": "Trastorno depresivo persistente (distimia)", "f32-81": "Trastorno disfórico premenstrual", "f41-1": "Ansiedad generalizada", "f41-0": "Trastorno de pánico", "f40-0": "Agorafobia", "f40-1": "Ansiedad social", "f40-2": "Fobia específica", "f93-0": "Ansiedad por separación", "f42": "TOC", "f45-22": "Trastorno dismórfico corporal", "f42-3": "Trastorno de acumulación", "f63-3": "Tricotilomanía", "f43-1": "Estrés postraumático (TEPT)", "f43-0": "Trastorno de estrés agudo", "f43-2": "Trastorno adaptativo", "f44-81": "Trastorno de identidad disociativo", "f44-0": "Amnesia disociativa", "f48-1": "Despersonalización / desrealización", "f45-1": "Trastorno de síntomas somáticos", "f45-21": "Ansiedad por enfermedad", "f44-4": "Trastorno neurológico funcional", "f50-0": "Anorexia nerviosa", "f50-2": "Bulimia nerviosa", "f50-81": "Trastorno por atracón", "f51-0": "Insomnio", "f51-5": "Trastorno de pesadillas", "f10": "Trastorno por consumo de alcohol", "f12": "Trastorno por consumo de cannabis", "f63-0": "Juego patológico (ludopatía)", "f60-0": "Personalidad paranoide", "f60-1": "Personalidad esquizoide", "f21": "Trastorno esquizotípico", "f60-2": "Personalidad antisocial", "f60-3": "Personalidad límite (TLP)", "f60-4": "Personalidad histriónica", "f60-81": "Personalidad narcisista", "f60-6": "Personalidad evitativa", "f60-7": "Personalidad dependiente", "f60-5": "Personalidad obsesivo-compulsiva"};
+const CIE={"f10": "F10.2", "f12": "F12.2", "f20": "F20", "f21": "F21", "f22": "F22", "f25": "F25", "f31": "F31", "f31-8": "F31.8", "f32": "F32 · F33", "f32-81": "N94.3", "f34-0": "F34.0", "f34-1": "F34.1", "f40-0": "F40.0", "f40-1": "F40.1", "f40-2": "F40.2", "f41-0": "F41.0", "f41-1": "F41.1", "f42": "F42", "f42-3": "F42.8", "f43-0": "F43.0", "f43-1": "F43.1", "f43-2": "F43.2", "f44-0": "F44.0", "f44-81": "F44.8", "f44-4": "F44.4–F44.7", "f45-1": "F45.1", "f45-21": "F45.2", "f45-22": "F45.2", "f48-1": "F48.1", "f50-0": "F50.0", "f50-2": "F50.2", "f50-81": "F50.8", "f51-0": "F51.0", "f51-5": "F51.5", "f60-0": "F60.0", "f60-1": "F60.1", "f60-2": "F60.2", "f60-3": "F60.31", "f60-4": "F60.4", "f60-5": "F60.5", "f60-6": "F60.6", "f60-7": "F60.7", "f60-81": "F60.8", "f63-0": "F63.0", "f63-3": "F63.3", "aprendizaje": "F81", "tea": "F84.0", "tdah": "F90.0", "f93-0": "F93.0", "f95-2": "F95.2"};
+const $=s=>document.querySelector(s);
+const flecha='<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const sinTilde=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const porId=Object.fromEntries(TE.map(t=>[t.id,t]));
+const famDe=Object.fromEntries(FAMT.map(f=>[f.k,f]));
+const EVN={p:'Primera opción',e:'Con evidencia',a:'Como apoyo'};
+const EVO={p:0,e:1,a:2};
+const QUIEN={T:'Terapeuta',P:'Paciente',F:'Familiar',D:'Psiquiatra'};
+const img=id=>`img/t-${id}.jpg`, imgT=id=>`img/tr-${id}.jpg`;
+addEventListener('scroll',()=>$('#cab').classList.toggle('solid',scrollY>10),{passive:true});
+
+/* índice inverso trastorno → terapias */
+const PARA={};
+TE.forEach(t=>t.para.forEach(([tr,lv,nota])=>{(PARA[tr]=PARA[tr]||[]).push({t,lv,nota})}));
+Object.values(PARA).forEach(l=>l.sort((a,b)=>EVO[a.lv]-EVO[b.lv]));
+
+function contar(el,n){let i=0;const st=performance.now();const f=now=>{const k=Math.min(1,(now-st)/900);el.textContent=Math.round(n*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+
+function pintarIndice(){
+  contar($('#nT'),TE.length);contar($('#nF'),FAMT.length);contar($('#nC'),Object.keys(PARA).length);
+  $('#fams').innerHTML=FAMT.map((f,i)=>`<button data-k="${f.k}"><i style="background:${f.c}"></i>${f.n}<small>${TE.filter(t=>t.fam===f.k).length}</small></button>`).join('');
+  $('#grupos').innerHTML=FAMT.map((f,i)=>{const ts=TE.filter(t=>t.fam===f.k);return `<section class="bloq rv" id="g-${f.k}" style="--c:${f.c}">
+    <div class="b-cab"><div class="b-num">${String(i+1).padStart(2,'0')}<small>familia</small></div><div><h2>${f.n}</h2><p>${f.d}</p></div><div class="cnt ct">${ts.length}<small>terapia${ts.length>1?'s':''}</small></div></div>
+    <div class="tarjs">${ts.map(t=>`<a class="tarj" href="#/${t.id}" data-q="${sinTilde(t.n+' '+t.s+' '+t.res+' '+f.n+' '+t.para.map(p=>TRN[p[0]]).join(' '))}"><div class="ph"><img loading="lazy" src="${img(t.id)}" alt=""><span class="cod">${t.s}</span></div><div class="tx"><h3>${t.n}</h3><p>${t.res}</p><span class="ir ct">Ver cómo funciona ${flecha}</span></div></a>`).join('')}</div></section>`}).join('');
+  $('#fams').querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById('g-'+b.dataset.k).scrollIntoView({behavior:'smooth'}));
+  document.querySelectorAll('.bloq').forEach(g=>ioG.observe(g));
+  /* selector de trastornos */
+  const ids=Object.keys(PARA).sort((a,b)=>TRN[a].localeCompare(TRN[b],'es'));
+  $('#selT').innerHTML='<option value="">Elige un trastorno</option>'+ids.map(id=>`<option value="${id}">${TRN[id]} · ${CIE[id]||''}</option>`).join('');
+  $('#selT').onchange=e=>pintarPara(e.target.value);
+  pintarPara('');
+  observar();
+}
+function pintarPara(id){
+  if(!id){$('#resT').innerHTML=`<div class="res-vacio"><div><b>Elige un trastorno a la izquierda</b>Por ejemplo, depresión, TOC o insomnio. Aquí aparecerán las terapias con su nivel de respaldo.</div></div>`;return}
+  const l=PARA[id]||[];
+  $('#resT').innerHTML=`<div class="res-cab"><img src="${imgT(id)}" alt=""><div><small>CIE-10 ${CIE[id]||''}</small><b>${TRN[id]}</b></div><a href="/trastornos/#/${id}">Ver el trastorno ${flecha}</a></div>
+   <div class="res-lista">${l.map(({t,lv,nota},i)=>`<a href="#/${t.id}" style="animation-delay:${i*50}ms"><img src="${img(t.id)}" alt=""><span><i class="ev ${lv}">${EVN[lv]}</i><b>${t.n}</b><em>${nota||t.res}</em></span></a>`).join('')}</div>`;
+}
+function observar(){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
+  document.querySelectorAll('.rv:not(.in),.sec:not(.in)').forEach((el,i)=>{el.style.transitionDelay=(i%6)*60+'ms';io.observe(el)});
+  if(location.search.includes('todo'))document.querySelectorAll('.rv,.sec').forEach(e=>e.classList.add('in'));
+}
+const ioG=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const k=e.target.id.slice(2);document.querySelectorAll('#fams button').forEach(b=>b.classList.toggle('on',b.dataset.k===k))}}),{rootMargin:'-40% 0px -55% 0px'});
+function buscar(){const q=sinTilde($('#q').value.trim());let n=0;
+  document.querySelectorAll('.bloq').forEach(g=>{let v=0;g.querySelectorAll('.tarj').forEach(f=>{const ok=!q||f.dataset.q.includes(q);f.style.display=ok?'':'none';if(ok)v++});g.style.display=v?'':'none';if(v)g.classList.add('in');n+=v});
+  $('#vacio').style.display=n?'none':'block';}
+$('#q').addEventListener('input',buscar);
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement.tagName!=='INPUT'&&!document.body.classList.contains('en-ficha')){e.preventDefault();$('#q').focus()}});
+
+/* ---------- ficha ---------- */
+let chatTimer=null;
+function ficha(t){
+  const f=famDe[t.fam];
+  const orden=TE.indexOf(t),prev=TE[(orden-1+TE.length)%TE.length],next=TE[(orden+1)%TE.length];
+  const paraOrd=[...t.para].sort((a,b)=>EVO[a[1]]-EVO[b[1]]);
+  $('#ficha').style.setProperty('--c',f.c);
+  $('#ficha').innerHTML=`<a class="volver" href="#">${flecha.replace('M5 12h14M13 6l6 6-6 6','M19 12H5M11 6l-6 6 6 6')} Todas las terapias</a>
+  <div class="f-cab" style="--c:${f.c}">
+    <div><div class="chips"><span class="chip c">${f.n}</span><span class="chip m">${t.s}</span><span class="chip">${t.dat[0]}</span></div>
+      <h1>${t.n}</h1><p class="lead">${t.res}</p>
+      <div class="idea"><i>“</i><p>${t.idea}</p></div></div>
+    <div class="f-foto"><img src="${img(t.id)}" alt=""></div>
+  </div>
+  <div class="f-sec">
+    <section class="sec"><h2>Qué es<small class="desc">La idea de fondo, sin tecnicismos.</small></h2>
+      <p class="expl">${t.exp}</p>
+      <div class="datos"><div><small class="ct">CUÁNTO DURA</small><p>${t.dat[0]}</p></div><div><small class="ct">CON QUÉ FRECUENCIA</small><p>${t.dat[1]}</p></div><div><small class="ct">CÓMO</small><p>${t.dat[2]}</p></div></div>
+      <p class="ori">Origen: <b>${t.ori}</b></p></section>
+
+    <section class="sec"><h2>Una sesión por dentro<small class="desc">Un momento típico, contado como suena en consulta. Ejemplo ficticio.</small></h2>
+      <div class="sesion"><div class="chat" id="chat"><div class="cab"><span>En sesión</span><button id="otra">Repetir</button></div></div>
+        <div><div class="tarea"><small>TAREA PARA LA SEMANA</small><p>${t.tarea}</p></div>
+        <p class="que-nota"><b>Qué está pasando aquí:</b> ${t.tec[0][0].toLowerCase()} — ${t.tec[0][1].charAt(0).toLowerCase()+t.tec[0][1].slice(1)}</p></div></div></section>
+
+    <section class="sec"><h2>Paso a paso<small class="desc">Cómo avanza el tratamiento de principio a fin.</small></h2>
+      <div class="pasos">${t.pasos.map(([a,b],i)=>`<div class="paso"><div class="bol">${i+1}</div><b>${a}</b><p>${b}</p></div>`).join('')}</div></section>
+
+    <section class="sec"><h2>Técnicas<small class="desc">Las herramientas que se usan en las sesiones.</small></h2>
+      <div class="tecs">${t.tec.map(([a,b])=>`<div class="tec"><b>${a}</b><span>${b}</span></div>`).join('')}</div></section>
+
+    <section class="sec"><h2>Para qué sirve<small class="desc">Trastornos donde tiene respaldo, de más a menos.</small></h2>
+      <div class="paras">${paraOrd.map(([id,lv,nota])=>`<a class="para" href="/trastornos/#/${id}"><span class="im"><img loading="lazy" src="${imgT(id)}" alt=""><i class="ev ${lv}">${EVN[lv]}</i></span><span class="tx"><small>CIE-10 ${CIE[id]||''}</small><b>${TRN[id]}</b>${nota?`<em>${nota}</em>`:''}</span></a>`).join('')}</div>
+      <div class="leyenda"><span><i class="ev p">Primera opción</i> recomendada en guías</span><span><i class="ev e">Con evidencia</i> estudios a favor</span><span><i class="ev a">Como apoyo</i> junto a otro tratamiento</span></div></section>
+
+    <section class="sec"><h2>Mitos y límites<small class="desc">Lo que se suele creer y lo que en realidad es.</small></h2>
+      <div class="mitos">${t.mit.map(([a,b])=>`<div class="mito"><div><small>LO QUE SE CREE</small><p>${a}</p></div><div><small>LO QUE ES</small><p>${b}</p></div></div>`).join('')}</div>
+      <p class="lim"><b>Cuándo tener cuidado</b>${t.lim}</p></section>
+
+    <section class="sec"><h2>Terapias parecidas<small class="desc">Otras que comparten ideas o se combinan con esta.</small></h2>
+      <div class="rels">${t.rel.map(r=>porId[r]).map(r=>`<a href="#/${r.id}"><img loading="lazy" src="${img(r.id)}" alt=""><span><small style="color:color-mix(in srgb,${famDe[r.fam].c} 78%,#0f1f3d)">${r.s} · ${famDe[r.fam].n}</small><b>${r.n}</b><em>${r.res}</em></span></a>`).join('')}</div>
+      <p class="aviso">Esto explica, no receta. Qué terapia conviene lo decide una evaluación con un profesional. En crisis, en Perú: <b>Línea 113, opción 5</b> (gratuita).</p></section>
+  </div>
+  <div class="nav-fichas"><a href="#/${prev.id}"><small>ANTERIOR</small><b>${prev.n}</b></a><a href="#/${next.id}"><small>SIGUIENTE</small><b>${next.n}</b></a></div>`;
+  if(f.c==='#ffc94a')$('#ficha').setAttribute('data-amarillo','');else $('#ficha').removeAttribute('data-amarillo');
+  $('#otra').onclick=()=>reproducir(t);
+  const ioC=new IntersectionObserver(es=>{if(es[0].isIntersecting){reproducir(t);ioC.disconnect()}},{threshold:.3});
+  ioC.observe($('#chat'));
+  observar();
+}
+function reproducir(t){
+  clearTimeout(chatTimer);
+  const chat=$('#chat');chat.querySelectorAll('.lin,.escribe').forEach(e=>e.remove());
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0;
+  const paso=()=>{
+    if(i>=t.dial.length)return;
+    const [q,x]=t.dial[i];
+    const pintar=()=>{const d=document.createElement('div');d.className='lin '+q;d.innerHTML=(QUIEN[q]?`<small>${QUIEN[q]}</small>`:'')+`<p>${x}</p>`;chat.appendChild(d);void d.offsetWidth;d.classList.add('v');i++;chatTimer=setTimeout(paso,rm?0:Math.min(2600,900+x.length*22))};
+    if(rm||q==='n'){pintar();return}
+    const e=document.createElement('div');e.className='escribe'+(q==='P'||q==='F'?' der':'');e.innerHTML='<i></i><i></i><i></i>';chat.appendChild(e);
+    void e.offsetWidth;e.classList.add('v');
+    chatTimer=setTimeout(()=>{e.remove();pintar()},650);
+  };
+  paso();
+}
+
+/* ---------- ruteo ---------- */
+function ruta(){
+  const h=location.hash.replace(/^#\/?/,'');
+  clearTimeout(chatTimer);
+  if(h.startsWith('para/')){document.body.classList.remove('en-ficha');const id=h.slice(5);if(PARA[id]){$('#selT').value=id;pintarPara(id)}setTimeout(()=>$('#buscador').scrollIntoView({behavior:'smooth'}),60);document.title='Terapias · Psyches AI';return}
+  const t=porId[h];
+  if(t){document.body.classList.add('en-ficha');ficha(t);scrollTo(0,0);document.title=t.n+' · Terapias · Psyches AI'}
+  else{const vol=document.body.classList.contains('en-ficha');document.body.classList.remove('en-ficha');document.title='Terapias · Psyches AI';if(vol)scrollTo(0,0)}
+}
+pintarIndice();
+addEventListener('hashchange',ruta);ruta();
+</script>
+</body>
+</html>

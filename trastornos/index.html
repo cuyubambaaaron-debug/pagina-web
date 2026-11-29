@@ -399,6 +399,7 @@ footer{padding:40px 0 50px;color:var(--mut);font-size:13px;border-top:1px solid 
 @media(max-width:900px){.hero{grid-template-columns:1fr;gap:30px}.grupo{grid-template-columns:1fr;gap:20px}.grupo .g-izq{position:relative;top:0}.f-cab{grid-template-columns:1fr;gap:16px}.top nav{display:none}}
 @media(max-width:600px){.shell{width:calc(100% - 28px)}.bloque{padding:24px 20px;border-radius:26px}.dos,.meta{grid-template-columns:1fr}.fila{grid-template-columns:1fr auto;padding:16px}.fila .cod{grid-column:1/-1;justify-self:start}.meca{padding:20px 16px;border-radius:26px}.top .der .btn{padding:10px 16px;font-size:14px}.cifras b{font-size:30px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.anim{opacity:1;transform:none}.exp .texto span{opacity:1}}
+#ficha .terc a{border-radius:22px;padding:24px;background:var(--bg);display:flex;flex-direction:column;gap:8px;transition:transform .35s var(--ease),box-shadow .35s,background .3s}#ficha .terc a:hover{transform:translateY(-4px);background:#fff;box-shadow:0 16px 30px rgba(15,31,61,.1)}#ficha .terc a i{font-style:normal;font-family:var(--disp);font-weight:800;font-size:34px;color:var(--c);line-height:1}#ficha .terc a b{font-family:var(--disp);font-size:19px;line-height:1.2}#ficha .terc a span{font-size:16px;line-height:1.5;color:#3d4a60}#ficha .terc a u{text-decoration:none;margin-top:auto;padding-top:6px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;color:var(--azul)}
 </style>
 </head>
 <body>
@@ -1300,6 +1301,8 @@ function buscar(){const q=sinTilde($('#q').value.trim());let n=0;
   document.querySelectorAll('.bloq').forEach(g=>{let v=0;g.querySelectorAll('.tarj').forEach(f=>{const ok=!q||f.dataset.q.includes(q);f.style.display=ok?'':'none';if(ok){v++;f.classList.add('in')}});g.style.display=v?'':'none';n+=v});
   $('#vacio').style.display=n?'none':'block';}
 
+const TERMAP=[[/TCC-E/i,'tcce'],[/TCC-I|tiempo en cama|control de est[ií]mulos|higiene del sue/i,'tcci'],[/procesamiento cognitivo|terapia por fases/i,'tcct'],[/comidas regulares/i,'tcce'],[/regulaci[oó]n emocional|habilidades de regulaci/i,'dbt'],[/experimentos conductuales/i,'tcc'],[/^apoyo psicol/i,'apo'],[/trauma/i,'tcct'],[/EMDR/i,'emdr'],[/ensayo en imaginaci/i,'irt'],[/reversi[oó]n de h[aá]bitos|CBIT/i,'cbit'],[/prevenci[oó]n de respuesta|EPR|comprobaciones/i,'epr'],[/DBT|dial[eé]ctica/i,'dbt'],[/MBT|mentalizaci/i,'mbt'],[/esquemas/i,'esq'],[/activaci[oó]n conductual/i,'ac'],[/ritmos sociales/i,'ipsrt'],[/interpersonal/i,'tip'],[/CBASP/,'cbasp'],[/entrevista motivacional/i,'em'],[/contingencias/i,'mc'],[/basad[oa] en la familia|FBT/i,'fbt'],[/familia/i,'fam'],[/padres/i,'pad'],[/psicoeducaci/i,'psi'],[/resoluci[oó]n de problemas/i,'rp'],[/aceptaci[oó]n y compromiso|\bACT\b/,'act'],[/mindfulness/i,'mbct'],[/psicodin[aá]mica/i,'psd'],[/terapia de apoyo|psicoterapia de apoyo/i,'apo'],[/primeros auxilios/i,'pap'],[/exposici[oó]n/i,'exp'],[/TCC/,'tcc'],[/ISRS|antidepresiv|estabilizador|antipsic[oó]tic|medicaci[oó]n|f[aá]rmaco|litio|fluoxetina|hipn[oó]tico/i,'med']];
+const terId=n=>{for(const [r,k] of TERMAP)if(r.test(n))return k;return null};
 /* ---------- ficha ---------- */
 let demo=null;
 function cerebroSVG(t){
@@ -1366,8 +1369,8 @@ function abrir(id){
       <div class="confc">${t.conf.map(([r,s])=>`<a href="#/${r}"><b>${porId[r].n}</b><span>${s}</span><i>La diferencia</i></a>`).join('')}</div></section>
 
     <section class="sec"><h2>Cómo se trata<small class="desc">Los tratamientos con más respaldo.</small></h2>
-      <div class="terc" style="grid-template-columns:repeat(${cols(xx.ter.length)},minmax(0,1fr))">${xx.ter.map(([n,d],i)=>`<div><i>${String(i+1).padStart(2,'0')}</i><b>${n}</b><span>${d}</span></div>`).join('')}</div>
-      <div class="ter"><p>En resumen: ${t.ter}</p><a class="btn btn-azul" href="/terapias/">Ver las terapias ${flecha}</a></div>
+      <div class="terc" style="grid-template-columns:repeat(${cols(xx.ter.length)},minmax(0,1fr))">${xx.ter.map(([n,d],i)=>{const k=terId(n);const c=`<i>${String(i+1).padStart(2,'0')}</i><b>${n}</b><span>${d}</span>`;return k?`<a href="/terapias/#/${k}">${c}<u>Cómo funciona ${flecha}</u></a>`:`<div>${c}</div>`}).join('')}</div>
+      <div class="ter"><p>En resumen: ${t.ter}</p><a class="btn btn-azul" href="/terapias/#para/${t.id}">Qué terapias sirven ${flecha}</a></div>
       <p class="aviso">Esto explica, no diagnostica. Si te reconoces aquí, un psicólogo o psiquiatra puede evaluarlo contigo. En crisis, en Perú: <b>Línea 113, opción 5</b> (gratuita).</p></section>
   </div>`;
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.tab').forEach(e=>e.classList.toggle('on',e.dataset.t===b.dataset.t))});
