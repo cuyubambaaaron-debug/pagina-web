@@ -774,7 +774,7 @@ function pintarIndice(){
   $('#fams').innerHTML=FAMT.map((f,i)=>`<button data-k="${f.k}"><i style="background:${f.c}"></i>${f.n}<small>${TE.filter(t=>t.fam===f.k).length}</small></button>`).join('');
   $('#grupos').innerHTML=FAMT.map((f,i)=>{const ts=TE.filter(t=>t.fam===f.k);return `<section class="bloq rv" id="g-${f.k}" style="--c:${f.c}">
     <div class="b-cab"><div class="b-num">${String(i+1).padStart(2,'0')}<small>familia</small></div><div><h2>${f.n}</h2><p>${f.d}</p></div><div class="cnt ct">${ts.length}<small>terapia${ts.length>1?'s':''}</small></div></div>
-    <div class="tarjs">${ts.map(t=>`<a class="tarj" href="#/${t.id}" data-q="${sinTilde(t.n+' '+t.s+' '+t.res+' '+f.n+' '+t.para.map(p=>TRN[p[0]]).join(' '))}"><div class="ph"><img loading="lazy" src="${img(t.id)}" alt=""><span class="cod">${t.s}</span></div><div class="tx"><h3>${t.n}</h3><p>${t.res}</p><span class="ir ct">Ver cómo funciona ${flecha}</span></div></a>`).join('')}</div></section>`}).join('');
+    <div class="tarjs">${ts.map(t=>`<a class="tarj" href="/terapias/${t.id}/" data-q="${sinTilde(t.n+' '+t.s+' '+t.res+' '+f.n+' '+t.para.map(p=>TRN[p[0]]).join(' '))}"><div class="ph"><img loading="lazy" src="${img(t.id)}" alt=""><span class="cod">${t.s}</span></div><div class="tx"><h3>${t.n}</h3><p>${t.res}</p><span class="ir ct">Ver cómo funciona ${flecha}</span></div></a>`).join('')}</div></section>`}).join('');
   $('#fams').querySelectorAll('button').forEach(b=>b.onclick=()=>document.getElementById('g-'+b.dataset.k).scrollIntoView({behavior:'smooth'}));
   document.querySelectorAll('.bloq').forEach(g=>ioG.observe(g));
   /* selector de trastornos */
@@ -788,7 +788,7 @@ function pintarPara(id){
   if(!id){$('#resT').innerHTML=`<div class="res-vacio"><div><b>Elige un trastorno a la izquierda</b>Por ejemplo, depresión, TOC o insomnio. Aquí aparecerán las terapias con su nivel de respaldo.</div></div>`;return}
   const l=PARA[id]||[];
   $('#resT').innerHTML=`<div class="res-cab"><img src="${imgT(id)}" alt=""><div><small>CIE-10 ${CIE[id]||''}</small><b>${TRN[id]}</b></div><a href="/trastornos/#/${id}">Ver el trastorno ${flecha}</a></div>
-   <div class="res-lista">${l.map(({t,lv,nota},i)=>`<a href="#/${t.id}" style="animation-delay:${i*50}ms"><img src="${img(t.id)}" alt=""><span><i class="ev ${lv}">${EVN[lv]}</i><b>${t.n}</b><em>${nota||t.res}</em></span></a>`).join('')}</div>`;
+   <div class="res-lista">${l.map(({t,lv,nota},i)=>`<a href="/terapias/${t.id}/" style="animation-delay:${i*50}ms"><img src="${img(t.id)}" alt=""><span><i class="ev ${lv}">${EVN[lv]}</i><b>${t.n}</b><em>${nota||t.res}</em></span></a>`).join('')}</div>`;
 }
 function observar(){
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
@@ -842,10 +842,10 @@ function ficha(t){
       <p class="lim"><b>Cuándo tener cuidado</b>${t.lim}</p></section>
 
     <section class="sec"><h2>Terapias parecidas<small class="desc">Otras que comparten ideas o se combinan con esta.</small></h2>
-      <div class="rels">${t.rel.map(r=>porId[r]).map(r=>`<a href="#/${r.id}"><img loading="lazy" src="${img(r.id)}" alt=""><span><small style="color:color-mix(in srgb,${famDe[r.fam].c} 78%,#0f1f3d)">${r.s} · ${famDe[r.fam].n}</small><b>${r.n}</b><em>${r.res}</em></span></a>`).join('')}</div>
+      <div class="rels">${t.rel.map(r=>porId[r]).map(r=>`<a href="/terapias/${r.id}/"><img loading="lazy" src="${img(r.id)}" alt=""><span><small style="color:color-mix(in srgb,${famDe[r.fam].c} 78%,#0f1f3d)">${r.s} · ${famDe[r.fam].n}</small><b>${r.n}</b><em>${r.res}</em></span></a>`).join('')}</div>
       <p class="aviso">Esto explica, no receta. Qué terapia conviene lo decide una evaluación con un profesional. En crisis, en Perú: <b>Línea 113, opción 5</b> (gratuita).</p></section>
   </div>
-  <div class="nav-fichas"><a href="#/${prev.id}"><small>ANTERIOR</small><b>${prev.n}</b></a><a href="#/${next.id}"><small>SIGUIENTE</small><b>${next.n}</b></a></div>`;
+  <div class="nav-fichas"><a href="/terapias/${prev.id}/"><small>ANTERIOR</small><b>${prev.n}</b></a><a href="/terapias/${next.id}/"><small>SIGUIENTE</small><b>${next.n}</b></a></div>`;
   if(f.c==='#ffc94a')$('#ficha').setAttribute('data-amarillo','');else $('#ficha').removeAttribute('data-amarillo');
   $('#otra').onclick=()=>reproducir(t);
   const ioC=new IntersectionObserver(es=>{if(es[0].isIntersecting){reproducir(t);ioC.disconnect()}},{threshold:.3});
@@ -875,6 +875,7 @@ function ruta(){
   clearTimeout(chatTimer);
   if(h.startsWith('para/')){document.body.classList.remove('en-ficha');const id=h.slice(5);if(PARA[id]){$('#selT').value=id;pintarPara(id)}setTimeout(()=>$('#buscador').scrollIntoView({behavior:'smooth'}),60);document.title='Terapias · Psyches AI';return}
   const t=porId[h];
+  if(t){location.replace('/terapias/'+t.id+'/');return}
   if(t){document.body.classList.add('en-ficha');ficha(t);scrollTo(0,0);document.title=t.n+' · Terapias · Psyches AI'}
   else{const vol=document.body.classList.contains('en-ficha');document.body.classList.remove('en-ficha');document.title='Terapias · Psyches AI';if(vol)scrollTo(0,0)}
 }
