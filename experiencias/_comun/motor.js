@@ -47,6 +47,10 @@ export function motor({exposure=1.2,fov=60,bg=0x000000,bloom=[.4,.6,.85]}={}){
       c=mix(c,vec3(1.),uFlash);
       gl_FragColor=vec4(c,1.);}`});
   composer.addPass(grade);
+  // resolución adaptable: si el equipo no llega a ~40 fps, bajar la resolución por pasos
+  {const now=window.__psyNow||performance.now.bind(performance);let fc=0,ft=now(),pr=renderer.getPixelRatio();const r0=composer.render.bind(composer);
+    composer.render=(...a)=>{r0(...a);fc++;const n=now();if(n-ft>1500){const fps=fc*1000/(n-ft);fc=0;ft=n;
+      if(fps<40&&pr>.6&&!document.hidden){pr=Math.max(.6,pr-.25);renderer.setPixelRatio(pr);composer.setPixelRatio(pr);if(pr<=.85)renderer.shadowMap.type=THREE.PCFShadowMap;}}};}
   addEventListener('resize',()=>{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setSize(innerWidth,innerHeight);grade.uniforms.uRes.value.set(innerWidth,innerHeight);});
   return {renderer,scene,cam,composer,bloom:bl,grade,G:grade.uniforms,cv:renderer.domElement};
 }
