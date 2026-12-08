@@ -105,10 +105,10 @@
       <i class="asomo-badge">1</i>
     </span>
     <span class="asomo-cuerpo"><span>
-      <span class="asomo-pasos"><i><b>01</b> Test por QR</i><i><b>02</b> Firma digital</i><i><b>03</b> Informe en Word</i></span>
-      <span class="asomo-chat"><i class="me">Paciente: ya terminé el test.</i><i class="typing"><s></s><s></s><s></s></i><i class="her">Baremo calculado. <b>Tu informe está listo</b> para revisar y firmar.</i></span>
-      <span class="asomo-oferta"><small>Deja de pasar tests a mano</small><b>S/ 29<sub>al mes</sub></b><span>Tu paciente responde en su celular y tú recibes el borrador del informe.</span></span>
-      <span class="asomo-cta"><span>Probar el consultorio</span> <em>›</em></span>
+      <span class="asomo-pasos"><i><b>01</b> Pacientes</i><i><b>02</b> Calendario y cobros</i><i><b>03</b> Informes en Word</i></span>
+      <span class="asomo-chat"><i class="me">Paciente: ya firmé el consentimiento.</i><i class="typing"><s></s><s></s><s></s></i><i class="her">Guardado en su ficha. <b>Hoy tienes 4 sesiones</b>, 2 por cobrar.</i></span>
+      <span class="asomo-oferta"><small>Tu consultorio digital</small><b>Gratis</b><span>Pacientes, sesiones, cobros e informes en un solo lugar, cifrados.</span></span>
+      <span class="asomo-cta"><span>Crear mi consultorio gratis</span> <em>›</em></span>
     </span></span>
   </a>
   <button class="asomo-x" type="button" aria-label="Cerrar anuncio">×</button>
@@ -131,7 +131,7 @@
   <button class="asomo-bur" type="button" aria-label="Abrir anuncio de GoodCall Studio"><img src="/assets/apps/studio.webp" alt=""><i>1</i></button>
 </aside>`;
   const FRASES={
-    'a-con':['¿Eres psicólogo?','¿Aún sacas baremos a mano?','Tests por QR. Informe en Word.','S/ 29 al mes. Pruébalo.'],
+    'a-con':['¿Eres psicólogo?','Tu consultorio, gratis.','Pacientes, sesiones y cobros.','¿Eres psicólogo? Entra gratis.'],
     'a-studio':['¿Tienes un negocio?','Automatízalo.','Superdescuento: $15 el primer mes','Un bot que vende por ti 24/7']
   };
 
