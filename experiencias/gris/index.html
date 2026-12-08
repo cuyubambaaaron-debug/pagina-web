@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Todo se ve gris — Ya nada me hace disfrutar · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,800;1,6..72,300&family=JetBrains+Mono:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ceniza:#16181b;--hueso:#ece6da;--nar:#ff7a1a;--gris:#8a8f96;--sol:#ffd9a0}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--hueso);
+  background:linear-gradient(100deg,rgba(255,217,160,.16) 0 18%,transparent 18% 21%,rgba(255,217,160,.12) 21% 34%,transparent 34% 37%,rgba(255,217,160,.08) 37% 50%,transparent 50%),radial-gradient(90% 70% at 20% 30%,#2a2c30,var(--ceniza) 70%);transition:opacity 1.4s}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:500 .78rem 'JetBrains Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1000px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.mancha{width:clamp(140px,22vw,300px);aspect-ratio:1;border-radius:50%;background:conic-gradient(from 200deg,#e9584a,#f4b13d,#5fbf6a,#3a8ee6,#b45ad8,#e9584a);filter:saturate(1);animation:destine 7s ease-in-out infinite alternate}
+@keyframes destine{0%{filter:saturate(1) brightness(1)}100%{filter:saturate(.04) brightness(.8)}}
+.k{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.6rem)/1 'Newsreader',serif;letter-spacing:-.03em;margin:.35em 0 .45em}
+h1 i{font-style:italic;font-weight:300;color:#b9bcc2}
+p{font:300 .88rem/1.75 'JetBrains Mono',monospace;max-width:58ch;color:#b9b6ae}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#d8d3c8}
+button{margin-top:1.6rem;font:800 1.1rem 'Newsreader',serif;background:var(--hueso);color:#0b0e16;border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:300 .72rem 'JetBrains Mono',monospace;color:#6d7280;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;bottom:7vh;transform:translateX(-50%);z-index:8;font:500 .76rem 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:62%;transform:translateX(-50%);z-index:7;font:300 italic clamp(1.3rem,2.6vw,2.2rem) 'Newsreader',serif;color:#d9d6d0;
+  text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity 2.2s;pointer-events:none;white-space:nowrap;letter-spacing:-.01em}
+#piensa.on{opacity:.88}
+#mira{position:fixed;left:50%;top:50%;z-index:6;transform:translate(-50%,-50%);pointer-events:none;opacity:0;transition:opacity .3s;text-align:center}
+#mira i{display:block;width:7px;height:7px;margin:0 auto;border-radius:50%;background:#fff;box-shadow:0 0 8px rgba(0,0,0,.8)}
+#mira b{display:block;margin-top:10px;font:500 .66rem 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #000}
+#mira.on{opacity:.8}
+#parpado{position:fixed;inset:0;z-index:5;pointer-events:none}
+#parpado div{position:absolute;left:-5%;width:110%;height:50%;background:#050505;transform:translateY(-100%)}
+#parpado .ab{top:auto;bottom:0;transform:translateY(100%)}
+#parpado .ar{top:0;border-radius:0 0 50% 50%/0 0 18% 18%}
+#parpado .ab{border-radius:50% 50% 0 0/18% 18% 0 0}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+/* el celular */
+#cel{position:fixed;left:50%;bottom:-4vh;z-index:10;width:min(330px,80vw);height:min(660px,86vh);transform:translate(-50%,105%) rotate(-3deg);transition:transform .7s cubic-bezier(.2,.8,.2,1);
+  background:#0d0d0f;border-radius:44px;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.7),inset 0 0 0 2px #2a2a2e;filter:saturate(var(--satcel,1))}
+#cel.on{transform:translate(-50%,0) rotate(-3deg)}
+#pant{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#1b1f24;font-family:Figtree,sans-serif;color:#e8e8ea}
+#pant .barra{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:13px;font-weight:600}
+#pant .bat{color:#ff5a4e}
+#bloq{position:absolute;inset:34px 0 0;padding:20px 14px;background:linear-gradient(170deg,#2b3440,#1a1d22 60%)}
+#bloq .hora{font:200 64px/1 Figtree,sans-serif;text-align:center;margin-top:24px}
+#bloq .fecha{text-align:center;font-size:14px;opacity:.75;margin:6px 0 26px}
+.noti{background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border-radius:16px;padding:10px 13px;margin:8px 0;font-size:13px;line-height:1.35;animation:entra .5s ease}
+.noti b{display:block;font-size:12.5px;margin-bottom:2px}.noti small{float:right;opacity:.55;font-size:11px}
+@keyframes entra{from{opacity:0;transform:translateY(-8px)}}
+#chat{position:absolute;inset:34px 0 0;display:none;flex-direction:column;background:#0f1418}
+#chat.on{display:flex}
+#chat header{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1c2329;font-weight:600}
+#chat header i{width:34px;height:34px;border-radius:50%;background:#4a6a8a url(amigos.jpg) 60% 40%/260% no-repeat}
+#chat .msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:7px;overflow:hidden;justify-content:flex-end}
+.m{max-width:80%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.35;background:#1f2c34}
+.m.yo{align-self:flex-end;background:#144d37}
+.m small{display:block;text-align:right;font-size:10.5px;opacity:.5;margin-top:2px}
+.nota{display:flex;align-items:center;gap:9px;min-width:200px}
+.nota em{width:30px;height:30px;border-radius:50%;background:#2ea36c;display:grid;place-items:center;font-style:normal}
+.nota span{flex:1;height:22px;background:repeating-linear-gradient(90deg,#6c8a96 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 var(--p,0%),rgba(0,0,0,.35) var(--p,0%))}
+#chat .esc{display:flex;gap:8px;padding:8px 10px 14px;background:#0f1418}
+#chat .esc div{flex:1;background:#1f2c34;border-radius:20px;padding:10px 14px;font-size:14px;min-height:40px;color:#e8e8ea}
+#chat .esc div:empty::before{content:'Mensaje';opacity:.4}
+#chat .esc b{width:40px;height:40px;border-radius:50%;background:#2ea36c}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--hueso);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:900px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Newsreader',serif;letter-spacing:-.03em}
+#end h2 i{font-weight:300;color:var(--nar)}
+#end p{margin-top:1.3rem;color:#a7a399}
+#end p.ayuda{color:#e4dfd5;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Newsreader',serif;color:#0b0e16;background:var(--hueso);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:#5f636e}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.8;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f32">← Volver a Psyches AI</a><div class="box">
+  <div class="mancha" aria-hidden="true"></div>
+  <div>
+    <div class="k">Síntoma · Ya nada me hace disfrutar</div>
+    <h1>Afuera hay sol.<br><i>Adentro, todo es gris.</i></h1>
+    <p>Ratón para mirar · mantén ESPACIO para intentar levantarte · clic en las cosas (la alarma, el celular, la persiana). Dura unos tres minutos. Usa audífonos.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con depresión que cuentan que el mundo se les volvió gris, que el día se les escapaba en la cama y que lo que antes amaban ya no les decía nada. Un estudio midió algo parecido en el ojo: en la depresión, la retina responde menos al contraste.</p>
+    <button id="go" disabled>Cargando el cuarto…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="parpado"><div class="ar"></div><div class="ab"></div></div>
+<div id="piensa"></div>
+<div id="mira"><i></i><b></b></div>
+<div id="hint"></div>
+<div id="cel"><div id="pant">
+  <div class="barra"><span id="celHora">7:00</span><span class="bat" id="celBat">9%</span></div>
+  <div id="bloq"><div class="hora" id="bloqHora">7:00</div><div class="fecha">martes, 2 de diciembre</div><div id="notis"></div></div>
+  <div id="chat"><header><i></i>Diego</header><div class="msgs" id="msgs"></div><div class="esc"><div id="escribe"></div><b></b></div></div>
+</div></div>
+<div id="negro"></div>
+<section id="end"><div>
+  <h2>Ya nada me hace disfrutar<br><i>es un síntoma.</i></h2>
+  <p>Se llama anhedonia: lo que antes gustaba (los amigos, la música, el fútbol, la comida) deja de decir algo. Junto con la tristeza que no se va, es una de las dos señales centrales de la depresión: para el diagnóstico, al menos una de las dos casi todos los días durante dos semanas o más, con otros síntomas como cansancio, sueño alterado, culpa o dificultad para concentrarse.</p>
+  <p>«Ver todo gris» no es solo una forma de hablar. En 2010, un equipo de la Universidad de Friburgo midió la respuesta de la retina en personas con depresión: respondía menos al contraste, y cuanto más grave la depresión, menos respondía (Bubl y otros, 2010).</p>
+  <p>Lo que ayuda no es esperar las ganas, porque las ganas llegan después de actuar. La activación conductual y la terapia cognitivo-conductual empiezan por pasos pequeños, como abrir una cortina. En los casos moderados o graves también hay medicación. La depresión se trata y se sale.</p>
+  <p class="ayuda">Si te sientes así hace semanas, cuéntaselo a alguien hoy. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas).</p>
+  <a href="/trastornos/#/f32">Ver la ficha de la depresión →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Foto del portarretratos: «Amigos, música y playa», Wikimedia Commons (CC0). Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Manos: WebXR Input Profiles (MIT). Estudio: Bubl E. y otros, «Seeing gray when feeling blue? Depression can be measured in the eye of the diseased», Biological Psychiatry, 2010.</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t');
+const MODELS={"ClassicNightstand_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf","inc":{"textures/ClassicNightstand_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg","ClassicNightstand_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ClassicNightstand_01/ClassicNightstand_01.bin","textures/ClassicNightstand_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_nor_gl_1k.jpg","textures/ClassicNightstand_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg"}},"alarm_clock_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/alarm_clock_01/alarm_clock_01_1k.gltf","inc":{"textures/alarm_clock_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_diff_1k.jpg","textures/alarm_clock_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_nor_gl_1k.jpg","alarm_clock_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/alarm_clock_01/alarm_clock_01.bin","textures/alarm_clock_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_arm_1k.jpg"}},"modern_wooden_cabinet":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_wooden_cabinet/modern_wooden_cabinet_1k.gltf","inc":{"modern_wooden_cabinet.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_wooden_cabinet/modern_wooden_cabinet.bin","textures/modern_wooden_cabinet_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_nor_gl_1k.jpg","textures/modern_wooden_cabinet_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_arm_1k.jpg","textures/modern_wooden_cabinet_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_wooden_cabinet/modern_wooden_cabinet_diff_1k.jpg"}},"modern_ceiling_lamp_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_1k.gltf","inc":{"textures/modern_ceiling_lamp_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_arm_1k.jpg","textures/modern_ceiling_lamp_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_diff_1k.jpg","modern_ceiling_lamp_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_ceiling_lamp_01/modern_ceiling_lamp_01.bin","textures/modern_ceiling_lamp_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_ceiling_lamp_01/modern_ceiling_lamp_01_nor_gl_1k.jpg"}},"Ukulele_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Ukulele_01/Ukulele_01_1k.gltf","inc":{"textures/Ukulele_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ukulele_01/Ukulele_01_nor_gl_1k.jpg","textures/Ukulele_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ukulele_01/Ukulele_01_arm_1k.jpg","Ukulele_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Ukulele_01/Ukulele_01.bin","textures/Ukulele_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Ukulele_01/Ukulele_01_diff_1k.jpg"}},"standing_picture_frame_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/standing_picture_frame_01/standing_picture_frame_01_1k.gltf","inc":{"textures/standing_picture_frame_01_artwork_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_rough_1k.jpg","textures/standing_picture_frame_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_nor_gl_1k.jpg","standing_picture_frame_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/standing_picture_frame_01/standing_picture_frame_01.bin","textures/standing_picture_frame_01_artwork_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_diff_1k.jpg","textures/standing_picture_frame_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_arm_1k.jpg","textures/standing_picture_frame_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_diff_1k.jpg","textures/standing_picture_frame_01_artwork_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_nor_gl_1k.jpg"}},"dining_chair_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dining_chair_02/dining_chair_02_1k.gltf","inc":{"dining_chair_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dining_chair_02/dining_chair_02.bin","textures/dining_chair_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_nor_gl_1k.jpg","textures/dining_chair_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_diff_1k.jpg","textures/dining_chair_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_arm_1k.jpg"}},"football":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/football/football_1k.gltf","inc":{"textures/football_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/football/football_arm_1k.jpg","textures/football_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/football/football_nor_gl_1k.jpg","football.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/football/football.bin","textures/football_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/football/football_diff_1k.jpg"}},"wooden_bowl_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bowl_01/wooden_bowl_01_1k.gltf","inc":{"textures/wooden_bowl_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_diff_1k.jpg","wooden_bowl_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wooden_bowl_01/wooden_bowl_01.bin","textures/wooden_bowl_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_nor_gl_1k.jpg","textures/wooden_bowl_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bowl_01/wooden_bowl_01_arm_1k.jpg"}},"television_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/television_02/television_02_1k.gltf","inc":{"textures/television_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_nor_gl_1k.jpg","textures/television_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_diff_1k.jpg","textures/television_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_arm_1k.jpg","television_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/television_02/television_02.bin"}},"wicker_basket_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wicker_basket_01/wicker_basket_01_1k.gltf","inc":{"textures/wicker_basket_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_arm_1k.jpg","textures/wicker_basket_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_nor_gl_1k.jpg","textures/wicker_basket_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wicker_basket_01/wicker_basket_01_diff_1k.jpg","wicker_basket_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/wicker_basket_01/wicker_basket_01.bin"}},"potted_plant_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf","inc":{"textures/potted_plant_02_leaves_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg","potted_plant_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin","textures/potted_plant_02_pot_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_rough_1k.jpg","textures/potted_plant_02_leaves_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.jpg","textures/potted_plant_02_pot_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_diff_1k.jpg","textures/potted_plant_02_leaves_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg","textures/potted_plant_02_pot_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg"}},"throw_pillows_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/throw_pillows_01/throw_pillows_01_1k.gltf","inc":{"textures/throw_pillows_01_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_rough_1k.jpg","textures/throw_pillows_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_diff_1k.jpg","throw_pillows_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/throw_pillows_01/throw_pillows_01.bin","textures/throw_pillows_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_nor_gl_1k.jpg"}}};
+const VOZ={"d_amigo":[0.0,7.616],"d_mama1":[8.016,4.43],"d_mama2":[12.846,3.96],"d_mama3":[17.206,3.087]};
+
+const {scene,cam,composer,bloom,G,cv}=motor({exposure:1.15,fov:58,bg:0x0a0a0a,bloom:[.35,.7,.9]});
+const {manager,pbr,img,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* ---------- el cuarto (x: -1.8..1.8, z: -3.3..0.62, alto 2.5) ---------- */
+const RX=1.8,RZ0=.62,RZ1=-3.3,RH=2.5;
+const wallM=new THREE.MeshStandardMaterial({...pbr('plastered_wall_04',2),color:0xc9c4ba,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('laminate_floor_02',3),roughness:.8});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+plane(RX*2,RZ0-RZ1,floorM,V(0,0,(RZ0+RZ1)/2),[-Math.PI/2,0,0]);
+plane(RX*2,RZ0-RZ1,wallM,V(0,RH,(RZ0+RZ1)/2),[Math.PI/2,0,0]);
+plane(RX*2,RH,wallM,V(0,RH/2,RZ1),[0,0,0]);
+plane(RX*2,RH,wallM,V(0,RH/2,RZ0),[0,Math.PI,0]);
+plane(RZ0-RZ1,RH,wallM,V(RX,RH/2,(RZ0+RZ1)/2),[0,-Math.PI/2,0]);
+// pared izquierda con el hueco de la ventana (z -2.1..-1.0, y .85..2.05)
+const WZ0=-2.1,WZ1=-1.0,WY0=.85,WY1=2.05,WZC=(WZ0+WZ1)/2,WYC=(WY0+WY1)/2;
+plane(RZ0-WZ1,RH,wallM,V(-RX,RH/2,(RZ0+WZ1)/2),[0,Math.PI/2,0]);
+plane(WZ0-RZ1,RH,wallM,V(-RX,RH/2,(WZ0+RZ1)/2),[0,Math.PI/2,0]);
+plane(WZ1-WZ0,WY0,wallM,V(-RX,WY0/2,WZC),[0,Math.PI/2,0]);
+plane(WZ1-WZ0,RH-WY1,wallM,V(-RX,(RH+WY1)/2,WZC),[0,Math.PI/2,0]);
+const zocM=new THREE.MeshStandardMaterial({color:0xe3ded4,roughness:.6});
+for(const [w,p,r] of[[RX*2,V(0,.045,RZ1+.006),0],[RZ0-RZ1,V(RX-.006,.045,(RZ0+RZ1)/2),-Math.PI/2]]){
+  const z=new THREE.Mesh(new THREE.BoxGeometry(w,.09,.012),zocM);z.position.copy(p);z.rotation.y=r;scene.add(z);}
+// marco y vidrio de la ventana; afuera, el cielo de día quemado por la luz
+const frameM=new THREE.MeshStandardMaterial({color:0xe8e4dc,roughness:.5});
+for(const [w,h,p] of[[.06,WY1-WY0+.12,V(-RX+.02,WYC,WZ0-.03)],[.06,WY1-WY0+.12,V(-RX+.02,WYC,WZ1+.03)],[.06,.06,V(-RX+.02,WY1+.03,WZC)],[.06,.06,V(-RX+.02,WY0-.03,WZC)]]){
+  const b=new THREE.Mesh(new THREE.BoxGeometry(.08,h,w),frameM);if(w===.06&&h===.06){b.scale.z=(WZ1-WZ0+.12)/.06;}b.position.copy(p);scene.add(b);}
+const sill=new THREE.Mesh(new THREE.BoxGeometry(.2,.03,WZ1-WZ0+.2),frameM);sill.position.set(-RX+.08,WY0-.015,WZC);sill.castShadow=sill.receiveShadow=true;scene.add(sill);
+const skyM=new THREE.MeshBasicMaterial({color:0xfff4e0,toneMapped:true});
+const sky=new THREE.Mesh(new THREE.PlaneGeometry(WZ1-WZ0,WY1-WY0),skyM);sky.position.set(-RX-.25,WYC,WZC);sky.rotation.y=Math.PI/2;scene.add(sky);
+// persiana de lamas (cerrada): luz del día en franjas
+const slatM=new THREE.MeshStandardMaterial({color:0xd8d2c6,roughness:.7,side:THREE.DoubleSide});
+const slats=[];for(let i=0;i<22;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(.035,.004,WZ1-WZ0+.04),slatM);s.position.set(-RX+.05,WY0+.03+i*.054,WZC);s.castShadow=true;scene.add(s);slats.push(s);}
+const cord=new THREE.Mesh(new THREE.CylinderGeometry(.002,.002,1.1,6),slatM);cord.position.set(-RX+.07,WYC-.1,WZ1-.02);scene.add(cord);
+const knob=new THREE.Mesh(new THREE.CylinderGeometry(.008,.008,.05,10),slatM);knob.position.set(-RX+.07,WYC-.68,WZ1-.02);scene.add(knob);
+const stripes=lienzo(256,256);
+function drawStripes(open){const g=stripes.g;g.fillStyle='#000';g.fillRect(0,0,256,256);
+  for(let i=0;i<22;i++){const y=20+i*10.2,h=lerp(2.2,9.6,open);const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,'#000');gr.addColorStop(.5,'#fff');gr.addColorStop(1,open>.95?'#fff':'#000');g.fillStyle=gr;g.fillRect(40,y,176,h);}
+  if(open>.6){g.globalAlpha=(open-.6)*2.4;g.fillStyle='#fff';g.fillRect(40,18,176,226);g.globalAlpha=1;}
+  stripes.t.needsUpdate=true;}
+drawStripes(0);
+const sun=new THREE.SpotLight(0xffe2b8,24,14,.36,.35,1.2);sun.position.set(-4.6,3.3,-1.4);sun.target.position.set(1.1,.7,-1.2);
+sun.map=stripes.t;sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);sun.shadow.bias=-.0004;scene.add(sun,sun.target);
+// luz de rebote del día
+const amb=new THREE.HemisphereLight(0xcfd8e6,0x2a2622,.55);scene.add(amb);
+const winFill=new THREE.RectAreaLight(0xfff0dc,2.2,WZ1-WZ0,WY1-WY0);winFill.position.set(-RX+.06,WYC,WZC);winFill.lookAt(0,1,WZC);scene.add(winFill);
+
+// la puerta (pared derecha): ahí toca la mamá
+const doorM=new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0xf0ebe2,roughness:.6});
+const DZ=-2.45;const door=new THREE.Mesh(new THREE.BoxGeometry(.04,2.05,.86),doorM);door.position.set(RX-.02,1.025,DZ);door.castShadow=door.receiveShadow=true;scene.add(door);
+for(const dz of[-.47,.47]){const j=new THREE.Mesh(new THREE.BoxGeometry(.05,2.12,.06),frameM);j.position.set(RX-.025,1.06,DZ+dz);scene.add(j);}
+{const j=new THREE.Mesh(new THREE.BoxGeometry(.05,.06,1.0),frameM);j.position.set(RX-.025,2.1,DZ);scene.add(j);}
+const metM=new THREE.MeshStandardMaterial({color:0xb9b2a5,roughness:.25,metalness:1});
+{const h=new THREE.Mesh(new THREE.BoxGeometry(.06,.02,.13),metM);h.position.set(RX-.08,1.0,DZ+.33);scene.add(h);}
+// rendija de luz bajo la puerta (el pasillo)
+const gap=new THREE.Mesh(new THREE.PlaneGeometry(.8,.012),new THREE.MeshBasicMaterial({color:0xfff1d6}));gap.position.set(RX-.045,.006,DZ);gap.rotation.y=-Math.PI/2;scene.add(gap);
+
+/* ---------- la cama: estamos dentro ---------- */
+const MT=.58;
+const woodM=new THREE.MeshStandardMaterial({...pbr('oak_wood_planks',1),color:0x8a6a50,roughness:.7});
+const sheetM=new THREE.MeshStandardMaterial({...pbr('cotton_jersey',4),color:0xe2ded6,roughness:1});
+const bedFrame=new THREE.Mesh(new THREE.BoxGeometry(1.5,.3,2.1),woodM);bedFrame.position.set(0,.22,-.43);bedFrame.castShadow=bedFrame.receiveShadow=true;scene.add(bedFrame);
+const foot=new THREE.Mesh(new THREE.BoxGeometry(1.52,.42,.05),woodM);foot.position.set(0,.5,-1.5);foot.castShadow=foot.receiveShadow=true;scene.add(foot);
+const head=new THREE.Mesh(new THREE.BoxGeometry(1.52,1.0,.06),woodM);head.position.set(0,.72,.58);scene.add(head);
+const matt=new THREE.Mesh(new THREE.BoxGeometry(1.4,.22,2.0),sheetM);matt.position.set(0,MT-.11,-.43);matt.receiveShadow=true;scene.add(matt);
+for(const [x,s] of[[-.05,1],[.48,.9]]){const p=new THREE.Mesh(new THREE.SphereGeometry(.5,32,20),sheetM);p.scale.set(.36*s,.11,.24);p.position.set(x,MT+.08,.38);p.receiveShadow=true;scene.add(p);}
+const bell=u=>Math.exp(-u*u*u*u),gau=u=>Math.exp(-u*u);
+function bodyH(x,z){
+  const torso=.17*bell(x/.29)*ss(-.62,-.38,z)*(1-ss(.08,.2,z));
+  const legs=.105*Math.max(gau((x-.11)/.1),gau((x+.11)/.1))*ss(-1.34,-1.18,z)*(1-ss(-.5,-.3,z));
+  const feet=.19*Math.max(gau((x-.13)/.08),gau((x+.13)/.08))*gau((z+1.3)/.08);
+  const tent=.05*bell(x/.42)*ss(-1.4,-1.2,z)*(1-ss(.05,.16,z));
+  return Math.max(torso,legs,feet,tent);}
+const breathW=(x,z)=>bell(x/.3)*ss(-.6,-.3,z)*(1-ss(.05,.2,z));
+const blanketTop=(x,z)=>MT+.03+bodyH(x,z);
+// frazada de lana gruesa, arrugada: se ha dormido mucho en ella
+const blanketM=new THREE.MeshStandardMaterial({...pbr('caban',3),color:0x5d6b7a,roughness:1,side:THREE.DoubleSide});
+const BU={uBreath:{value:0}};
+{const NX=140,NZ=150,X0=-.98,X1=.98,Z0=.16,Z1=-1.78;
+  const g=new THREE.BufferGeometry(),pos=[],uv=[],bw=[],idx=[];
+  for(let j=0;j<=NZ;j++)for(let i=0;i<=NX;i++){const u=i/NX,v=j/NZ;let x=lerp(X0,X1,u),z=lerp(Z0,Z1,v);
+    let y=blanketTop(clamp(x,-.7,.7),clamp(z,-1.45,.2));
+    y+=.009*Math.sin(x*31+z*7)*Math.sin(z*13)+.014*Math.sin(x*9-z*17+1.3)*gau((x-.35)/.2)+.011*Math.sin(x*5+z*23)*gau((x+.3)/.25);
+    y+=.018*gau((z-.13)/.03)*bell(x/.65);
+    const ex=Math.max(0,Math.abs(x)-.7),ez=Math.max(0,-1.45-z);
+    if(ex>0){y=MT+.03+bodyH(Math.sign(x)*.7,clamp(z,-1.45,.2))-ex*1.05;x=Math.sign(x)*(.71+ex*.08)+.01*Math.sin(z*18)*ex*4;}
+    if(ez>0){y=Math.min(y,MT+.03+bodyH(clamp(x,-.7,.7),-1.45)-ez*1.05);z=-1.46-ez*.08;}
+    pos.push(x,y,z);uv.push(u*1.96,v*1.94);bw.push(breathW(x,z));}
+  for(let j=0;j<NZ;j++)for(let i=0;i<NX;i++){const a=j*(NX+1)+i,b=a+NX+1;idx.push(a,a+1,b,b,a+1,b+1);}
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('bw',new THREE.Float32BufferAttribute(bw,1));
+  g.setIndex(idx);g.computeVertexNormals();
+  blanketM.onBeforeCompile=sh=>{Object.assign(sh.uniforms,BU);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float bw;uniform float uBreath;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.y+=bw*uBreath;');};
+  const m=new THREE.Mesh(g,blanketM);m.castShadow=m.receiveShadow=true;scene.add(m);}
+
+/* ---------- reloj digital del velador ---------- */
+const clk=lienzo(256,96);
+function drawClock(txt,blink){const g=clk.g;g.fillStyle='#070606';g.fillRect(0,0,256,96);g.font='700 70px "JetBrains Mono", monospace';g.textAlign='center';g.textBaseline='middle';
+  g.fillStyle='rgba(255,40,20,.08)';g.fillText('88:88',128,52);if(!blink){g.shadowColor='rgba(255,40,20,.9)';g.shadowBlur=14;g.fillStyle='#ff3a22';g.fillText(txt,128,52);g.shadowBlur=0;}clk.t.needsUpdate=true;}
+const clockG=new THREE.Group();
+{const b=new THREE.Mesh(new THREE.BoxGeometry(.17,.075,.07),new THREE.MeshStandardMaterial({color:0x141416,roughness:.35}));b.castShadow=true;clockG.add(b);
+  const f=new THREE.Mesh(new THREE.PlaneGeometry(.145,.054),new THREE.MeshBasicMaterial({map:clk.t,toneMapped:false}));f.position.z=.0355;clockG.add(f);}
+scene.add(clockG);
+const clockLight=new THREE.PointLight(0xff3a22,.05,.6,2);scene.add(clockLight);
+
+/* ---------- el celular sobre la frazada ---------- */
+const phoneScr=lienzo(128,256);
+function drawPhoneScr(on){const g=phoneScr.g;g.fillStyle=on?'#2b3440':'#050506';g.fillRect(0,0,128,256);
+  if(on){g.fillStyle='#e8e8ea';g.font='200 34px Figtree, sans-serif';g.textAlign='center';g.fillText(S.hhmm,64,62);g.fillStyle='rgba(255,255,255,.16)';for(let i=0;i<Math.min(3,S.unread);i++){g.fillRect(10,92+i*34,108,28);}}
+  phoneScr.t.needsUpdate=true;}
+const phone=new THREE.Group();
+{const b=new THREE.Mesh(new THREE.BoxGeometry(.075,.009,.155),new THREE.MeshStandardMaterial({color:0x15161a,roughness:.25,metalness:.4}));b.castShadow=true;phone.add(b);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(.069,.148),new THREE.MeshBasicMaterial({map:phoneScr.t,toneMapped:false}));s.rotation.x=-Math.PI/2;s.position.y=.0047;phone.add(s);}
+scene.add(phone);
+const phoneLight=new THREE.PointLight(0xbcd4ff,0,.7,2);scene.add(phoneLight);
+
+/* ---------- lo que antes le gustaba ---------- */
+const photoTex=img('amigos.jpg');
+const photo=new THREE.Group();
+{const fr=new THREE.Mesh(new THREE.BoxGeometry(.74,.46,.03),new THREE.MeshStandardMaterial({color:0x1b1712,roughness:.5}));fr.castShadow=true;photo.add(fr);
+  const pp=new THREE.Mesh(new THREE.PlaneGeometry(.66,.374),new THREE.MeshStandardMaterial({map:photoTex,roughness:.35}));pp.position.z=.016;photo.add(pp);}
+photo.position.set(-.35,1.72,RZ1+.02);photo.rotation.z=-.015;scene.add(photo);
+
+let props={};
+function placeProps(){
+  const ns=prep('ClassicNightstand_01',.48);let top=.55;if(ns){ns.position.set(-1.05,0,.32);ns.rotation.y=Math.PI;scene.add(ns);top=new THREE.Box3().setFromObject(ns).max.y;}
+  clockG.position.set(-1.0,top+.0375,.36);clockG.rotation.y=Math.PI/2+.12;clockLight.position.set(-.92,top+.06,.36);
+  const bowl=prep('wooden_bowl_01',.16);if(bowl){bowl.position.set(-1.16,top,.16);scene.add(bowl);}
+  // una taza que nadie lavó
+  const mug=new THREE.Mesh(new THREE.CylinderGeometry(.04,.036,.095,20,1,true),new THREE.MeshStandardMaterial({color:0xd9d4ca,roughness:.3,side:THREE.DoubleSide}));mug.position.set(-1.2,top+.048,.42);mug.castShadow=true;scene.add(mug);
+  const cab=prep('modern_wooden_cabinet',1.6);if(cab){cab.position.set(.05,0,RZ1+.3);scene.add(cab);
+    const h=new THREE.Box3().setFromObject(cab).max.y;const tv=prep('television_02',.5);if(tv){tv.position.set(.42,h,RZ1+.3);scene.add(tv);}
+    const pf=prep('standing_picture_frame_01',.18,{by:'y'});if(pf){pf.position.set(-.45,h,RZ1+.28);scene.add(pf);}}
+  const uk=prep('Ukulele_01',.6,{by:'y'});if(uk){uk.position.set(1.15,0,RZ1+.2);uk.rotation.set(-.22,-.25,0);scene.add(uk);props.uk=uk;}
+  const fb=prep('football',.22);if(fb){fb.position.set(1.32,0,-2.1);fb.rotation.y=.6;scene.add(fb);props.fb=fb;}
+  const ch=prep('dining_chair_02',.5);if(ch){ch.position.set(1.3,0,-.95);ch.rotation.y=-Math.PI/2-.3;scene.add(ch);
+    // ropa tirada en la silla
+    const ropa=new THREE.Mesh(new THREE.SphereGeometry(.22,24,12),new THREE.MeshStandardMaterial({...pbr('jogging_melange',2),color:0x4c5560,roughness:1}));ropa.scale.set(1,.28,.8);ropa.position.set(1.3,.5,-.95);ropa.castShadow=true;scene.add(ropa);}
+  const bk=prep('wicker_basket_01',.42);if(bk){bk.position.set(1.4,0,.1);scene.add(bk);}
+  const pl=prep('potted_plant_02',.42);if(pl){pl.position.set(-1.45,0,-2.75);scene.add(pl);}
+  const lamp=prep('modern_ceiling_lamp_01',.45);if(lamp){const bb=new THREE.Box3().setFromObject(lamp);lamp.position.set(0,RH-(bb.max.y-bb.min.y),-1.2);scene.add(lamp);}
+}
+
+/* ---------- manos ---------- */
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('jogging_melange',3),color:0x4a4f57,roughness:1});
+const H=manos(scene,HANDS,sleeveM);const HR={};
+
+/* ---------- controles y apuntar ---------- */
+const look=mirar(cv,{yaw:[-1.45,1.45],pitch:[-.95,.8]});
+const keys={};let spaceDown=false;
+addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();if(!e.repeat)spaceDown=true;}
+  if(S.celOn&&started){if(e.code==='Escape'){celShow(false);return;}if(e.key.length===1&&e.code!=='Space'){teclea();return;}}
+  if(e.code==='KeyR'&&started&&U.ended())restart();});
+addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false;});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv)cv.requestPointerLock?.();clicked=true;});
+document.getElementById('cel').addEventListener('mousedown',e=>{e.stopPropagation();});
+let clicked=false;
+const ray=new THREE.Raycaster();const targets=[];
+function aim(){ray.setFromCamera(new THREE.Vector2(0,0),cam);const hits=ray.intersectObjects(targets,true);if(!hits.length)return null;let o=hits[0].object;while(o&&!o.userData.act)o=o.parent;return o&&hits[0].distance<4.5?o:null;}
+// zonas para apuntar (invisibles)
+function zona(size,pos,act){const m=new THREE.Mesh(new THREE.BoxGeometry(...size),new THREE.MeshBasicMaterial({visible:false}));m.position.copy(pos);m.userData.act=act;scene.add(m);targets.push(m);return m;}
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;
+  // el mundo se oye como bajo el agua
+  A.WLP.frequency.value=5000;
+  au.win=A.at(V(-RX-.3,WYC,WZC),{ref:2});au.win.connect(A.W);
+  au.traffic=A.loop(A.brown(6),{f:420,gain:.09,out:au.win});
+  au.kids=A.loop(A.noise(4),{type:'bandpass',f:2400,q:.4,gain:.0,out:au.win});
+  au.door=A.at(V(RX+.4,1.4,DZ),{ref:1.5});const dLP=ac.createBiquadFilter();dLP.type='lowpass';dLP.frequency.value=1700;au.door.connect(dLP).connect(A.W);au.doorIn=ac.createGain();au.doorIn.connect(au.door);
+  const roomIn=ac.createGain();roomIn.gain.value=.5;roomIn.connect(A.rev);au.doorIn.connect(roomIn);
+  au.clock=A.at(V(-1.0,.62,.36),{ref:.6});au.clock.connect(A.W);
+  au.ph=A.at(V(.1,.8,-.2),{ref:.5});au.ph.connect(A.W);
+  // altavoz del celular (nota de voz): delgado, sin graves
+  au.spk=ac.createGain();au.spk.gain.value=1.3;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=5200;au.spk.connect(hp).connect(lp).connect(A.M);
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function chirp(){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime,n=1+Math.floor(Math.random()*3);for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),f=rnd(2800,4600),t0=t+i*rnd(.09,.16);o.frequency.setValueAtTime(f,t0);o.frequency.exponentialRampToValueAtTime(f*rnd(1.15,1.4),t0+.05);o.frequency.exponentialRampToValueAtTime(f*.85,t0+.1);
+  g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.035,t0+.01);g.gain.exponentialRampToValueAtTime(.0001,t0+.12);o.connect(g).connect(au.win);o.start(t0);o.stop(t0+.14);}}
+function beep(){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime;for(let i=0;i<4;i++){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=2050;const t0=t+i*.13;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.08,t0+.005);g.gain.setValueAtTime(.08,t0+.07);g.gain.linearRampToValueAtTime(0,t0+.075);o.connect(g).connect(au.clock);o.start(t0);o.stop(t0+.08);}}
+function buzz(n=2){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime;for(let i=0;i<n;i++){const o=ac.createOscillator(),am=ac.createOscillator(),ag=ac.createGain(),g=ac.createGain();o.type='sawtooth';o.frequency.value=172;am.frequency.value=31;ag.gain.value=.5;am.connect(ag).connect(g.gain);
+  const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=600;const t0=t+i*.7;g.gain.setValueAtTime(0,t0);g.gain.linearRampToValueAtTime(.12,t0+.02);g.gain.setValueAtTime(.12,t0+.4);g.gain.linearRampToValueAtTime(0,t0+.43);
+  o.connect(lp).connect(g).connect(au.ph);o.start(t0);am.start(t0);o.stop(t0+.45);am.stop(t0+.45);}}
+function knock(n=3,delay=0){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime+delay;for(let i=0;i<n;i++){const t0=t+i*rnd(.24,.3),s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=320;const g=ac.createGain();
+  g.gain.setValueAtTime(.9,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.11);s.connect(f).connect(g).connect(au.doorIn);s.start(t0,Math.random()*2);s.stop(t0+.13);
+  const o=ac.createOscillator(),og=ac.createGain();o.frequency.setValueAtTime(110,t0);o.frequency.exponentialRampToValueAtTime(70,t0+.08);og.gain.setValueAtTime(.35,t0);og.gain.exponentialRampToValueAtTime(.001,t0+.1);o.connect(og).connect(au.doorIn);o.start(t0);o.stop(t0+.12);}
+  return t-ac.currentTime+n*.28;}
+function steps(n=5){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime;for(let i=0;i<n;i++){const t0=t+i*.52,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=220;const g=ac.createGain();
+  g.gain.setValueAtTime(.18+i*.05,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.09);s.connect(f).connect(g).connect(au.doorIn);s.start(t0,Math.random()*2);s.stop(t0+.1);}return n*.52;}
+function creak(v=1){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=9;f.frequency.setValueAtTime(rnd(300,420),t);f.frequency.linearRampToValueAtTime(rnd(500,700),t+.35);
+  const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.25*v,t+.05);g.gain.linearRampToValueAtTime(0,t+.4);s.connect(f).connect(g).connect(A.M);s.start(t,Math.random()*2);s.stop(t+.45);}
+function thud(){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(40,t+.2);g.gain.setValueAtTime(.5,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(A.M);o.start(t);o.stop(t+.32);
+  const s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=900;const sg=ac.createGain();sg.gain.setValueAtTime(.25,t);sg.gain.exponentialRampToValueAtTime(.001,t+.35);s.connect(f).connect(sg).connect(A.M);s.start(t);s.stop(t+.4);}
+function blindsSnd(){if(!A.ac)return 0;const ac=A.ac,t=ac.currentTime;for(let i=0;i<14;i++){const t0=t+i*.045,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=rnd(2500,4200);f.Q.value=3;const g=ac.createGain();
+  g.gain.setValueAtTime(.12,t0);g.gain.exponentialRampToValueAtTime(.001,t0+.04);s.connect(f).connect(g).connect(au.win);s.start(t0,Math.random()*2);s.stop(t0+.05);}}
+
+/* ---------- el día que se escapa ---------- */
+// cada vez que cierras los ojos, se va un pedazo del día
+const DIA=[{h:7*60,ev:'alarma'},{h:9*60+41,ev:'trabajo'},{h:10*60+24,ev:'mama1'},{h:13*60+5,ev:'mama2'},{h:16*60+48,ev:'amigo'},{h:17*60+52,ev:'mama3'}];
+const SUBIDA=[.2,.3,.42,.36,.5,1];             // hasta dónde llegas en cada intento
+const PIENSA={inicio:['Otra vez.','Cinco minutos más.'],falla:['No puedo.','Más tarde.','¿Para qué?','Hoy tampoco.','Todo me cuesta.','Igual no cambia nada.'],
+  foto:['Antes me encantaba esto.','Ya ni me acuerdo cómo se sentía.','Se ven felices.'],uk:['Hace meses que no la toco.'],fb:['Hoy hay partido.'],
+  cel:['Mejor no contesto.','¿Qué le digo?'],teclea:'¿Para qué? Igual voy a quedar mal.'};
+const S={};
+function hhmm(m){return `${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;}
+let started=false,ready=false,t0=0,clock=0;
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{day:0,min:DIA[0].h,hhmm:hhmm(DIA[0].h),alarm:true,alarmT:0,nextBeep:0,rise:0,riseMax:SUBIDA[0],tries:0,falling:0,blink:0,blinkT:-1,lastAct:0,
+    think:'',thinkT:-99,sat:.72,flash:0,unread:1,celOn:false,celOpened:false,typed:0,deleting:false,noteDone:false,noteT:-1,events:{},sit:0,open:0,opening:-1,endT:-1,said:{},nextChirp:0,nextBuzz:-1,bp:0,inh:true});
+  look.yaw=.15;look.pitch=-.05;U.end(false);U.negro(0);U.think('');document.getElementById('notis').innerHTML='';document.getElementById('msgs').innerHTML='';document.getElementById('escribe').textContent='';
+  noti('Mamá','Hijo, ya me fui. Hay pan en la mesa. Come algo, ¿ya?','6:58');celShow(false);}
+function think(s,t){S.think=s;S.thinkT=t??clock;}
+function pick(arr){return arr[Math.floor(Math.random()*arr.length)];}
+
+/* ---------- el celular en pantalla ---------- */
+const celEl=document.getElementById('cel'),notis=document.getElementById('notis'),msgs=document.getElementById('msgs'),escribe=document.getElementById('escribe');
+function noti(quien,txt,h){const d=document.createElement('div');d.className='noti';d.innerHTML=`<small>${h}</small><b>${quien}</b>${txt}`;notis.prepend(d);while(notis.children.length>4)notis.lastChild.remove();}
+function msg(txt,yo,h,html){const d=document.createElement('div');d.className='m'+(yo?' yo':'');if(html)d.innerHTML=html;else d.textContent=txt;const s=document.createElement('small');s.textContent=h;d.appendChild(s);msgs.appendChild(d);while(msgs.children.length>6)msgs.firstChild.remove();return d;}
+function celShow(on){S.celOn=on;celEl.classList.toggle('on',on);if(on){S.unread=0;S.celOpened=true;
+    const chat=S.events.amigo;document.getElementById('chat').classList.toggle('on',!!chat);document.getElementById('bloq').style.display=chat?'none':'block';
+    if(chat&&!S.noteDone&&S.noteT<0){S.noteT=clock+.6;}
+    setTimeout(()=>{if(S.celOn)think(pick(PIENSA.cel));},2500);}}
+const FRASE='Sí, ahí nos vemos';
+function teclea(){if(!S.events.amigo||S.deleting)return;S.lastAct=clock;S.typed=Math.min(FRASE.length,S.typed+1);escribe.textContent=FRASE.slice(0,S.typed);
+  if(S.typed>=7&&!S.deleting){S.deleting=true;setTimeout(()=>{think(PIENSA.teclea);const del=setInterval(()=>{S.typed--;escribe.textContent=FRASE.slice(0,Math.max(0,S.typed));if(S.typed<=0){clearInterval(del);S.deleting=false;S.typed=0;}},95);},900);}}
+
+/* ---------- eventos del día ---------- */
+function evento(ev){const ac=A.ac;S.events[ev]=clock;
+  if(ev==='trabajo'){noti('Sra. Pilar · Trabajo','¿Vienes hoy? Ayer tampoco viniste. Avísame algo, por favor.','9:40');S.unread++;S.nextBuzz=clock+1.2;}
+  if(ev==='mama1'){const d=steps(5);setTimeout(()=>{const k=knock(3);setTimeout(()=>A.say('d_mama1',au.doorIn,{gain:1.6}),k*1000+300);},d*1000);}
+  if(ev==='mama2'){const d=steps(4);setTimeout(()=>{const k=knock(2);setTimeout(()=>A.say('d_mama2',au.doorIn,{gain:1.6}),k*1000+300);},d*1000);
+    noti('Promo 2019 (37)','Andrea: ¿y si hacemos algo el sábado?','13:02');S.unread++;S.nextBuzz=clock+4;}
+  if(ev==='amigo'){noti('Diego','Nota de voz (0:08)','16:47');noti('Diego','¿Vienes al partido? A las 5 en la losa','16:46');S.unread+=2;S.nextBuzz=clock+.8;
+    msg('','','16:46',`¿Todo bien, causa? Hace días que no sales`);msg('¿Vienes al partido? A las 5 en la losa','', '16:46');
+    S.noteEl=msg('','','16:47',`<div class="nota"><em>&#9654;</em><span></span>0:08</div>`);}
+  if(ev==='mama3'){const k=knock(2,.4);setTimeout(()=>A.say('d_mama3',au.doorIn,{gain:1.6}),(k+.4)*1000+300);}}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();
+const camBase=V(0,MT+.31,.24),camSit=V(0,MT+.78,-.12);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000;clock=t;G.uTime.value=t;
+  if(!S.celOn)look.step();else{look.dX=look.dY=0;}
+  if(DBG){look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||0);}
+  const ac=A.ac;
+
+  // apuntar a las cosas
+  const tgt=S.celOn||S.blinkT>=0?null:aim();const act=tgt?.userData.act;
+  const labels={alarma:'apagar la alarma',cel:'ver el celular',persiana:S.sit>.9?'abrir la persiana':'',foto:'',uk:'',fb:'',puerta:''};
+  const lab=act?labels[act]:'';const mira=document.getElementById('mira');mira.classList.toggle('on',!!lab);if(lab)mira.querySelector('b').textContent=lab;
+  // mirar lo que antes gustaba: el color vuelve un instante y se va
+  if(act&&['foto','uk','fb'].includes(act)&&!S.said[act]&&S.events.alarma!==undefined){S.said[act]=1;S.flash=1;think(pick(PIENSA[act]),t+1.2);}
+  if(clicked){clicked=false;S.lastAct=t;
+    if(S.celOn)celShow(false);
+    else if(act==='alarma'&&S.alarm){S.alarm=false;think(pick(PIENSA.inicio),t+.6);}
+    else if(act==='cel')celShow(true);
+    else if(act==='persiana'&&S.sit>.9&&S.opening<0){S.opening=t;blindsSnd();}}
+
+  // la alarma: suena hasta que la apagas (o se cansa sola)
+  if(S.alarm){if(t>S.nextBeep){beep();S.nextBeep=t+1.0;}if(t>16){S.alarm=false;think('Otra vez.',t);}}
+  if(S.events.alarma===undefined&&!S.alarm)S.events.alarma=t;
+
+  // intentar levantarse (mantener ESPACIO)
+  const canRise=S.blinkT<0&&!S.celOn&&S.events.alarma!==undefined&&S.opening<0;
+  if(spaceDown&&canRise&&S.falling<=0){S.lastAct=t;
+    const slow=lerp(.22,.06,S.rise/Math.max(.05,S.riseMax));S.rise=Math.min(S.riseMax,S.rise+dt*slow*(S.riseMax>=1?1.8:1));
+    if(ac&&t>(S._eff||0)){S._eff=t+1.6;A.breath(.9,true,1.4);creak(.4);}
+    if(S.rise>=S.riseMax-.002&&S.riseMax<1){S.falling=1;S.tries++;}
+    if(S.rise>=.999&&S.sit<1){S.sit=1;think('Ya.',t+.5);}}
+  else if(S.rise>0&&S.sit<1){S.falling=Math.max(S.falling,.01);}
+  if(S.falling>0&&S.sit<1){S.rise=Math.max(0,S.rise-dt*.55);if(S.rise<=0){S.falling=0;if(ac){thud();A.breath(.9,false,1.8);}think(pick(PIENSA.falla),t+.4);
+      // tras caer, se cierran los ojos y se va un pedazo del día
+      if(S.day<DIA.length-1)S.blinkT=t+2.6;}}
+
+  // sin hacer nada, el día también se va
+  if(S.blinkT<0&&!S.celOn&&S.events.alarma!==undefined&&t-Math.max(S.lastAct,S.events.alarma)>24&&S.day<DIA.length-1&&S.sit<1)S.blinkT=t;
+  // parpadeo largo: cierras los ojos… y ya es otra hora
+  let lid=0;
+  if(S.blinkT>=0&&t>=S.blinkT){const b=t-S.blinkT;lid=b<1.6?ss(0,1.6,b):b<3.2?1:1-ss(3.2,4.4,b);
+    if(b>=2.2&&!S._jumped){S._jumped=true;S.day++;S.min=DIA[S.day].h;S.hhmm=hhmm(S.min);S.riseMax=SUBIDA[S.day];S.lastAct=t;evento(DIA[S.day].ev);}
+    if(b>4.4){S.blinkT=-1;S._jumped=false;}}
+  // párpados pesados: a veces casi se cierran solos
+  const heavy=.12+.1*Math.max(0,Math.sin(t*.37))*Math.max(0,Math.sin(t*.13+1));
+  const L=Math.max(lid,heavy*(1-S.sit*.6));
+  document.querySelector('#parpado .ar').style.transform=`translateY(${-100+L*100}%)`;document.querySelector('#parpado .ab').style.transform=`translateY(${100-L*100}%)`;
+
+  // los minutos corren despacio mientras estás despierto
+  if(S.blinkT<0&&t-(S._mt||0)>9){S._mt=t;S.min++;S.hhmm=hhmm(S.min);}
+  drawClock(S.hhmm,S.alarm&&Math.floor(t*2)%2===0);
+  document.getElementById('celHora').textContent=S.hhmm;document.getElementById('bloqHora').textContent=S.hhmm;
+  document.getElementById('celBat').textContent=Math.max(2,9-S.day)+'%';
+  if(S.nextBuzz>0&&t>S.nextBuzz){S.nextBuzz=-1;if(ac)buzz(2);S._phOn=t;}
+  const phOn=t-(S._phOn??-99)<6||S.alarm;phoneLight.intensity=phOn?.25:0;
+  if(Math.floor(t*4)!==S._pd){S._pd=Math.floor(t*4);drawPhoneScr(phOn);}
+  // nota de voz de Diego
+  if(S.noteT>0&&t>S.noteT&&!S.noteDone){S.noteDone=true;const d=A.say('d_amigo',au.spk,{gain:1.4});S.noteDur=d;S.noteStart=t;}
+  if(S.noteEl&&S.noteStart){const p=clamp((t-S.noteStart)/(S.noteDur||8),0,1);S.noteEl.querySelector('span').style.setProperty('--p',(p*100)+'%');}
+
+  // el color se va: un poco más con cada hora perdida
+  const drain=ss(2,26,t);const target=lerp(.72,.13-.016*S.day,drain);
+  S.flash=Math.max(0,S.flash-dt*.35);
+  const open=S.opening>=0?ss(S.opening,S.opening+2.2,t):0;S.open=open;
+  const back=S.opening>=0?ss(S.opening+1,S.opening+9,t):0;
+  S.sat=lerp(target,.46,back)+.5*S.flash*(1-back);
+  G.uSat.value=S.sat;G.uCon.value=lerp(lerp(1,.74,drain),.9,back);G.uVig.value=lerp(.45,.62,drain)*(1-back*.4);G.uGrain.value=.035;
+  G.uBright.value=lerp(1,.93,drain)+.12*back;bloom.strength=.32+.35*back;
+  document.documentElement.style.setProperty('--satcel',Math.max(.15,S.sat).toFixed(2));
+
+  // la persiana
+  for(const s of slats)s.rotation.z=lerp(1.32,.12,open);
+  if(Math.abs(open-(S._lo??-1))>.02){S._lo=open;drawStripes(open);}
+  // el sol se mueve a lo largo del día
+  const dayK=clamp((S.min-420)/(1080-420),0,1);
+  sun.color.setHSL(lerp(.09,.07,dayK),lerp(.5,.9,dayK),lerp(.82,.66,dayK));sun.intensity=lerp(20,28,Math.sin(dayK*Math.PI))*(1+1.4*open);
+  sun.position.set(-4.6,lerp(3.6,2.2,dayK),lerp(-.2,-2.6,dayK));sun.angle=lerp(.36,.5,open);
+  winFill.intensity=lerp(1.8,2.6,Math.sin(dayK*Math.PI))*(1+3*open);skyM.color.setHSL(.1,.4,lerp(.92,.8,dayK));
+  amb.intensity=.5+.6*open;
+  gap.material.color.setHSL(.1,.5,.88);
+
+  // respiración lenta, pesada
+  const rate=.19+.08*spaceDown,ph=(S.bp+=dt*rate*Math.PI*2);const br=Math.sin(ph);BU.uBreath.value=.013*br;
+  if(ac&&!spaceDown){if(br>.95&&!S.inh){S.inh=true;A.breath(.4,true,1.4);}if(br<-.95&&S.inh){S.inh=false;A.breath(.45,false,2.0);}}
+
+  // cámara: echado → sentado
+  const r=S.sit>=1?1:S.rise,rk=1-Math.pow(1-r,2);
+  S._sitK=lerp(S._sitK??0,S.sit>=1?1:rk*.7,1-Math.exp(-dt*(S.falling>0?6:3)));
+  const k=S._sitK;cam.position.lerpVectors(camBase,camSit,k);cam.position.y+=.004*br;
+  const sway=(spaceDown&&S.rise<S.riseMax)?.01*Math.sin(t*11)*S.rise:0;
+  cam.quaternion.setFromEuler(new THREE.Euler(look.pitch-.06*k+sway,look.yaw,.03*(1-k)+.004*Math.sin(t*.3),'YXZ'));
+  A.listener(cam);
+  // manos: empujan la cama al levantarte
+  const lb=HR.left,rb=HR.right;const off=V(0,.006*br-.06*k,-.32*k);
+  if(lb){H.move(lb,off);H.pose(lb,relajada(.15+.6*(spaceDown?1:0)*(1-k)));}
+  if(rb){H.move(rb,off);H.pose(rb,relajada(.1+.5*(spaceDown?1:0)*(1-k)));}
+  phone.position.copy(S.phoneBase||V(.12,.8,-.3)).add(off);
+
+  // pensamientos
+  if(S.think&&t>=S.thinkT){U.think(S.think);if(t>S.thinkT+4.2){S.think='';}}else if(!S.think)U.think('');
+  // sonidos de afuera
+  if(ac){
+    A.tg(A.WLP.frequency,lerp(lerp(4200,780,drain),5200,back),.8);
+    if(t>S.nextChirp){S.nextChirp=t+rnd(1.2,4)*(1-.5*back);chirp();}
+    A.tg(au.kids.g.gain,.012*Math.sin(dayK*Math.PI)+.02*back,1);
+  }
+
+  // pistas
+  U.hint(t>1&&t<5.5?'mueve el ratón para mirar':S.alarm&&t>5.5?'clic en el reloj: apaga la alarma':
+    S.events.alarma!==undefined&&S.tries===0&&!spaceDown&&t-S.events.alarma>3&&t-S.events.alarma<14?'mantén ESPACIO: intenta levantarte':
+    S.unread>0&&S.events.amigo!==undefined&&!S.celOpened?'clic en el celular (sobre la frazada)':
+    S.celOn&&S.events.amigo&&S.typed===0&&!S.deleting?'escribe algo · ESC para dejarlo':
+    S.day===DIA.length-1&&S.sit<1&&S.blinkT<0&&t-S.events.mama3>4?'mantén ESPACIO: siéntate':
+    S.sit>=1&&S.opening<0?'mira a la izquierda: clic en la persiana':'');
+
+  // final
+  if(S.opening>=0&&t>S.opening+4&&!S.said.fin){S.said.fin=1;think('Un poco.',t);}
+  if(S.opening>=0&&t>S.opening+11&&S.endT<0)S.endT=t;
+  if(S.endT>0){U.negro(ss(S.endT,S.endT+3,t));if(t>S.endT+3.4)U.end(true);}
+  composer.render();}
+requestAnimationFrame(frame);
+
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();
+  // zonas para apuntar
+  zona([.24,.16,.2],V(-1.0,.6,.36),'alarma');zona([.18,.1,.24],V(.12,.8,-.3),'cel');zona([.3,1.3,1.3],V(-RX+.1,WYC,WZC),'persiana');
+  zona([.8,.5,.1],photo.position.clone(),'foto');zona([.4,.7,.3],V(1.15,.35,RZ1+.25),'uk');zona([.3,.3,.3],V(1.32,.12,-2.1),'fb');
+  // manos: izquierda en la barriga, derecha junto al celular
+  const lw=V(-.2,0,-.16);lw.y=blanketTop(lw.x,lw.z)+.028;
+  HR.left=H.setup('left',lw,V(.62,-.06,-.78),V(-.15,1,0),V(-.31,blanketTop(-.31,.02)+.02,.02));
+  const rw=V(.25,0,-.12);rw.y=blanketTop(rw.x,rw.z)+.03;
+  HR.right=H.setup('right',rw,V(-.42,-.06,-.86),V(.12,1,0),V(.33,blanketTop(.33,.02)+.02,.04));
+  const pp=V(.08,0,-.36);pp.y=blanketTop(pp.x,pp.z)+.008;S.phoneBase=pp;phone.position.copy(pp);phone.rotation.y=.35;phone.rotation.z=-.08;
+  ready=true;go.disabled=false;go.textContent='Despertar';document.getElementById('load').textContent='';
+  if(DBG){document.getElementById('intro').classList.add('gone');started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

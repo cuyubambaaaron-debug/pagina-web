@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Otra vez el mismo párrafo — No me puedo concentrar · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,200;0,9..144,800;1,9..144,300&family=Space+Mono:wght@400;700&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--pizarra:#10221c;--tiza:#eef3e8;--resal:#e8ff3a;--nar:#ff7a1a;--gris:#8a958f}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--tiza);transition:opacity 1.4s;
+  background:radial-gradient(70% 60% at 20% 30%,rgba(238,243,232,.06),transparent 70%),repeating-linear-gradient(-8deg,transparent 0 60px,rgba(238,243,232,.025) 60px 61px),var(--pizarra)}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:400 .78rem 'Space Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1060px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.parr{width:clamp(170px,22vw,300px);font:300 .95rem/1.6 'Fraunces',serif;color:#b8c4bc}
+.parr mark{background:var(--resal);color:#10221c;padding:0 .15em;animation:vuelve 5s steps(1) infinite}
+.parr s{opacity:.35;text-decoration:none}
+@keyframes vuelve{0%,30%{background:var(--resal)}31%,60%{background:transparent;color:inherit}61%,100%{background:var(--resal);color:#10221c}}
+.k{font:700 .72rem 'Space Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.8rem)/1 'Fraunces',serif;letter-spacing:-.03em;margin:.35em 0 .45em}
+h1 i{font-style:italic;font-weight:300;color:var(--resal)}
+p{font:400 .86rem/1.75 'Space Mono',monospace;max-width:60ch;color:#b8c4bc}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#dfe7e0}
+button{margin-top:1.6rem;font:800 1.1rem 'Fraunces',serif;background:var(--tiza);color:#10221c;border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:400 .72rem 'Space Mono',monospace;color:#5f6b65;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;top:6vh;transform:translateX(-50%);z-index:8;font:700 .74rem 'Space Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:24%;transform:translateX(-50%);z-index:7;font:300 italic clamp(1.3rem,2.6vw,2.2rem) 'Fraunces',serif;color:#fff;text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.92}
+#prog{position:fixed;left:3vw;bottom:4vh;z-index:7;color:#fff;font:700 .7rem 'Space Mono',monospace;letter-spacing:.14em;text-transform:uppercase;text-shadow:0 0 10px #000;pointer-events:none;width:min(300px,50vw)}
+#prog i{display:block;height:6px;background:rgba(255,255,255,.18);margin-top:.5rem;border-radius:3px;overflow:hidden}
+#prog i b{display:block;height:100%;width:0;background:var(--resal);transition:width .3s}
+#prog small{display:block;margin-top:.45rem;opacity:.75;letter-spacing:.06em;text-transform:none;font-weight:400}
+#reloj{position:fixed;right:3vw;bottom:4vh;z-index:7;font:800 2.2rem 'Fraunces',serif;color:#fff;text-shadow:0 0 16px rgba(0,0,0,.7);pointer-events:none;text-align:right}
+#reloj small{display:block;font:400 .62rem 'Space Mono',monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+#reloj.salta{animation:salta .9s}
+@keyframes salta{0%{color:var(--nar);transform:scale(1.3)}100%{color:#fff;transform:scale(1)}}
+#mira{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);z-index:6;opacity:.5;pointer-events:none}
+#notis{position:fixed;right:2.5vw;top:3vh;z-index:8;display:flex;flex-direction:column;gap:8px;width:min(330px,80vw);pointer-events:none}
+.noti{background:rgba(20,22,26,.92);color:#eee;border-radius:16px;padding:10px 14px;font:400 13.5px/1.35 Figtree,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:baja .5s cubic-bezier(.2,.8,.2,1)}
+.noti b{display:block;font-weight:600;font-size:12.5px;opacity:.75;margin-bottom:2px}
+@keyframes baja{from{opacity:0;transform:translateY(-16px)}}
+#feed{position:fixed;left:50%;top:50%;z-index:11;width:min(330px,84vw);height:min(640px,86vh);transform:translate(-50%,-50%) scale(.92);opacity:0;pointer-events:none;transition:all .3s;background:#000;border-radius:40px;padding:10px;box-shadow:0 30px 80px rgba(0,0,0,.8),inset 0 0 0 2px #2a2a2e;overflow:hidden}
+#feed.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#feed div{position:absolute;inset:10px;border-radius:30px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;font:600 15px/1.35 Figtree,sans-serif;color:#fff;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#feed div b{font-size:12px;opacity:.75;font-weight:600}
+#feed em{position:absolute;top:22px;left:0;right:0;text-align:center;font:700 .72rem 'Space Mono',monospace;color:#fff;letter-spacing:.14em;text-transform:uppercase;z-index:2;font-style:normal;text-shadow:0 0 8px #000}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#cartel{position:fixed;inset:0;z-index:10;display:grid;place-items:center;font:200 clamp(1.8rem,4vw,3.4rem) 'Fraunces',serif;color:#d8d4cc;opacity:0;transition:opacity 1s;pointer-events:none;text-align:center}
+#cartel.on{opacity:1}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--tiza);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto;background:var(--pizarra)}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:920px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Fraunces',serif;letter-spacing:-.03em}
+#end h2 i{font-weight:300;color:var(--resal)}
+#end p{margin-top:1.3rem;color:#b2bdb6}
+#end p.tu{font:800 1.25rem/1.4 'Fraunces',serif;color:#fff;max-width:none}
+#end p.ayuda{color:#e4e9e3;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Fraunces',serif;color:#10221c;background:var(--tiza);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:400 .7rem 'Space Mono',monospace;letter-spacing:.3em;color:#5f6b65}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.85;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/tdah">← Volver a Psyches AI</a><div class="box">
+  <div class="parr" aria-hidden="true"><s>La mitocondria es el orgánulo donde la célula</s> <mark>obtiene energía.</mark> <s>Tiene dos membranas y su propio ADN, heredado de la madre…</s></div>
+  <div>
+    <div class="k">Síntoma · No me puedo concentrar</div>
+    <h1>Examen mañana a las 8.<br><i>Solo son tres páginas.</i></h1>
+    <p>Ratón para mirar · mantén ESPACIO mientras miras el libro para leer · clic para soltar el celular. Dura unos tres minutos.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con TDAH sobre estudiar de noche. Cuentan que leen el mismo párrafo cinco veces sin que se les quede nada, que la mirada se les va sola a cualquier cosa que se mueva o suene, y que abren el celular «un segundo» y pasa media hora.</p>
+    <button id="go" disabled>Cargando el escritorio…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="mira"></div>
+<div id="prog">Biología · cap. 4<i><b id="barra"></b></i><small id="progt">0 de 3 páginas</small></div>
+<div id="reloj">21:40<small>examen a las 8:00</small></div>
+<div id="notis"></div>
+<div id="feed"><em>sigue deslizando</em></div>
+<div id="negro"></div>
+<div id="cartel"></div>
+<section id="end"><div>
+  <h2>No me puedo concentrar<br><i>es un síntoma.</i></h2>
+  <p class="tu" id="tu"></p>
+  <p>En el trastorno por déficit de atención e hiperactividad (TDAH) el problema no es la falta de ganas ni de inteligencia. Al cerebro le cuesta sostener la atención en algo que no da una recompensa inmediata, y le cuesta frenar lo que la interrumpe. Cualquier cosa que se mueva, suene o brille gana. Lo que acabas de leer se escapa de la memoria de trabajo, el tiempo no se siente pasar y, a veces, pasa lo contrario: te enganchas horas en algo que no era lo importante (el «hiperfoco»).</p>
+  <p>Afecta a alrededor de 5 de cada 100 niños, y en muchos sigue en la adultez. No se cura con «esforzarse más». Se trata con medicación cuando hace falta (como el metilfenidato), terapia y estrategias que trabajan a favor del cerebro y no en contra: el celular en otro cuarto, bloques cortos con pausas, tareas partidas en pasos pequeños y alguien que estudie al lado.</p>
+  <p class="ayuda">Si te reconoces, se puede evaluar a cualquier edad. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/tdah">Ver la ficha del TDAH →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Referencias: Faraone S. V. et al., «The World Federation of ADHD International Consensus Statement», Neuroscience & Biobehavioral Reviews (2021); Polanczyk G. et al., «The worldwide prevalence of ADHD», American Journal of Psychiatry (2007).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,agarre,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t'),XS=+(Q.get('x')||0);
+const MODELS={"desk_lamp_arm_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf","inc":{"textures/desk_lamp_arm_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg","textures/desk_lamp_arm_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg","textures/desk_lamp_arm_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg","desk_lamp_arm_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/desk_lamp_arm_01/desk_lamp_arm_01.bin"}},"WoodenTable_03":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_03/WoodenTable_03_1k.gltf","inc":{"textures/WoodenTable_03_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_diff_1k.jpg","WoodenTable_03.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/WoodenTable_03/WoodenTable_03.bin","textures/WoodenTable_03_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_nor_gl_1k.jpg","textures/WoodenTable_03_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_arm_1k.jpg"}},"potted_plant_04":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_04/potted_plant_04_1k.gltf","inc":{"potted_plant_04.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_04/potted_plant_04.bin","textures/potted_plant_04_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_nor_gl_1k.jpg","textures/potted_plant_04_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_arm_1k.jpg","textures/potted_plant_04_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_diff_1k.jpg"}},"book_encyclopedia_set_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_1k.gltf","inc":{"textures/book_encyclopedia_set_01_cover_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_diff_1k.jpg","book_encyclopedia_set_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/book_encyclopedia_set_01/book_encyclopedia_set_01.bin","textures/book_encyclopedia_set_01_paper_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_nor_gl_1k.jpg","textures/book_encyclopedia_set_01_cover_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_arm_1k.jpg","textures/book_encyclopedia_set_01_cover_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_cover_nor_gl_1k.jpg","textures/book_encyclopedia_set_01_paper_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_diff_1k.jpg","textures/book_encyclopedia_set_01_paper_roughness_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/book_encyclopedia_set_01/book_encyclopedia_set_01_paper_roughness_1k.jpg"}},"stationery_supplies":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/stationery_supplies/stationery_supplies_1k.gltf","inc":{"textures/stationery_supplies_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_nor_gl_1k.jpg","textures/stationery_supplies_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_diff_1k.jpg","textures/stationery_supplies_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/stationery_supplies/stationery_supplies_arm_1k.jpg","stationery_supplies.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/stationery_supplies/stationery_supplies.bin"}},"alarm_clock_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/alarm_clock_01/alarm_clock_01_1k.gltf","inc":{"textures/alarm_clock_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_diff_1k.jpg","textures/alarm_clock_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_nor_gl_1k.jpg","alarm_clock_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/alarm_clock_01/alarm_clock_01.bin","textures/alarm_clock_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_arm_1k.jpg"}},"wooden_bookshelf_worn":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_1k.gltf","inc":{"textures/wooden_bookshelf_worn_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_nor_gl_1k.jpg","wooden_bookshelf_worn.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wooden_bookshelf_worn/wooden_bookshelf_worn.bin","textures/wooden_bookshelf_worn_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_arm_1k.jpg","textures/wooden_bookshelf_worn_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wooden_bookshelf_worn/wooden_bookshelf_worn_diff_1k.jpg"}},"GreenChair_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GreenChair_01/GreenChair_01_1k.gltf","inc":{"textures/GreenChair_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_arm_1k.jpg","textures/GreenChair_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_nor_gl_1k.jpg","textures/GreenChair_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_diff_1k.jpg","GreenChair_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GreenChair_01/GreenChair_01.bin"}}};
+const VOZ={"c_ami":[0.0,4.605],"c_mama1":[5.005,4.957],"c_mama2":[10.363,3.531],"c_prof":[14.294,2.463]};
+const {scene,cam,composer,bloom,G,cv}=motor({exposure:1.05,fov:62,bg:0x05060a,bloom:[.25,.5,.95]});
+const {manager,pbr,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* ---------- el cuarto ---------- */
+const RX0=-2,RX1=2,RZ0=-2,RZ1=2,RH=2.45,W=RX1-RX0,D=RZ1-RZ0;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xd8dccf,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('laminate_floor_02',2),roughness:.5});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function rbox(w,h,d,r,mat,x,y,z,p=scene){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+plane(W,D,floorM,V(0,0,0),[-Math.PI/2,0,0]);plane(W,D,new THREE.MeshStandardMaterial({color:0xe6e1d8,roughness:1}),V(0,RH,0),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ0),[0,0,0]);plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);plane(D,RH,wallM,V(RX1,RH/2,0),[0,-Math.PI/2,0]);
+// ventana a la izquierda (z -1.6..-.2): calle de noche, pasan autos
+const WZ0=-1.6,WZ1=-.2,WY0=.95,WY1=2.05;
+plane(WZ0-RZ0,RH,wallM,V(RX0,RH/2,(RZ0+WZ0)/2),[0,Math.PI/2,0]);plane(RZ1-WZ1,RH,wallM,V(RX0,RH/2,(WZ1+RZ1)/2),[0,Math.PI/2,0]);
+plane(WZ1-WZ0,WY0,wallM,V(RX0,WY0/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);plane(WZ1-WZ0,RH-WY1,wallM,V(RX0,(RH+WY1)/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);
+const frameM=new THREE.MeshStandardMaterial({color:0xf2f0ea,roughness:.4});
+box(.08,.05,WZ1-WZ0+.08,frameM,RX0,WY0,(WZ0+WZ1)/2);box(.08,.05,WZ1-WZ0+.08,frameM,RX0,WY1,(WZ0+WZ1)/2);box(.08,WY1-WY0,.04,frameM,RX0,(WY0+WY1)/2,(WZ0+WZ1)/2);
+const fach=lienzo(512,512);{const g=fach.g;g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);for(let j=0;j<9;j++)for(let i=0;i<7;i++){const on=Math.random()<.3;g.fillStyle=on?(Math.random()<.6?'#ffcf8a':'#9fc2ff'):'#06070a';g.fillRect(i*73+14,j*56+12,44,30);}fach.t.needsUpdate=true;}
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:fach.t,color:0x9a9a9a}));outside.position.set(-12,2,-.9);outside.rotation.y=Math.PI/2;scene.add(outside);
+const carL=new THREE.SpotLight(0xfff0d0,0,9,.4,.6,1.2);carL.position.set(-4,1.2,-.9);carL.target.position.set(1.5,2.2,-.9);scene.add(carL,carL.target);
+// escritorio contra la pared de adelante
+const tableTop=.75;const tbM=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),roughness:.45});
+box(1.5,.035,.72,tbM,0,tableTop-.0175,RZ0+.38);for(const x of[-.7,.7])box(.04,tableTop-.035,.66,tbM,x,(tableTop-.035)/2,RZ0+.38);
+// el libro abierto (dos páginas de lienzo) y el cuaderno
+const BOOK=V(0,tableTop+.012,-1.42);
+const pages=[];const PTXT=[
+['Capítulo 4 · La célula','La mitocondria es el orgánulo donde la célula obtiene la mayor parte de su energía. Tiene dos membranas: la externa, lisa, y la interna, plegada en crestas que aumentan su superficie.','En la matriz mitocondrial ocurre el ciclo de Krebs. En las crestas, la cadena de transporte de electrones produce ATP a partir de oxígeno y glucosa.','La mitocondria tiene su propio ADN, circular, heredado casi siempre de la madre.'],
+['4.2 · Teoría endosimbiótica','Lynn Margulis propuso en 1967 que las mitocondrias fueron bacterias libres que otra célula englobó hace unos 1500 millones de años.','Las pruebas: su ADN circular, sus ribosomas parecidos a los bacterianos y su doble membrana.','Los cloroplastos de las plantas tendrían el mismo origen, a partir de cianobacterias.'],
+['4.3 · Respiración celular','La respiración celular aeróbica tiene tres etapas: glucólisis, ciclo de Krebs y fosforilación oxidativa.','La glucólisis ocurre en el citoplasma y no necesita oxígeno. Produce dos moléculas de piruvato y un poco de ATP.','Por cada molécula de glucosa se obtienen, en total, entre 30 y 32 ATP.']];
+function wrap(g,txt,w){const ws=txt.split(' '),ls=[];let c='';for(const x of ws){const t=c?c+' '+x:x;if(g.measureText(t).width>w){ls.push(c);c=x;}else c=t;}if(c)ls.push(c);return ls;}
+const pageC=[lienzo(720,980),lienzo(720,980)];let LINES=[];
+function drawPage(pi,line,blur){for(const k of[0,1]){const c=pageC[k],g=c.g;g.filter='none';g.fillStyle='#f4efe2';g.fillRect(0,0,720,980);const gr=g.createLinearGradient(k?0:720,0,k?90:630,0);gr.addColorStop(0,'rgba(0,0,0,.16)');gr.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=gr;g.fillRect(0,0,720,980);}
+  const P=PTXT[Math.min(pi,2)];LINES=[];const g0=pageC[0].g;g0.font='400 31px "Fraunces", serif';
+  const blocks=[[0,P[0],true],[0,P[1]],[1,P[2]],[1,P[3]]];let y=[110,90];
+  for(const [k,txt,tit] of blocks){const g=pageC[k].g;g.font=tit?'800 46px "Fraunces", serif':'400 31px "Fraunces", serif';const ls=tit?[txt]:wrap(g,txt,600);
+    for(const l of ls){LINES.push({k,y:y[k],l,tit});y[k]+=tit?74:46;}y[k]+=26;}
+  LINES.forEach((L,i)=>{const g=pageC[L.k].g;if(i===line&&!L.tit){g.fillStyle='rgba(232,255,58,.75)';g.fillRect(52,L.y-32,620,42);}
+    g.font=L.tit?'800 46px "Fraunces", serif':'400 31px "Fraunces", serif';g.fillStyle=i<line?'#3a3a34':'#16160f';
+    if(blur>0&&i>=line-1&&i<=line+2){g.save();g.filter=`blur(${(blur*3).toFixed(1)}px)`;g.fillText(L.l,60,L.y+Math.sin(i+clock*3)*blur*4);g.restore();}else g.fillText(L.l,60,L.y);});
+  for(const k of[0,1]){const g=pageC[k].g;g.font='400 22px "Space Mono", monospace';g.fillStyle='#8a8578';g.fillText(String(62+pi*2+k),k?620:60,940);pageC[k].t.needsUpdate=true;}}
+for(const k of[0,1]){const m=new THREE.Mesh(new THREE.PlaneGeometry(.2,.272,8,1),new THREE.MeshStandardMaterial({map:pageC[k].t,roughness:.95}));
+  const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setZ(i,.012*Math.sin((k?(x+.1):(.1-x))/.2*Math.PI*.5));}m.geometry.computeVertexNormals();
+  m.rotation.x=-Math.PI/2;m.position.set(BOOK.x+(k?.101:-.101),BOOK.y+.004,BOOK.z);m.receiveShadow=true;scene.add(m);pages.push(m);}
+box(.42,.012,.285,new THREE.MeshStandardMaterial({color:0x2b5a8a,roughness:.6}),BOOK.x,BOOK.y-.004,BOOK.z);
+const nb=lienzo(256,320);{const g=nb.g;g.fillStyle='#fdfcf6';g.fillRect(0,0,256,320);g.strokeStyle='#b9d0e8';for(let y=40;y<320;y+=22){g.beginPath();g.moveTo(0,y);g.lineTo(256,y);g.stroke();}
+  g.fillStyle='#2d3a8c';g.font='italic 20px Fraunces, serif';['mitocondria =','energía','ADN propio (madre)','krebs → ATP','¿?'].forEach((s,i)=>g.fillText(s,24,60+i*44));
+  g.strokeStyle='#c43';g.lineWidth=2;for(let i=0;i<6;i++){g.beginPath();g.arc(190+i*3,250,20+i*4,0,6);g.stroke();}nb.t.needsUpdate=true;}
+const nbM=new THREE.Mesh(new THREE.PlaneGeometry(.16,.2),new THREE.MeshStandardMaterial({map:nb.t,roughness:.95}));nbM.rotation.x=-Math.PI/2;nbM.rotation.z=.25;nbM.position.set(-.37,tableTop+.004,-1.35);scene.add(nbM);
+// resaltadores, lapicero
+const HL=[0xe8ff3a,0xff5fa8,0x3ad8ff,0xff9a3a];HL.forEach((c,i)=>{const h=new THREE.Mesh(new THREE.CylinderGeometry(.011,.011,.12,12),new THREE.MeshStandardMaterial({color:c,roughness:.4}));h.rotation.z=Math.PI/2;h.rotation.y=.2+i*.3;h.position.set(.28+i*.02,tableTop+.012,-1.22+i*.03);h.castShadow=true;scene.add(h);});
+// el celular, boca arriba
+const phoneG=new THREE.Group();phoneG.position.set(.4,tableTop+.005,-1.38);phoneG.rotation.y=-.3;scene.add(phoneG);
+rbox(.075,.008,.155,.01,new THREE.MeshStandardMaterial({color:0x111,roughness:.3,metalness:.5}),0,0,0,phoneG);
+const phS=lienzo(160,320);const phM=new THREE.MeshBasicMaterial({map:phS.t,toneMapped:false,color:0x000000});const phScr=new THREE.Mesh(new THREE.PlaneGeometry(.068,.145),phM);phScr.rotation.x=-Math.PI/2;phScr.position.y=.0045;phoneG.add(phScr);
+function drawPh(txt){const g=phS.g;g.fillStyle='#0d1117';g.fillRect(0,0,160,320);g.fillStyle='#fff';g.font='700 34px Figtree, sans-serif';g.textAlign='center';g.fillText(S.hhmm||'21:40',80,80);
+  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(10,120,140,64);g.fillStyle='#fff';g.font='600 13px Figtree, sans-serif';g.fillText(txt||'',80,158);phS.t.needsUpdate=true;}
+// reloj de pared
+const lamp=new THREE.SpotLight(0xfff0d8,2.2,3.2,.9,.6,1.5);lamp.position.set(-.45,1.3,-1.6);lamp.target.position.set(0,tableTop,-1.38);lamp.castShadow=true;lamp.shadow.mapSize.set(1024,1024);lamp.shadow.bias=-.0004;scene.add(lamp,lamp.target);
+scene.add(new THREE.HemisphereLight(0x3a4458,0x1a140f,.4));
+const ceilL=new THREE.PointLight(0xfff2de,1.4,6,1.6);ceilL.position.set(0,2.3,0);scene.add(ceilL);
+// la mosca
+const fly=new THREE.Mesh(new THREE.SphereGeometry(.006,8,6),new THREE.MeshStandardMaterial({color:0x111,roughness:.4}));scene.add(fly);
+const flyWing=new THREE.Mesh(new THREE.PlaneGeometry(.012,.006),new THREE.MeshStandardMaterial({color:0xcfd8e0,transparent:true,opacity:.5,side:THREE.DoubleSide}));fly.add(flyWing);
+function placeProps(){
+  const dl=prep('desk_lamp_arm_01',.5,{by:'y'});if(dl){dl.position.set(-.55,tableTop,-1.75);dl.rotation.y=.6;scene.add(dl);}
+  const bs=prep('wooden_bookshelf_worn',1.0);if(bs){bs.rotation.y=-Math.PI/2;bs.position.set(RX1-.22,0,-.9);scene.add(bs);}
+  const bk=prep('book_encyclopedia_set_01',.4);if(bk){bk.position.set(.5,tableTop,-1.82);scene.add(bk);}
+  const st=prep('stationery_supplies',.22);if(st){st.position.set(-.62,tableTop,-1.45);scene.add(st);}
+  const pl=prep('potted_plant_04',.35);if(pl){pl.position.set(.66,tableTop,-1.7);scene.add(pl);}
+  const ch=prep('GreenChair_01',.62);if(ch){ch.position.set(1.4,0,1.2);ch.rotation.y=-2.5;scene.add(ch);}
+  setupHands();}
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('jogging_melange',3),color:0x6f7a6c,roughness:1});
+const H=manos(scene,HANDS,sleeveM);const HR={};
+function setupHands(){HR.left=H.setup('left',V(-.2,tableTop+.03,-1.25),V(.25,-.3,-1),V(-.05,1,.2),V(-.3,tableTop+.03,-.92),{sleeve:.042});
+  HR.right=H.setup('right',V(.2,tableTop+.03,-1.22),V(-.3,-.3,-1),V(.05,1,.2),V(.3,tableTop+.03,-.92),{sleeve:.042});}
+
+/* ---------- distracciones: cada una tiene un lugar que jala la mirada ---------- */
+const CAMP=V(0,1.2,-.72);
+function dirTo(p){const d=p.clone().sub(CAMP);return {yaw:Math.atan2(-d.x,-d.z),pitch:Math.atan2(d.y,Math.hypot(d.x,d.z))};}
+const BOOKDIR=dirTo(BOOK);
+const look=mirar(cv,{yaw:[-1.6,1.6],pitch:[-1.0,.6]});
+let spaceDown=false;
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended()){restart();return;}if(e.code==='Space'){e.preventDefault();spaceDown=true;}});
+addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false;});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv){cv.requestPointerLock?.();return;}if(S.feed)soltarCel();});
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.2;
+  au.calle=A.at(V(-3,1.2,-.9),{ref:2});au.calle.connect(A.W);A.loop(A.brown(6),{f:320,gain:.07,out:au.calle});
+  au.fly=A.at(V(0,1,-1),{ref:.25,roll:1.6});au.fly.connect(A.W);au.flyG=ac.createGain();au.flyG.gain.value=0;au.flyG.connect(au.fly);
+  {const o=ac.createOscillator();o.type='sawtooth';o.frequency.value=205;const lfo=ac.createOscillator();lfo.frequency.value=7;const lg=ac.createGain();lg.gain.value=18;lfo.connect(lg).connect(o.frequency);lfo.start();
+   const bp=ac.createBiquadFilter();bp.type='bandpass';bp.frequency.value=600;bp.Q.value=1.2;o.connect(bp).connect(au.flyG);o.start();}
+  au.ph=A.at(phoneG.position,{ref:.6});au.ph.connect(A.W);
+  au.door=A.at(V(1.5,1.6,2.1),{ref:1.2});au.door.connect(A.W);
+  au.spk=ac.createGain();au.spk.gain.value=1.2;{const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;au.spk.connect(hp).connect(au.ph);}
+  au.cab=ac.createGain();au.cab.gain.value=0;{const lp=ac.createBiquadFilter();lp.frequency.value=1800;au.cab.connect(lp).connect(A.M);}
+  au.clock=A.at(V(1.2,2,RZ0),{ref:.6});au.clock.connect(A.W);
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function buzz(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const d of[0,.35]){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=160;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.08,t+d+.02);g.gain.setValueAtTime(.08,t+d+.22);g.gain.linearRampToValueAtTime(0,t+d+.25);const lp=ac.createBiquadFilter();lp.frequency.value=500;o.connect(lp).connect(g).connect(au.ph);o.start(t+d);o.stop(t+d+.3);}}
+function tick(out,f=3000,v=.04){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const fl=ac.createBiquadFilter();fl.type='highpass';fl.frequency.value=f;const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+.025);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*2);s.stop(t+.03);}
+function pageTurn(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2500;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.08,t+.08);g.gain.linearRampToValueAtTime(0,t+.35);s.connect(f).connect(g).connect(A.W);s.start(t);s.stop(t+.4);}
+// la canción pegada: una melodía que se repite adentro de la cabeza
+const MEL=[64,67,69,67,64,62,60,62];let melT=0,melI=0;
+function melodia(ac){if(ac.currentTime<melT)return;const m=MEL[melI++%8],o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime;o.type='triangle';o.frequency.value=440*Math.pow(2,(m-69)/12);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.03);g.gain.exponentialRampToValueAtTime(.001,t+.32);o.connect(g).connect(au.cab);o.start(t);o.stop(t+.35);melT=t+.34;}
+
+/* ---------- interfaz ---------- */
+const reloj=document.getElementById('reloj'),barra=document.getElementById('barra'),progt=document.getElementById('progt'),notis=document.getElementById('notis'),feed=document.getElementById('feed');
+function noti(q,t){const d=document.createElement('div');d.className='noti';d.innerHTML=`<b>${q}</b>${t}`;notis.prepend(d);while(notis.children.length>2)notis.lastChild.remove();}
+function saltar(min){S.min+=min;S.perdido+=min;reloj.classList.remove('salta');void reloj.offsetWidth;reloj.classList.add('salta');}
+const REELS=[['#ff2f6d','@gatitos','Este gato no sabe que lo están grabando'],['#2f8cff','@datos','¿Sabías que los pulpos tienen tres corazones?'],['#18b26b','@futbolperu','El gol que nadie vio venir'],['#ffb02f','@recetas','Pan en 5 minutos sin horno'],['#9b5cff','@humor','Cuando dices «un capítulo más»'],['#ff6a2f','@viajes','Este pueblo de Cusco parece de otro planeta'],['#2fd4ff','@ciencia','La mitocondria NO es solo la central de energía']];
+function abrirCel(){S.feed=clock;S.feedN=0;S.reads=S.read;feed.classList.add('on');}
+function soltarCel(){if(!S.feed)return;const dur=clock-S.feed;feed.classList.remove('on');S.feed=0;saltar(Math.round(6+dur*4));S.read=Math.max(0,S.read-3);think('¿Cuánto rato estuve en el celular?',clock+.3);S.cels++;}
+function reelStep(){const r=REELS[S.feedN%REELS.length];const d=document.createElement('div');d.style.background=`linear-gradient(160deg,${r[0]},#111 85%)`;d.style.transform='translateY(100%)';d.innerHTML=`<b>${r[1]}</b>${r[2]}`;feed.appendChild(d);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{d.style.transform='translateY(0)';}));const old=[...feed.querySelectorAll('div')];if(old.length>2)old[0].remove();S.feedN++;if(A.ac)tick(A.M,1200,.03);}
+
+/* ---------- estado ---------- */
+let started=false,ready=false,t0=0,clock=0;const S={};
+const TOTAL=()=>LINES.filter(l=>!l.tit).length;
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{page:0,read:0,lineT:0,reread:0,focus:1,pull:null,pullT:0,said:{},thought:'',thoughtT:-99,endT:-1,min:21*60+40,perdido:0,cels:0,feed:0,feedN:0,nextD:9,next:{},flyOn:0,carT:-9,lastLook:0,looks:0,melOn:0,tap:0,blur:0,lineRead:0,done:0,phGlow:-9});
+  drawPage(0,0,0);look.yaw=BOOKDIR.yaw;look.pitch=BOOKDIR.pitch;notis.innerHTML='';feed.classList.remove('on');U.end(false);U.negro(0);U.think('');document.getElementById('cartel').classList.remove('on');}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+// las distracciones (lo que jala la mirada)
+const TANG=['¿Los pulpos tienen ADN mitocondrial?','Tengo que comprar audífonos nuevos','¿Cómo se llamaba el actor de…?','¿Y si me cambio de carrera?','Ese video de ayer era buenazo','¿Contesté lo del grupo?','Tengo hambre','¿Qué hora es en Japón?','Debería ordenar el escritorio primero','Mañana sí empiezo temprano'];
+function distraccion(){const r=Math.random();const k=S.next.k=(S.next.k||0)+1;
+  if(k%5===1){buzz();S.phGlow=clock;S.phTxt=['Grupo Bio · 12 mensajes','Instagram · te etiquetaron','Diego te envió un video','TikTok · Para ti'][Math.floor(Math.random()*4)];drawPh(S.phTxt);S.pull={pos:phoneG.position.clone(),f:1.3,id:'cel'};}
+  else if(k%5===2){S.flyOn=clock;S.pull={fly:true,f:1.1,id:'mosca'};}
+  else if(k%5===3){S.carT=clock;S.pull={pos:V(RX0,1.6,-.9),f:.9,id:'ventana'};}
+  else if(k%5===4){think(TANG[Math.floor(Math.random()*TANG.length)]);S.blur=1;}
+  else{S.melOn=clock;think('Esa canción otra vez.');}
+  S.pullT=clock;}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000)*(XS||1);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000*(XS||1);clock=t;G.uTime.value=t;look.step();
+  if(DBG){look.yaw=BOOKDIR.yaw+(+(Q.get('yaw')||0));look.pitch=BOOKDIR.pitch+(+(Q.get('pitch')||0));}
+  const ac=A.ac;
+  // ---- guion ----
+  at('m1',t>14,()=>A.say('c_mama1',au.door,{gain:1.3}));
+  at('a1',t>62,()=>{buzz();noti('WhatsApp · Diego','Nota de voz · 0:05');A.say('c_ami',au.spk,{gain:1.2,delay:.8});S.pull={pos:phoneG.position.clone(),f:1.4,id:'cel'};S.pullT=t;});
+  at('m2',t>118,()=>A.say('c_mama2',au.door,{gain:1.3}));
+  at('fin',(S.done||S.min>=25*60+30||t>175)&&!S.feed,()=>{S.endT=t;});
+  // ---- el reloj avanza más rápido de lo que sientes ----
+  if(!S.feed){S.mAcc=(S.mAcc||0)+dt;while(S.mAcc>1.1){S.mAcc-=1.1;S.min++;}}
+  S.hhmm=`${Math.floor(S.min/60)%24}:${String(S.min%60).padStart(2,'0')}`;reloj.firstChild.nodeValue=S.hhmm;
+  // ---- distracciones: cada vez más seguido ----
+  if(!S.feed&&t>S.nextD&&S.endT<0){distraccion();S.nextD=t+lerp(9,4.5,ss(0,140,t))*rnd(.75,1.25);}
+  // la mosca da vueltas por la luz
+  const fo=t-S.flyOn<7;fly.visible=fo;if(fo){const a=t*2.3,r=.25+.1*Math.sin(t*1.7);fly.position.set(Math.cos(a)*r-.05,1.05+.15*Math.sin(t*3.1),-1.3+Math.sin(a)*r*.6);flyWing.rotation.x=Math.sin(t*90);
+    if(au.fly){au.fly.positionX.value=fly.position.x;au.fly.positionY.value=fly.position.y;au.fly.positionZ.value=fly.position.z;}}
+  if(au.flyG)A.tg(au.flyG.gain,fo?.06:0,.15);
+  carL.intensity=t-S.carT<2.2?28*Math.sin(Math.PI*(t-S.carT)/2.2):0;carL.position.z=-.9;carL.target.position.set(1.5,2.2,lerp(-2,1.6,clamp((t-S.carT)/2.2,0,1)));
+  if(ac&&t-S.melOn<9)melodia(ac);if(au.cab)A.tg(au.cab.gain,t-S.melOn<9?1:0,.3);
+  // ---- la mirada se va sola hacia lo que distrae ----
+  if(S.pull&&!S.feed){const age=t-S.pullT;let tg;if(S.pull.fly)tg=dirTo(fly.position);else tg=dirTo(S.pull.pos);
+    if(age<3.2){const k=S.pull.f*ss(0,.5,age)*(1-ss(2.2,3.2,age))*dt*2.2;let dy=tg.yaw-look.yaw;look.yaw+=dy*k;look.pitch+=(tg.pitch-look.pitch)*k;}else S.pull=null;}
+  const fwd=V(0,0,-1).applyQuaternion(cam.quaternion);
+  const onBook=fwd.dot(BOOK.clone().sub(cam.position).normalize())>.965;
+  const onPh=fwd.dot(phoneG.position.clone().sub(cam.position).normalize())>.985;
+  // si te quedas mirando el celular, lo agarras
+  S.phLook=onPh&&!S.feed?(S.phLook||0)+dt:0;if(S.phLook>1.1&&t-S.phGlow<10)abrirCel();
+  if(S.feed){const e=t-S.feed;if(Math.floor(e/1.6)!==Math.floor((e-dt)/1.6))reelStep();if(Math.floor(e/1.2)!==Math.floor((e-dt)/1.2))S.min+=2;if(e>14)soltarCel();}
+  // ---- leer: ESPACIO + mirar el libro. Si te distraes, lo leído se borra ----
+  S.blur=Math.max(0,S.blur-dt*.25);
+  const total=TOTAL();
+  if(!S.feed&&spaceDown&&onBook&&S.endT<0){const sp=lerp(.55,.25,ss(0,150,t))*(1-.7*S.blur);S.lineRead+=dt*sp;
+    if(S.lineRead>=1){S.lineRead=0;S.read++;tick(A.M||A.W,2200,.02);
+      // a mitad de página: «¿qué acabo de leer?»
+      if(S.read%4===3&&Math.random()<.55&&S.reread<6){S.read=Math.max(0,S.read-3);S.reread++;think(['¿Qué acabo de leer?','Otra vez desde arriba.','No se me queda nada.','Lo leí. ¿Lo leí?'][S.reread%4]);}
+      if(S.read>=total){S.page++;S.read=0;pageTurn();if(S.page>=3){S.done=1;S.page=2;}}}}
+  else if(!onBook)S.lineRead=Math.max(0,S.lineRead-dt*.6);
+  if(Math.floor(t*6)!==Math.floor((t-dt)*6)){let li=0,c=0;for(let i=0;i<LINES.length;i++){if(LINES[i].tit)continue;if(c===S.read){li=i;break;}c++;}drawPage(S.page,li,S.blur);
+    if(t-S.phGlow<10)drawPh(S.phTxt);phM.color.setScalar(t-S.phGlow<10?.85:0.0);}
+  const pct=(S.page+S.read/Math.max(1,total))/3;barra.style.width=(pct*100).toFixed(1)+'%';progt.textContent=`${S.page+(S.done?1:0)} de 3 páginas · releíste ${S.reread} ${S.reread===1?'vez':'veces'}`;
+  // ---- el cuerpo no se queda quieto: la pierna ----
+  if(ac&&Math.floor(t*4.2)!==Math.floor((t-dt)*4.2)&&!S.feed)tick(A.W,180,.05);
+  if(ac&&Math.floor(t)!==Math.floor(t-dt))tick(au.clock,3500,.03);
+  // ---- cámara ----
+  cam.position.copy(CAMP).add(V(0,.003*Math.sin(t*25)+.002*Math.sin(t*1.7),0));
+  cam.quaternion.setFromEuler(new THREE.Euler(look.pitch,look.yaw,0,'YXZ'));A.listener(cam);
+  for(const [k,h] of[['left',HR.left],['right',HR.right]]){if(!h)continue;H.pose(h,relajada(.35+(k==='right'&&!onBook?.2*Math.max(0,Math.sin(t*9)):0)));H.move(h,V(0,0,k==='right'?.01*Math.sin(t*4.2*Math.PI):0));}
+  G.uSat.value=1;G.uVig.value=.32;G.uGrain.value=.035;G.uAb.value=.15*S.blur;G.uTunnel.value=0;
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+2.6)S.thought='';}else if(!S.thought)U.think('');
+  U.hint(t>1&&t<6?'mueve el ratón para mirar':t>5&&S.read===0&&S.page===0&&t<30?'mira el libro y mantén ESPACIO para leer':S.feed?'clic para soltar el celular':'');
+  if(S.endT>0){const e=t-S.endT;U.negro(ss(0,1.5,e));const c=document.getElementById('cartel');
+    at('ex',e>1.6,()=>{c.innerHTML='8:00 a. m.<br><small style="font-size:.5em;opacity:.7">Examen de Biología</small>';c.classList.add('on');A.say('c_prof',A.M,{gain:1.1,delay:.6});});
+    if(e>6.5)c.classList.remove('on');if(e>7.8&&!U.ended()){finalTxt();U.end(true);}}
+  composer.render();}
+requestAnimationFrame(frame);
+function finalTxt(){const pct=Math.round((S.page+(S.done?1:0)+(S.done?0:S.read/Math.max(1,TOTAL())))/3*100);
+  document.getElementById('tu').textContent=`Leíste el ${Math.min(100,pct)} % en ${Math.floor((S.min-21*60-40)/60)} h ${(S.min-21*60-40)%60} min. Volviste a leer lo mismo ${S.reread} ${S.reread===1?'vez':'veces'}${S.cels?` y el celular se llevó ${S.perdido} minutos sin que te dieras cuenta`:''}. Y querías estudiar.`;}
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Sentarse a estudiar';document.getElementById('load').textContent='';
+  if(DBG||XS){document.getElementById('intro').classList.add('gone');if(XS){setupAudio();window._S=S;window._sp=v=>spaceDown=v;window._book=()=>{look.yaw=BOOKDIR.yaw;look.pitch=BOOKDIR.pitch;};}started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

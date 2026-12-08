@@ -1,13 +1,719 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Síntomas · Psyches AI</title><meta name="description" content="Cada síntoma explicado y vivido en primera persona."><link rel="icon" href="/favicon.svg">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Síntomas · Psyches AI</title>
+<meta name="description" content="Cada síntoma explicado con algo que puedes tocar: qué se siente, qué pasa por dentro, qué ayuda y en qué trastornos aparece. Algunos se pueden vivir en primera persona.">
+<link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vw;font-family:Figtree,sans-serif;color:#0f1f3d;
-background:radial-gradient(900px 600px at 85% 10%,#dceafe,transparent 70%),radial-gradient(700px 500px at 0% 100%,#fff4d6,transparent 70%),#f2f6fd}
-.k{font:700 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#0073ea}
-h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(64px,12vw,170px);letter-spacing:-.05em;line-height:.95;margin:18px 0 24px}
-h1 span{background:#ffc94a;padding:0 .1em;border-radius:.1em}p{font-size:clamp(19px,2vw,24px);max-width:620px;color:#33415c}
-.b{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}a{font-weight:700;text-decoration:none;padding:14px 24px;border-radius:14px;font-size:18px}
-.p{background:#0073ea;color:#fff}.s{background:#fff;color:#0f1f3d;box-shadow:0 6px 20px rgba(15,31,61,.08)}</style></head>
-<body><div class="k">PSYCHES AI · EN CONSTRUCCIÓN</div><h1><span>Síntomas</span></h1><p>Cada síntoma explicado y vivido en primera persona. Esta sección llega pronto.</p>
-<div class="b"><a class="p" href="/trastornos/">Ver los 50 trastornos</a><a class="s" href="/">Volver al inicio</a></div></body></html>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6fd;--papel:#fff;--tinta:#0f1f3d;--mut:#55627a;--azul:#0073ea;--sol:#ffc94a;--nar:#ff7a1a;--linea:#d6e1f1;--hielo:#e3edfc;--rojo:#e5484d;--verde:#14a38b;
+--disp:'Bricolage Grotesque',Figtree,sans-serif;--mono:'JetBrains Mono',monospace;--ease:cubic-bezier(.2,.8,.2,1);--sombra:0 18px 50px rgba(15,31,61,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Figtree,sans-serif;color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden;
+ background-image:radial-gradient(900px 500px at 85% -10%,#dbe8ff,transparent 70%),radial-gradient(700px 500px at -10% 30%,#fff3d6,transparent 70%);background-repeat:no-repeat}
+a{color:inherit;text-decoration:none}button{font-family:inherit}
+.shell{width:min(1400px,100% - 56px);margin:0 auto}
+.top{position:sticky;top:0;z-index:40;transition:background .3s,box-shadow .3s}
+.top.solid{background:rgba(242,246,253,.9);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,31,61,.06)}
+.top .shell{display:flex;align-items:center;gap:36px;height:78px}
+.top img{height:30px}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a.act{color:var(--azul);font-weight:700}
+.top .der{margin-left:auto}
+.btn{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:13px 22px;font-weight:700;font-size:15px;border:0;cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s}
+.btn:hover{transform:translateY(-2px)}
+.btn-azul{background:var(--azul);color:#fff;box-shadow:0 10px 24px rgba(0,115,234,.22)}
+.kick{display:inline-flex;align-items:center;gap:8px;background:#fff;border-radius:99px;padding:7px 14px;font-weight:700;font-size:13.5px;color:var(--azul);box-shadow:0 8px 20px rgba(0,115,234,.08)}
+.kick::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sol)}
+.marca{display:inline-block;background:var(--sol);padding:0 .14em;border-radius:.18em;rotate:-1.5deg}
+.anim{opacity:0;transform:translateY(22px);animation:subir .9s var(--ease) forwards}
+@keyframes subir{to{opacity:1;transform:none}}
+
+/* ===== índice ===== */
+.hero{padding:60px 0 30px;display:grid;grid-template-columns:1.2fr .8fr;gap:60px;align-items:end}
+.hero h1{font-family:var(--disp);font-weight:800;font-size:clamp(48px,6.6vw,112px);line-height:.92;letter-spacing:-.045em;margin:18px 0 0}
+.hero h1 .fino{font-weight:200}
+.hero p{font-size:clamp(17px,1.3vw,20px);line-height:1.6;color:var(--mut);margin:22px 0 0;max-width:640px}
+.ley{background:#fff;border-radius:26px;padding:24px 26px;box-shadow:var(--sombra);display:grid;gap:14px;font-size:15.5px;line-height:1.45}
+.ley div{display:flex;gap:14px;align-items:flex-start}
+.ley i{flex:none;width:34px;height:34px;border-radius:12px;display:grid;place-items:center;font-style:normal;font-weight:800;color:#fff}
+.ley .lo{background:linear-gradient(145deg,#ffe9a8,#ffc94a);color:#4a3500}.ley .ln{background:var(--nar)}
+.grupos{padding:20px 0 90px;display:grid;gap:26px}
+.grupo{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.gcab{background:var(--c);color:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;justify-content:space-between;min-height:170px}
+.gcab small{font-family:var(--mono);font-size:12px;letter-spacing:.14em;opacity:.8}
+.gcab h2{font-family:var(--disp);font-size:30px;line-height:1;letter-spacing:-.03em;margin:10px 0 0}
+.gcab p{margin:12px 0 0;font-size:14.5px;line-height:1.45;opacity:.9}
+.glis{background:#fff;border-radius:28px;padding:8px 10px;box-shadow:var(--sombra)}
+.fil{display:grid;grid-template-columns:52px 1fr auto;gap:18px;align-items:center;padding:16px 16px;border-radius:20px;transition:background .25s}
+.fil+.fil{border-top:1px solid var(--linea)}
+.fil:hover{background:var(--bg)}
+.fil .n{font-family:var(--mono);font-weight:700;font-size:14px;color:var(--c)}
+.fil b{display:block;font-family:var(--disp);font-size:21px;letter-spacing:-.015em;line-height:1.15}
+.fil span.d{display:block;color:var(--mut);font-size:15px;margin-top:4px;line-height:1.4}
+.tags{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:6px 11px;white-space:nowrap}
+.tag.o{background:#fff1c7;color:#6b4c00}.tag.x{background:var(--nar);color:#fff}
+
+/* ===== ficha de síntoma ===== */
+#ficha{display:none;padding:26px 0 100px}
+body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
+.volver{display:inline-flex;gap:8px;align-items:center;font-weight:700;color:var(--azul);font-size:15px}
+.fcab{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin:26px 0 34px}
+.fcab small{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--c);font-weight:700}
+.fcab h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,5.4vw,84px);line-height:.95;letter-spacing:-.04em;margin:12px 0 0}
+.fcab p{font-size:clamp(18px,1.5vw,22px);color:var(--mut);margin:18px 0 0;max-width:760px;line-height:1.5}
+.cta-x{display:flex;flex-direction:column;gap:6px;background:var(--nar);color:#fff;border-radius:24px;padding:20px 24px;max-width:320px;box-shadow:0 18px 34px rgba(255,122,26,.3);transition:transform .3s var(--ease)}
+.cta-x:hover{transform:translateY(-3px)}
+.cta-x small{font-family:var(--mono);font-size:11.5px;letter-spacing:.14em;opacity:.9}
+.cta-x b{font-family:var(--disp);font-size:22px;line-height:1.1}
+.filas{display:grid;gap:18px}
+.fila{display:grid;grid-template-columns:280px 1fr;gap:18px}
+.blq{background:var(--c);color:#fff;border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:8px}
+.blq i{font-family:var(--disp);font-style:normal;font-weight:800;font-size:64px;line-height:.9;letter-spacing:-.04em;opacity:.95}
+.blq h2{font-family:var(--disp);font-size:26px;line-height:1.05;letter-spacing:-.02em;margin:6px 0 0}
+.blq p{margin:4px 0 0;font-size:14.5px;line-height:1.45;opacity:.88}
+.pan{background:#fff;border-radius:28px;padding:30px;box-shadow:var(--sombra);min-width:0}
+.pan p{font-size:17px;line-height:1.65;margin:0 0 12px}.pan p:last-child{margin:0}
+.pan ul.ay{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.pan ul.ay li{display:grid;grid-template-columns:34px 1fr;gap:12px;font-size:16.5px;line-height:1.5;align-items:start}
+.pan ul.ay li::before{content:attr(data-n);font-family:var(--mono);font-weight:700;font-size:13px;color:#fff;background:var(--c);border-radius:10px;height:30px;display:grid;place-items:center}
+.trs{display:flex;flex-wrap:wrap;gap:10px}
+.trs a{background:var(--bg);border-radius:99px;padding:10px 16px;font-weight:600;font-size:15px;transition:background .2s,color .2s}
+.trs a:hover{background:var(--c);color:#fff}
+.vx{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.vx p{margin:0}
+.vx a{background:var(--nar);color:#fff;font-weight:800;border-radius:99px;padding:15px 24px;white-space:nowrap;box-shadow:0 12px 24px rgba(255,122,26,.28)}
+.ayuda{margin-top:18px;border-radius:24px;padding:20px 24px;background:#0f1f3d;color:#fff;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:16px;line-height:1.5}
+.ayuda b{font-family:var(--disp);font-size:24px;color:var(--sol)}
+.nota{font-size:13.5px;color:var(--mut);margin-top:16px}
+
+/* ===== widgets ===== */
+.wg{display:grid;gap:18px}
+.esc{position:relative;background:var(--bg);border-radius:22px;padding:22px;min-height:240px;overflow:hidden}
+.ctr{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ch{border:0;background:#fff;border:2px solid var(--linea);color:var(--tinta);border-radius:99px;padding:10px 16px;font-weight:700;font-size:14.5px;cursor:pointer;transition:transform .2s var(--ease),background .2s,border-color .2s}
+.ch:hover{transform:translateY(-2px);border-color:var(--c)}
+.ch:disabled{opacity:.4;cursor:default;transform:none}
+.ch.pri{background:var(--c);border-color:var(--c);color:#fff}
+.ch.ok{background:#e2f7f1;border-color:#9fe0cf}
+.seg{display:inline-flex;background:#fff;border-radius:99px;padding:4px;border:2px solid var(--linea)}
+.seg button{border:0;background:none;border-radius:99px;padding:8px 14px;font-weight:700;font-size:14px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--tinta);color:#fff}
+.cap{margin:0;font-size:16.5px;line-height:1.55;background:#fff8e3;border-left:4px solid var(--sol);padding:14px 18px;border-radius:12px;min-height:54px}
+.mt{display:grid;grid-template-columns:150px 1fr 38px;gap:12px;align-items:center;font-size:14px;font-weight:600}
+.mt .bar{height:14px;border-radius:99px;background:#fff;overflow:hidden;border:1px solid var(--linea)}
+.mt .bar i{display:block;height:100%;width:0;background:var(--c);border-radius:99px;transition:width .6s var(--ease)}
+.mt .bar i.r{background:var(--rojo)}.mt .bar i.v{background:var(--verde)}
+.mt b{font-family:var(--mono);font-size:13px;text-align:right}
+.rango{width:100%;accent-color:var(--c)}
+.lab{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.temb{animation:temb .4s}@keyframes temb{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pulso{animation:pul var(--v,1s) infinite}@keyframes pul{50%{transform:scale(1.18)}}
+/* tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:#fff;border:0;border-radius:18px;padding:18px 10px;font-size:15px;font-weight:700;cursor:pointer;display:grid;gap:6px;justify-items:center;transition:filter .5s,opacity .5s,transform .2s}
+.tile span{font-size:38px;line-height:1}
+.tile:hover{transform:translateY(-2px)}
+/* burbujas */
+.bur{display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.bu{border:0;background:#fff;border-radius:18px 18px 18px 4px;padding:10px 14px;font-weight:600;font-size:14.5px;cursor:pointer;box-shadow:0 4px 12px rgba(15,31,61,.06);animation:nace .45s var(--ease)}
+@keyframes nace{from{opacity:0;transform:scale(.6)}}
+.bu.si{background:#d9f5ec;color:#0b5c4b}.bu.no{opacity:.45}
+.bu.guarda{transition:transform .8s var(--ease),opacity .8s;transform:translateY(160px) scale(.3);opacity:0}
+.caja{position:absolute;right:18px;bottom:16px;background:var(--tinta);color:#fff;border-radius:14px;padding:10px 14px;font-size:13px;font-weight:700}
+/* vaso */
+.vaso{position:relative;width:180px;height:200px;margin:0 auto;border:6px solid var(--tinta);border-top:0;border-radius:0 0 40px 40px}
+.hueco{position:absolute;bottom:-6px;left:50%;height:6px;background:var(--bg);transform:translateX(-50%);transition:width .8s var(--ease)}
+.cosa{position:absolute;left:50%;top:-40px;font-size:30px;transform:translateX(-50%)}
+.cosa.pasa{animation:pasa 2.2s var(--ease) forwards}
+@keyframes pasa{0%{top:-40px}35%{top:150px}60%{top:150px;opacity:1}100%{top:330px;opacity:0}}
+.cosa.queda{animation:queda .9s var(--ease) forwards}
+@keyframes queda{from{top:-40px}to{top:var(--y)}}
+/* gente */
+.sala{width:100%;max-width:520px;display:block;margin:0 auto}
+/* chat */
+.chat{display:grid;gap:10px;max-width:440px;margin:0 auto}
+.msg{max-width:78%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.4;animation:nace .4s var(--ease)}
+.msg.yo{justify-self:end;background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+.msg.el{justify-self:start;background:#fff;border-bottom-left-radius:4px}
+.msg small{display:block;font-size:11px;opacity:.7;margin-top:4px}
+.pens{justify-self:center;font-style:italic;color:var(--mut);font-size:15px;text-align:center;max-width:90%}
+/* tablero */
+.tab{position:relative;height:340px}
+.tab svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ev{position:absolute;width:30%;background:#fff;border:0;border-radius:16px;padding:12px;font-size:13.5px;font-weight:600;text-align:left;cursor:pointer;box-shadow:0 6px 16px rgba(15,31,61,.07);line-height:1.35}
+.ev em{display:none;font-style:normal;font-weight:500;color:var(--verde);margin-top:6px;font-size:13px}
+.ev.alt em{display:block}
+.titular{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--rojo);color:#fff;font-family:var(--disp);font-weight:800;font-size:22px;padding:10px 18px;border-radius:14px;opacity:0;transition:opacity .5s;pointer-events:none;white-space:nowrap}
+/* lectura */
+.texto{background:#fff;border-radius:16px;padding:20px 22px;font-size:16px;line-height:1.7;position:relative}
+.texto span{transition:opacity .4s}.texto span.perd{opacity:.12}
+.dis{position:absolute;border:0;background:var(--tinta);color:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;cursor:pointer;animation:nace .3s var(--ease);box-shadow:0 8px 20px rgba(15,31,61,.25)}
+/* plan */
+.plan{display:grid;gap:14px}
+.plan label{display:grid;gap:6px;font-weight:700;font-size:15px}
+.plan label span{font-weight:500;color:var(--mut);font-size:14px}
+.plan textarea{font:500 15px Figtree,sans-serif;border:2px solid var(--linea);border-radius:14px;padding:12px;min-height:64px;resize:vertical;background:#fff;color:var(--tinta)}
+.franja{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.franja div{background:#fff;border-radius:12px;padding:10px 6px;font-size:12.5px;text-align:center;min-height:86px;display:flex;flex-direction:column;gap:4px;justify-content:center;line-height:1.3}
+.franja div.blanco{background:repeating-linear-gradient(45deg,#e3edfc,#e3edfc 6px,#fff 6px,#fff 12px);cursor:pointer;font-family:var(--mono);font-weight:700;color:var(--mut)}
+.franja div.vis{background:#fff1c7}
+.franja b{font-family:var(--mono);font-size:11.5px}
+.ahora{position:absolute;inset:0;background:rgba(229,72,77,.94);color:#fff;display:grid;place-items:center;text-align:center;padding:30px;font-family:var(--disp);font-size:24px;font-weight:800;opacity:0;pointer-events:none;transition:opacity .3s}
+.ahora.on{opacity:1}
+.chip{display:inline-flex;gap:6px;align-items:center;background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;margin:4px}
+.chip.flota{background:#ffe1e1;animation:flota 2.4s ease-in-out infinite}
+@keyframes flota{50%{transform:translateY(-7px) rotate(-2deg)}}
+.dos-c{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.dos-c>div{background:#fff;border-radius:16px;padding:14px;min-height:120px}
+
+@media (max-width:980px){
+ .hero,.fcab{grid-template-columns:1fr;gap:28px}
+ .grupo,.fila{grid-template-columns:1fr}
+ .gcab{min-height:0}.blq{flex-direction:row;align-items:center;gap:16px}.blq i{font-size:44px}.blq p{display:none}
+ .top nav{display:none}
+}
+@media (max-width:640px){
+ .shell{width:calc(100% - 28px)}
+ .fil{grid-template-columns:36px 1fr}.tags{grid-column:2;justify-content:flex-start}
+ .pan{padding:20px}.esc{padding:14px}
+ .mt{grid-template-columns:110px 1fr 34px}
+ .tiles{grid-template-columns:repeat(2,1fr)}
+ .franja{grid-template-columns:repeat(4,1fr)}
+ .ev{width:44%;font-size:12.5px}
+ .vx{grid-template-columns:1fr}
+ .dos-c{grid-template-columns:1fr}
+ .esc[style*="grid-template-columns"]{grid-template-columns:1fr!important}
+}
+@media print{
+ body *{visibility:hidden}
+ #plan-imp,#plan-imp *{visibility:visible}
+ #plan-imp{position:absolute;left:0;top:0;width:100%}
+}
+</style>
+</head>
+<body>
+<header class="top" id="cab"><div class="shell">
+  <a href="/"><img src="/logo.png" alt="Psyches AI"></a>
+  <nav><a href="/trastornos/">Trastornos</a><a class="act" href="/sintomas/">Síntomas</a><a href="/terapias/">Terapias</a><a href="/biologia/">Biología</a><a href="/clases/">Clases</a></nav>
+  <div class="der"><a class="btn btn-azul" href="https://consultorio.psychesai.com">Soy psicólogo</a></div>
+</div></header>
+
+<main id="indice">
+  <section class="shell hero">
+    <div>
+      <span class="kick anim">24 síntomas · explicados tocando</span>
+      <h1 class="anim" style="animation-delay:.1s"><span class="fino">Lo que se siente,</span><br>explicado <span class="marca">por dentro.</span></h1>
+      <p class="anim" style="animation-delay:.2s">Cada síntoma tiene algo que puedes mover, pulsar o probar para entender qué está pasando. Después: qué ayuda de verdad y en qué trastornos aparece.</p>
+    </div>
+    <div class="ley anim" style="animation-delay:.3s">
+      <div><i class="lo">◐</i><span><b>Todos</b> se explican con una pieza interactiva de un par de minutos.</span></div>
+      <div><i class="ln">▶</i><span><b>12 se pueden vivir en primera persona</b>: una experiencia 3D de unos tres minutos, hecha a partir de relatos reales.</span></div>
+    </div>
+  </section>
+  <section class="shell grupos" id="grupos"></section>
+</main>
+
+<main id="ficha" class="shell"></main>
+
+<script>
+const TRS={"tristeza":[["f25","Trastorno esquizoafectivo"],["f31","Trastorno bipolar I"],["f31-8","Trastorno bipolar II"],["f32","Depresión mayor"],["f34-1","Trastorno depresivo persistente (distimia)"],["f32-81","Trastorno disfórico premenstrual"],["f43-2","Trastorno adaptativo"],["f10","Trastorno por consumo de alcohol"]],"anhedonia":[["f32","Depresión mayor"],["f34-1","Trastorno depresivo persistente (distimia)"],["f60-1","Personalidad esquizoide"]],"humor":[["f25","Trastorno esquizoafectivo"],["f31","Trastorno bipolar I"],["f31-8","Trastorno bipolar II"],["f34-0","Ciclotimia"],["f32-81","Trastorno disfórico premenstrual"],["f60-3","Personalidad límite (TLP)"],["f60-4","Personalidad histriónica"]],"ira":[["f32-81","Trastorno disfórico premenstrual"],["f60-0","Personalidad paranoide"],["f60-2","Personalidad antisocial"],["f60-3","Personalidad límite (TLP)"],["f60-81","Personalidad narcisista"]],"vacio":[["f60-3","Personalidad límite (TLP)"]],"panico":[["f41-0","Trastorno de pánico"],["f40-0","Agorafobia"],["f40-2","Fobia específica"],["f48-1","Despersonalización / desrealización"]],"preocupacion":[["f41-1","Ansiedad generalizada"],["f43-2","Trastorno adaptativo"],["f45-21","Ansiedad por enfermedad"]],"gente":[["tea","Trastorno del espectro autista"],["f40-1","Ansiedad social"],["f21","Trastorno esquizotípico"],["f60-6","Personalidad evitativa"]],"intrusivos":[["f42","TOC"]],"revisar":[["f42","TOC"],["f45-22","Trastorno dismórfico corporal"],["f60-5","Personalidad obsesivo-compulsiva"]],"dormir":[["f25","Trastorno esquizoafectivo"],["f31","Trastorno bipolar I"],["f31-8","Trastorno bipolar II"],["f34-0","Ciclotimia"],["f32","Depresión mayor"],["f41-1","Ansiedad generalizada"],["f43-1","Estrés postraumático (TEPT)"],["f43-0","Trastorno de estrés agudo"],["f43-2","Trastorno adaptativo"],["f51-0","Insomnio"],["f51-5","Trastorno de pesadillas"],["f12","Trastorno por consumo de cannabis"]],"cansancio":[["f31-8","Trastorno bipolar II"],["f32","Depresión mayor"],["f34-1","Trastorno depresivo persistente (distimia)"],["f32-81","Trastorno disfórico premenstrual"],["f41-1","Ansiedad generalizada"],["f45-1","Trastorno de síntomas somáticos"],["f51-0","Insomnio"],["f12","Trastorno por consumo de cannabis"]],"comer":[["f50-0","Anorexia nerviosa"],["f50-2","Bulimia nerviosa"],["f50-81","Trastorno por atracón"]],"irreal":[["f41-0","Trastorno de pánico"],["f43-1","Estrés postraumático (TEPT)"],["f43-0","Trastorno de estrés agudo"],["f44-81","Trastorno de identidad disociativo"],["f48-1","Despersonalización / desrealización"]],"lagunas":[["f44-81","Trastorno de identidad disociativo"],["f44-0","Amnesia disociativa"],["f48-1","Despersonalización / desrealización"]],"voces":[["f20","Esquizofrenia"],["f25","Trastorno esquizoafectivo"]],"vigilan":[["f20","Esquizofrenia"],["f22","Trastorno delirante"],["f60-0","Personalidad paranoide"],["f21","Trastorno esquizotípico"]],"concentrar":[["tdah","TDAH"],["aprendizaje","Trastorno específico del aprendizaje"],["f32","Depresión mayor"],["f41-1","Ansiedad generalizada"],["f51-0","Insomnio"],["f12","Trastorno por consumo de cannabis"]],"impulsos":[["tdah","TDAH"],["f31","Trastorno bipolar I"],["f63-3","Tricotilomanía"],["f10","Trastorno por consumo de alcohol"],["f63-0","Juego patológico (ludopatía)"],["f60-2","Personalidad antisocial"],["f60-3","Personalidad límite (TLP)"]],"dejarlo":[["f10","Trastorno por consumo de alcohol"],["f12","Trastorno por consumo de cannabis"],["f63-0","Juego patológico (ludopatía)"]],"abandono":[["f60-3","Personalidad límite (TLP)"],["f60-7","Personalidad dependiente"]],"recuerdos":[["f43-1","Estrés postraumático (TEPT)"],["f43-0","Trastorno de estrés agudo"],["f51-5","Trastorno de pesadillas"]],"danio":[["f60-3","Personalidad límite (TLP)"]],"morir":[["f32","Depresión mayor"]]};
+const G=[
+ {id:'animo',n:'El ánimo',d:'Cuando la emoción de fondo cambia y no vuelve sola.',c:'#23468f',s:['tristeza','anhedonia','humor','ira','vacio']},
+ {id:'miedo',n:'Miedo y preocupación',d:'La alarma del cuerpo encendida sin incendio.',c:'#0073ea',s:['panico','preocupacion','gente']},
+ {id:'mente',n:'La mente que no para',d:'Pensamientos que se pegan o atención que se escapa.',c:'#5a55d6',s:['intrusivos','revisar','concentrar']},
+ {id:'cuerpo',n:'El cuerpo',d:'Dormir, comer y tener energía.',c:'#0b98c9',s:['dormir','cansancio','comer']},
+ {id:'real',n:'La realidad y la memoria',d:'Cuando lo que se percibe o se recuerda no encaja.',c:'#7c5cd6',s:['irreal','lagunas','voces','vigilan','recuerdos']},
+ {id:'impulso',n:'Impulsos y vínculos',d:'Frenar, dejar algo o soportar la distancia.',c:'#0fa39a',s:['impulsos','dejarlo','abandono']},
+ {id:'duele',n:'Cuando duele demasiado',d:'Si te pasa, no estás solo: hay ayuda hoy mismo.',c:'#2c9a6a',s:['danio','morir']}
+];
+const XP={anhedonia:['gris','«Todo se ve gris»: un día cualquiera en el que nada brilla, ni lo que antes te encantaba.'],humor:['mania','Una noche de ideas sin freno, compras y notas pegadas por todas partes. Y luego, tres semanas después, la caída.'],panico:['panico','«En el bus»: un ataque de pánico en pleno trayecto, sin poder bajarte.'],gente:['aula-real','«Que no me pregunte»: el aula desde el asiento de una chica de 14 años que teme que la llamen.'],intrusivos:['ene','«Ñ»: echado en la cama, una sílaba se mete en tu cabeza y cuanto más peleas, más fuerte vuelve.'],revisar:['revisar','Vuelves a revisar la cocina, el enchufe y la puerta, y la duda crece cada vez.'],dormir:['insomnio','Son las 3:12. Cierras los ojos y llegan los pensamientos, los ruidos y la cuenta de horas que te quedan.'],irreal:['desrealizacion','Una calle de día que se vuelve lejana, plana y brillante, como detrás de un vidrio.'],lagunas:['lagunas','Te gritan, todo se aleja y despiertas en otro lugar tres horas después, buscando pistas de lo que hiciste.'],voces:['voces','«Oye»: oyes algo que los demás no oyen, y tienes que decidir qué hacer con eso.'],concentrar:['concentrar','La noche antes del examen: lees, y la mirada se va sola al celular, a una mosca, a la ventana.'],recuerdos:['flashback','Una película en la tele te lleva de vuelta al choque. Sales nombrando cosas, apretando y respirando.']};
+
+const S={
+tristeza:{t:'Tristeza que no se va',d:'Una pena que pesa todo el día y no se va aunque pase algo bueno.',
+ m:['La tristeza normal responde a lo que pasa: llega una buena noticia y sube un poco. En la depresión esa respuesta se aplana. El cerebro sigue registrando lo bueno, pero casi no le da peso.','No es falta de ganas ni de gratitud. Se asocia a cambios en circuitos que valoran las recompensas y regulan el estrés, y suele venir junto con pensamientos de culpa y de que nada va a cambiar.'],
+ a:['Activación conductual: hacer cosas pequeñas y planificadas antes de tener ganas. El ánimo suele seguir a la acción, no al revés.','Terapia cognitivo-conductual o interpersonal, con evidencia sólida en depresión.','Si dura más de dos semanas y afecta tu día, consulta: en casos moderados o graves los antidepresivos ayudan.']},
+anhedonia:{t:'Ya nada me hace disfrutar',d:'Lo que antes gustaba ya no dice nada: ni amigos, ni música, ni comida.',
+ m:['La anhedonia es la pérdida del placer o del interés. Afecta sobre todo a las ganas de ir hacia algo (el placer que se anticipa), más que al disfrute en el momento.','Por eso, cuando la persona se anima a hacerlo, a veces siente más de lo que esperaba. El sistema de recompensa, con la dopamina como protagonista, está trabajando a medio gas.'],
+ a:['No esperar a tener ganas: programar actividades que antes gustaban y anotar cuánto se disfrutaron en realidad.','Empezar por lo pequeño y lo social: diez minutos con alguien cuentan.','Terapia (activación conductual, TCC) y, si un profesional lo indica, medicación.']},
+humor:{t:'Cambios bruscos de humor',d:'El ánimo cambia de golpe, por dentro, sin que la persona lo controle.',
+ m:['En el trastorno bipolar el ánimo se va a extremos que duran días o semanas: euforia o irritabilidad con poca necesidad de dormir, y luego depresión. En el trastorno límite los cambios son más rápidos, de horas, y muy ligados a lo que pasa con otras personas.','En ambos casos el “termostato” emocional regula peor. No es carácter ni capricho.'],
+ a:['En bipolaridad, los estabilizadores del ánimo son la base del tratamiento, junto con psicoeducación.','Rutinas fijas de sueño y horarios: dormir mal es un disparador clásico de episodios.','Llevar un registro diario del ánimo para detectar a tiempo las señales de alerta. En el trastorno límite, la terapia dialéctico-conductual (DBT) tiene la mejor evidencia.']},
+ira:{t:'Ira que se me escapa',d:'Una rabia que sube en segundos y luego deja culpa.',
+ m:['La ira es una alarma: la amígdala detecta amenaza o injusticia y el cuerpo se prepara para pelear. Con la activación muy alta, la corteza prefrontal, que es la que frena, pierde fuerza.','Por eso hay un punto de no retorno: antes de él todavía se puede elegir; después, casi solo se puede salir del lugar.'],
+ a:['Aprender tus señales tempranas (mandíbula, calor, puños) y actuar ahí, no en el pico.','Tiempo fuera pactado: “necesito diez minutos y vuelvo”.','Terapia cognitivo-conductual para la ira y, si hay depresión o trauma detrás, tratarlos.']},
+vacio:{t:'Me siento vacío',d:'Un hueco por dentro que nada llena.',
+ m:['El vacío crónico aparece sobre todo en el trastorno límite de la personalidad. No es aburrimiento: es la sensación de no saber quién se es ni qué importa.','Lo que se mete para llenarlo (compras, comida, relaciones intensas, sustancias) alivia un rato y se va. Lo que suele funcionar es más lento: construir identidad y vínculos estables.'],
+ a:['Terapia dialéctico-conductual (DBT) o terapia basada en la mentalización, con buena evidencia en trastorno límite.','Identificar valores propios (qué te importa) y hacer cosas pequeñas alineadas con ellos.','Notar los impulsos de “llenar” y esperar antes de actuar.']},
+panico:{t:'Ataques de pánico',d:'Corazón a mil, falta de aire y la certeza de que algo terrible va a pasar.',
+ m:['Un ataque de pánico es la alarma de supervivencia disparándose sin peligro real. El problema es el círculo: notas el corazón, piensas “me da un infarto”, eso da más miedo, el miedo libera más adrenalina y los síntomas crecen.','El ataque alcanza su pico en unos diez minutos y luego baja. No es peligroso, aunque se sienta como si lo fuera.'],
+ a:['Entender el círculo y reinterpretar las sensaciones: “es adrenalina, sube y baja”.','Terapia cognitivo-conductual con exposición interoceptiva (provocar sensaciones a propósito para perderles el miedo).','Evitar huir de los lugares: la evitación es lo que convierte ataques sueltos en trastorno.']},
+preocupacion:{t:'Me preocupo por todo',d:'La mente salta de un problema a otro y no descansa.',
+ m:['La preocupación crónica funciona como una cadena de “¿y si…?”. Cada respuesta abre dos preguntas nuevas. Se siente útil, como si preparara para lo peor, pero casi nunca termina en una acción.','En el trastorno de ansiedad generalizada pesa además la intolerancia a la incertidumbre: no saber se vive como peligro.'],
+ a:['Separar lo que se puede resolver hoy (y hacerlo) de lo que no depende de ti.','Posponer la preocupación: guardarla para una “hora de preocuparse” de veinte minutos.','Terapia cognitivo-conductual, con evidencia sólida en ansiedad generalizada.']},
+gente:{t:'Me da miedo la gente',d:'Miedo a ser juzgado, a quedar en ridículo, a que se note.',
+ m:['En la ansiedad social la atención se gira hacia uno mismo: cómo me veo, si se nota que tiemblo. Eso hace sentir que todos miran.','En realidad sobreestimamos cuánto nos observan. Se llama efecto foco: en un estudio, quienes llevaban una camiseta llamativa creyeron que la había notado la mitad del grupo, y la notó una de cada cuatro personas.'],
+ a:['Terapia cognitivo-conductual para la ansiedad social, la de mejor evidencia.','Exposición gradual a las situaciones temidas, soltando las conductas de seguridad (esconderse, no mirar, ensayar frases).','Practicar llevar la atención hacia afuera: a la conversación, no a ti.']},
+intrusivos:{t:'Pensamientos que no puedo sacar',d:'Ideas o imágenes que llegan solas, angustian y no se van.',
+ m:['Casi todas las personas tienen pensamientos intrusivos raros o desagradables. En el TOC la diferencia es el significado: “si lo pienso, es que soy malo o va a pasar”.','Intentar no pensarlo lo empeora. Cuanto más se suprime un pensamiento, más vuelve: es el efecto rebote, descrito en el experimento del oso blanco.'],
+ a:['Entender que un pensamiento no es un deseo ni una predicción.','Exposición con prevención de respuesta (EPR): dejar que el pensamiento esté sin neutralizarlo.','En TOC moderado o grave, ciertos antidepresivos (ISRS) ayudan junto con la terapia.']},
+revisar:{t:'Tengo que revisar o repetir cosas',d:'La necesidad de comprobar, lavar u ordenar hasta que «se sienta bien».',
+ m:['Revisar da alivio inmediato, y ese alivio enseña al cerebro a revisar otra vez. Además, revisar mucho empeora la memoria de haberlo hecho: cuanto más compruebas, menos seguro estás.','Si no revisas, la ansiedad sube… y luego baja sola. Eso es lo que la terapia ayuda a descubrir.'],
+ a:['Exposición con prevención de respuesta (EPR), el tratamiento de elección en TOC.','Retrasar la revisión unos minutos y alargar ese tiempo poco a poco.','Pedir a la familia que no responda a las preguntas de confirmación: tranquiliza hoy, alimenta el TOC mañana.']},
+dormir:{t:'No puedo dormir',d:'Dar vueltas en la cama, despertar de madrugada, no descansar.',
+ m:['El insomnio se mantiene por dos cosas: el cerebro en alerta y la cama asociada a estar despierto. Cada hora dando vueltas enseña que la cama es un lugar para pensar y preocuparse.','Mirar el reloj y hacer cuentas (“si me duermo ya, me quedan tres horas”) sube la alerta todavía más.'],
+ a:['Terapia cognitivo-conductual para el insomnio (TCC-I): es el tratamiento de primera línea, por delante de las pastillas.','Control de estímulos: si no duermes en unos veinte minutos, levántate a otro cuarto con luz baja y vuelve solo con sueño.','Horario fijo para levantarte, también el fin de semana, y nada de reloj a la vista.']},
+cansancio:{t:'Cansancio sin motivo',d:'Agotamiento que no se quita durmiendo.',
+ m:['En la depresión, la ansiedad crónica y otros cuadros, la energía de partida es menor y dormir no la recarga del todo. Cada tarea cuesta más, aunque desde afuera parezca simple.','Hay que descartar causas médicas: anemia, tiroides, apnea del sueño, déficit de vitaminas.'],
+ a:['Pedir una evaluación médica si el cansancio es nuevo o intenso.','Dosificar: repartir la energía en el día y elegir lo importante.','Actividad física suave y gradual: al principio cuesta, pero con las semanas suele devolver energía.']},
+comer:{t:'Como de más o dejo de comer',d:'La comida se vuelve un campo de batalla: de más, de menos o a escondidas.',
+ m:['Saltarse comidas por control o culpa sube el hambre biológica. Cuando el hambre es muy alta, el control falla y llega el atracón. Después, la culpa empuja a restringir otra vez, y el círculo vuelve a empezar.','En la anorexia la restricción domina; en la bulimia y el trastorno por atracón, el círculo completo.'],
+ a:['Comer regular: tres comidas y dos meriendas, a horas fijas. Es el primer paso de la terapia cognitivo-conductual para trastornos de la alimentación.','No compensar un atracón con ayuno: eso prepara el siguiente.','Buscar ayuda profesional temprano; en la anorexia, la intervención médica puede ser urgente.']},
+irreal:{t:'Siento que nada es real',d:'El mundo se ve lejano, plano o brillante, como detrás de un vidrio.',
+ m:['La desrealización es un freno de emergencia del cerebro: ante una ansiedad o un estrés extremos, baja el volumen de las emociones y la percepción se vuelve distante.','Asusta mucho, pero la persona sabe que el mundo es real; solo lo siente raro. Eso la diferencia de la psicosis.'],
+ a:['Técnicas de anclaje (como 5-4-3-2-1 con los sentidos) para volver al presente.','Tratar la ansiedad de fondo: cuando baja, la desrealización suele ceder.','Dejar de vigilar si “ya se fue”: estar pendiente la mantiene.']},
+lagunas:{t:'Me desconecto o tengo lagunas',d:'Momentos que no se recuerdan o en los que uno «se va».',
+ m:['En la disociación, durante un estrés muy alto la memoria no se guarda bien o queda inaccesible. No es un olvido normal: es como si esa parte del día no se hubiera grabado.','Suele estar ligada a trauma. Las pistas (un ticket, un mensaje) dicen qué pasó, pero no devuelven el recuerdo.'],
+ a:['Evaluación por un profesional con experiencia en trauma y disociación.','Anclaje y registro diario para notar cuándo empiezan las desconexiones.','Terapia centrada en el trauma, a ritmo seguro.']},
+voces:{t:'Oigo o veo cosas que los demás no',d:'Oír o ver cosas que los demás no perciben.',
+ m:['Una explicación con apoyo científico: todos tenemos voz interior, y el cerebro marca esos pensamientos como “míos”. Si esa marca falla, la voz interior puede vivirse como si viniera de afuera.','Alrededor de una de cada veinte personas oye o ve algo así alguna vez en la vida. Cuando es frecuente y angustia, puede ser parte de una psicosis.'],
+ a:['Consultar pronto: tratar la psicosis temprano mejora mucho el pronóstico.','Antipsicóticos indicados por psiquiatría, junto con terapia cognitivo-conductual para psicosis.','Grupos de escucha de voces y apoyo a la familia.']},
+vigilan:{t:'Siento que me vigilan',d:'La sensación de que otros observan, hablan de uno o planean algo.',
+ m:['El cerebro busca patrones; es su trabajo. Cuando la sensación de amenaza está muy alta, une hechos sueltos en una historia (“todo esto es por mí”) y salta a conclusiones con poca evidencia.','En la psicosis se cree que la dopamina marca como importantes detalles que no lo son.'],
+ a:['Buscar explicaciones alternativas para cada hecho, idealmente con alguien de confianza.','Terapia cognitivo-conductual para psicosis o para la paranoia.','Si la idea es fija y afecta la vida, evaluación por psiquiatría.']},
+concentrar:{t:'No me puedo concentrar',d:'Leer una página tres veces y no retener nada.',
+ m:['Concentrarse es filtrar: dejar pasar lo importante y frenar lo demás. En el TDAH ese filtro funciona peor, y cualquier estímulo nuevo (un mensaje, un ruido) se lleva la atención.','No es falta de ganas: con algo muy interesante pueden concentrarse de más. En la depresión y la ansiedad, la concentración también cae.'],
+ a:['Quitar estímulos: el celular en otro cuarto, una sola pestaña.','Bloques cortos con temporizador (por ejemplo, 25 minutos) y pausas.','En TDAH, evaluación profesional: la medicación y la terapia tienen buena evidencia.']},
+recuerdos:{t:'Recuerdos que vuelven solos',d:'Imágenes del pasado que irrumpen como si pasaran ahora.',
+ m:['Durante un trauma el cerebro guarda muy bien las sensaciones (el ruido, el olor, el miedo), pero mal el contexto: cuándo y dónde pasó. Por eso el recuerdo queda “suelto”, sin sello de fecha.','Cuando algo parecido lo dispara, no se vive como un recuerdo del pasado sino como si estuviera ocurriendo ahora, con el cuerpo reaccionando igual que entonces.'],
+ a:['Terapias centradas en el trauma: TCC para el TEPT, terapia de procesamiento cognitivo o EMDR. Tienen evidencia sólida.','En un flashback, anclarse al presente: nombrar cinco cosas que ves, apretar algo, decir la fecha de hoy en voz alta.','Evitar los recordatorios alivia hoy, pero mantiene el problema: la terapia ayuda a acercarse a ellos de forma segura.']},
+impulsos:{t:'Actúo sin pensar',d:'Actuar antes de pensar: gastar, decir, comer, consumir.',
+ m:['Un impulso es una ola: sube rápido, llega a un pico y baja sola si no se actúa. La impulsividad es actuar en la subida, cuando el freno prefrontal todavía no llegó.','Hacerlo da alivio inmediato, y ese alivio refuerza el hábito.'],
+ a:['La regla de los diez minutos: esperar antes de actuar, y la ola suele bajar.','“Surfear el impulso”: notar dónde se siente en el cuerpo y verlo cambiar.','Terapia (DBT en impulsividad emocional, TCC en compras o juego) y, en TDAH, el tratamiento específico.']},
+dejarlo:{t:'Quiero dejarlo y no puedo',d:'Querer parar y no poder, aunque haga daño.',
+ m:['Con el consumo repetido el cerebro se adapta: la misma dosis da menos efecto (tolerancia) y el estado de base, sin consumir, empeora. Se termina consumiendo para sentirse normal, no para sentirse bien.','Al dejarlo, primero viene la abstinencia, y luego el cuerpo y el ánimo se van recuperando con las semanas.'],
+ a:['Pedir ayuda médica antes de dejar alcohol o ciertos fármacos de golpe: la abstinencia puede ser peligrosa.','Entrevista motivacional y terapia cognitivo-conductual; grupos de apoyo.','En alcohol y opioides hay medicamentos que reducen el deseo y las recaídas.']},
+abandono:{t:'Me aterra que me dejen',d:'El terror a que la gente se vaya, que lleva a aferrarse.',
+ m:['El miedo al abandono convierte señales neutras (un mensaje sin responder) en pruebas de rechazo. La ansiedad pide hacer algo ya: escribir otra vez, reclamar, comprobar.','Esas conductas alivian un momento, pero pueden agotar al otro y terminar trayendo lo que se temía.'],
+ a:['Comprobar los hechos: qué sé, qué estoy suponiendo y qué otra explicación hay.','Regular la emoción antes de actuar (respiración, salir a caminar, hablar con otra persona).','Terapia dialéctico-conductual (DBT) o terapia de esquemas.']},
+danio:{t:'Me hago daño',d:'Hacerse daño para aliviar un dolor que no se puede decir. Si te pasa, pide ayuda: Línea 113, opción 5.',
+ m:['Muchas personas que se hacen daño no buscan morir: buscan bajar una emoción insoportable. El alivio dura poco y luego llegan la culpa y la necesidad de repetirlo.','No es llamar la atención. Es una señal de que hace falta otra forma de manejar el dolor, y esas formas se pueden aprender.'],
+ a:['Hablarlo con alguien de confianza o con un profesional. Puedes llamar a la Línea 113, opción 5.','Habilidades para crisis de DBT: agua fría en la cara, ejercicio intenso unos minutos, respiración lenta.','Terapia dialéctico-conductual (DBT), con la mejor evidencia para la autolesión.']},
+morir:{t:'Pienso en morir',d:'Pensar que sería mejor no estar. Si te pasa, habla hoy con alguien: Línea 113, opción 5.',
+ m:['Los pensamientos de muerte aparecen cuando el dolor supera los recursos que uno siente que tiene. La mente se estrecha y parece que no hay otra salida. Esa sensación es parte del dolor, no una verdad.','Las crisis suelen ser olas: suben y bajan. Tener un plan escrito para los momentos de ola ayuda a atravesarlas.'],
+ a:['Hoy: habla con alguien. Línea 113, opción 5 (salud mental, gratuita). Si hay peligro inmediato, llama al 106 (SAMU) o ve a una emergencia.','Hacer un plan de seguridad como el de arriba y compartirlo con alguien de confianza.','Tratar lo que está debajo (depresión, trauma, consumo) con un profesional.']}
+};
+
+/* ===== utilidades ===== */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+let TM=[];const every=(f,ms)=>{const i=setInterval(f,ms);TM.push(i);return i},later=(f,ms)=>{const i=setTimeout(f,ms);TM.push(i);return i};
+const limpiar=()=>{TM.forEach(i=>{clearInterval(i);clearTimeout(i)});TM=[]};
+const cl=(v,a=0,b=100)=>Math.max(a,Math.min(b,v));
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const mt=(id,lab,cls='')=>`<div class="mt"><span>${lab}</span><div class="bar"><i id="${id}" class="${cls}"></i></div><b id="${id}v">0</b></div>`;
+const setM=(r,id,v)=>{v=cl(v);$('#'+id,r).style.width=v+'%';const b=$('#'+id+'v',r);if(b)b.textContent=Math.round(v)};
+const cap=(r,t)=>{$('.cap',r).innerHTML=t};
+const seg=(opts,on=0)=>`<div class="seg">${opts.map((o,i)=>`<button data-i="${i}" class="${i===on?'on':''}">${o}</button>`).join('')}</div>`;
+const onSeg=(r,f)=>$$('.seg button',r).forEach(b=>b.onclick=()=>{$$('.seg button',r).forEach(x=>x.classList.toggle('on',x===b));f(+b.dataset.i)});
+
+/* ===== piezas interactivas ===== */
+const W={
+tristeza(r){
+ const cosas=['Te felicitan','Sale el sol','Llama un amigo','Tu comida favorita','Una buena noticia','Tu canción'];
+ let dep=1,n=0;
+ r.innerHTML=`<div class="esc"><svg viewBox="0 0 400 230" style="width:100%;max-width:560px;display:block;margin:0 auto">
+  <path d="M200 70V205M165 210h70" stroke="#0f1f3d" stroke-width="7" stroke-linecap="round"/>
+  <g id="viga" style="transition:transform .9s var(--ease);transform-origin:200px 70px"><line x1="70" y1="70" x2="330" y2="70" stroke="#0f1f3d" stroke-width="7" stroke-linecap="round"/></g>
+  <g id="pi" style="transition:transform .9s var(--ease)"><line x1="70" y1="70" x2="70" y2="125" stroke="#8a97ad" stroke-width="2"/><path d="M25 125h90l-12 16H37z" fill="#0073ea"/><g id="pila"></g><text x="70" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1f3d">LO BUENO</text></g>
+  <g id="pd" style="transition:transform .9s var(--ease)"><line x1="330" y1="70" x2="330" y2="125" stroke="#8a97ad" stroke-width="2"/><path d="M285 125h90l-12 16H297z" fill="#0f1f3d"/><circle id="pena" cx="330" cy="104" r="20" fill="#3b4a66"/><text x="330" y="162" text-anchor="middle" font-size="13" font-weight="700" fill="#0f1f3d">LA PENA</text></g>
+ </svg></div>
+ <div class="ctr">${seg(['Con depresión','Sin depresión'])}<span class="lab" style="margin-left:6px">Añade algo bueno:</span>${cosas.map((c,i)=>`<button class="ch" data-c="${i}">${c}</button>`).join('')}<button class="ch" id="rs">Empezar de nuevo</button></div>
+ <p class="cap">Pulsa cosas buenas y mira hacia dónde se inclina la balanza.</p>`;
+ const pinta=()=>{
+  const bueno=n*(dep?.28:1.25),pena=dep?6:3,ang=cl((pena-bueno)*3.2,-16,16),dy=Math.sin(ang*Math.PI/180)*130;
+  $('#viga',r).style.transform=`rotate(${ang}deg)`;$('#pi',r).style.transform=`translateY(${-dy}px)`;$('#pd',r).style.transform=`translateY(${dy}px)`;
+  $('#pena',r).setAttribute('r',dep?24:16);
+  $('#pila',r).innerHTML=Array.from({length:n},(_,i)=>`<circle cx="${42+(i%3)*28}" cy="${112-Math.floor(i/3)*20}" r="${dep?6:10}" fill="#ffc94a" stroke="#0f1f3d" stroke-width="1.5"/>`).join('');
+  if(!n)cap(r,'Pulsa cosas buenas y mira hacia dónde se inclina la balanza.');
+  else if(dep)cap(r,`Llevas ${n} cosa${n>1?'s':''} buena${n>1?'s':''} y la balanza casi no se mueve. Así se vive la depresión: lo bueno pasa, se nota, pero pesa muy poco frente a la pena de fondo.`);
+  else cap(r,ang<0?'Sin depresión, unas pocas cosas buenas bastan para inclinar la balanza. La tristeza normal responde a lo que pasa.':'Cada cosa buena pesa. Añade otra.');
+ };
+ onSeg(r,i=>{dep=i===0;pinta()});
+ $$('[data-c]',r).forEach(b=>b.onclick=()=>{if(n<6){n++;b.disabled=true;pinta()}});
+ $('#rs',r).onclick=()=>{n=0;$$('[data-c]',r).forEach(b=>b.disabled=false);pinta()};
+ pinta();
+},
+anhedonia(r){
+ const A=[['🎵','Música'],['🍲','Tu comida'],['⚽','Fútbol'],['👫','Amigos'],['🎮','Jugar'],['🌅','Pasear']];
+ r.innerHTML=`<div class="esc"><div class="tiles">${A.map((a,i)=>`<button class="tile" data-i="${i}"><span>${a[0]}</span>${a[1]}</button>`).join('')}</div>
+ <div style="margin-top:18px;display:grid;gap:10px">${mt('esp','Placer que esperas')}${mt('sen','Placer que sientes','v')}</div></div>
+ <div class="ctr" style="display:grid;gap:6px"><span class="lab">Semanas con depresión: <b id="sw">0</b></span><input type="range" class="rango" id="w" min="0" max="12" value="0"></div>
+ <p class="cap">Mueve las semanas y luego pulsa una actividad para “hacerla”.</p>`;
+ const k=()=>+$('#w',r).value/12;
+ const pinta=()=>{const x=k();$('#sw',r).textContent=$('#w',r).value;$$('.tile',r).forEach(t=>{t.style.filter=`saturate(${1-x*.95}) grayscale(${x*.7})`;t.style.opacity=1-x*.45})};
+ $('#w',r).oninput=pinta;
+ $$('.tile',r).forEach(t=>t.onclick=()=>{const x=k(),e=88*(1-.85*x),s=88*(1-.5*x);setM(r,'esp',e);setM(r,'sen',0);later(()=>setM(r,'sen',s),500);
+  cap(r,x<.15?`${A[t.dataset.i][1]}: esperas disfrutarlo y lo disfrutas. Así funciona el sistema de recompensa cuando está bien.`:`Casi no tenías ganas (${Math.round(e)}), pero al hacerlo sentiste algo más (${Math.round(s)}). La anhedonia golpea más a las ganas que al disfrute. Por eso la terapia pide hacerlo <b>antes</b> de tener ganas.`)});
+ pinta();
+},
+humor(r){
+ const Z=[['Depresión','#23468f'],['Bajo','#5a7bd0'],['Estable','#14a38b'],['Acelerado','#d99a0b'],['Manía','#e5484d']];
+ let p=0,trat=0,h=[];
+ const arc=(a0,a1,c)=>{const R=120,cx=200,cy=160,P=a=>[cx+R*Math.cos(a),cy-R*Math.sin(a)];const[x0,y0]=P(a0),[x1,y1]=P(a1);return `<path d="M${x0} ${y0}A${R} ${R} 0 0 0 ${x1} ${y1}" stroke="${c}" stroke-width="28" fill="none"/>`};
+ r.innerHTML=`<div class="esc"><svg viewBox="0 0 400 200" style="width:100%;max-width:520px;display:block;margin:0 auto">
+ ${Z.map((z,i)=>arc(Math.PI-i*Math.PI/5-.01,Math.PI-(i+1)*Math.PI/5+.01,z[1])).join('')}
+ ${Z.map((z,i)=>{const a=Math.PI-(i+.5)*Math.PI/5;return `<text x="${200+165*Math.cos(a)}" y="${165-165*Math.sin(a)}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#0f1f3d">${z[0]}</text>`}).join('')}
+ <g id="agu" style="transition:transform 1s var(--ease);transform-origin:200px 160px"><line x1="200" y1="160" x2="200" y2="58" stroke="#0f1f3d" stroke-width="6" stroke-linecap="round"/></g><circle cx="200" cy="160" r="12" fill="#0f1f3d"/></svg>
+ <div id="his" style="display:flex;gap:6px;justify-content:center;margin-top:6px;min-height:22px"></div></div>
+ <div class="ctr">${seg(['Sin tratamiento','Con tratamiento y rutina'])}<button class="ch pri" id="sem">Pasa una semana</button></div>
+ <p class="cap">Pulsa “Pasa una semana” varias veces. Tú no mueves la aguja: se mueve sola.</p>`;
+ const zona=v=>Math.min(4,Math.floor((v+1)/2*5));
+ $('#sem',r).onclick=()=>{
+  p=trat?cl(.35*p+rnd(-.28,.28),-1,1):cl(.55*p+rnd(-.75,.75)+(Math.random()<.3?(Math.random()<.5?-1:1)*.7:0),-.98,.98);
+  $('#agu',r).style.transform=`rotate(${p*90}deg)`;const z=zona(p);h.push(z);if(h.length>14)h.shift();
+  $('#his',r).innerHTML=h.map(z=>`<i style="width:18px;height:18px;border-radius:6px;background:${Z[z][1]}"></i>`).join('');
+  cap(r,trat?(z===2?'Con estabilizadores, sueño regular y registro del ánimo, la aguja oscila poco y vuelve sola a la zona estable.':'Todavía hay oscilaciones, pero más pequeñas, y se detectan a tiempo.'):
+   ['Semana en <b>depresión</b>: todo cuesta, nada tiene sentido.','Semana <b>baja</b>: sin energía, con poco interés.','Semana <b>estable</b>. No dura necesariamente.','Semana <b>acelerada</b>: se duerme poco y sobran ideas. Para muchos es la señal de alarma.','<b>Manía</b>: euforia o irritabilidad, sin dormir, gastos y decisiones riesgosas.'][z]+' Mira la fila de colores: ese vaivén de semanas es el trastorno bipolar.');
+ };
+ onSeg(r,i=>{trat=i;h=[];$('#his',r).innerHTML=''});
+},
+ira(r){
+ let t=20,fin=false;
+ const DIS=[['Te interrumpen',18],['Tráfico',14],['Te ignoran',22],['Algo sale mal',20]];
+ r.innerHTML=`<div class="esc" style="display:grid;grid-template-columns:90px 1fr;gap:24px;align-items:center">
+  <div style="position:relative;height:220px;width:46px;margin:0 auto;background:#fff;border-radius:99px;border:3px solid #0f1f3d;overflow:hidden"><i id="ter" style="position:absolute;bottom:0;left:0;right:0;height:20%;background:linear-gradient(#e5484d,#ffc94a);transition:height .5s var(--ease)"></i><i style="position:absolute;left:0;right:0;bottom:70%;border-top:3px dashed #0f1f3d"></i></div>
+  <div><div class="lab">Temperatura: <b id="tv">20</b>°  · línea punteada = punto de no retorno</div>
+  <div id="sen" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px">${['Mandíbula apretada','Calor en la cara','Puños cerrados','Voz más alta'].map(s=>`<span class="chip" style="opacity:.25;transition:opacity .4s">${s}</span>`).join('')}</div></div></div>
+ <div class="ctr"><span class="lab">Pasa algo:</span>${DIS.map((d,i)=>`<button class="ch" data-d="${i}">${d[0]}</button>`).join('')}</div>
+ <div class="ctr"><span class="lab">Hacer algo:</span><button class="ch ok" id="tf">Tiempo fuera</button><button class="ch ok" id="rp">Respirar lento</button></div>
+ <p class="cap">Dispara situaciones y prueba las herramientas en distintos momentos.</p>`;
+ const pinta=()=>{$('#ter',r).style.height=t+'%';$('#tv',r).textContent=Math.round(t);$$('#sen .chip',r).forEach((c,i)=>c.style.opacity=t>35+i*10?1:.25)};
+ const sube=v=>{if(fin)return;t=cl(t+v);if(t>=100){fin=true;cap(r,'<b>Explotaste.</b> Gritaste algo que no querías decir. Diez minutos después la temperatura baja… y llega la culpa. Por eso hay que actuar antes de la línea punteada.');later(()=>{t=40;fin=false;pinta()},3500)}else if(t>70)cap(r,'Pasaste el punto de no retorno: con la rabia tan alta, la parte del cerebro que frena casi no trabaja. Aquí lo único que funciona bien es salir del lugar.');else if(t>40)cap(r,'Aparecen las señales del cuerpo. <b>Este</b> es el mejor momento para actuar.');pinta()};
+ $$('[data-d]',r).forEach(b=>b.onclick=()=>sube(DIS[b.dataset.d][1]));
+ $('#tf',r).onclick=()=>{if(fin)return;if(t<=70){t=cl(t-35);cap(r,'Tiempo fuera a tiempo: “necesito diez minutos y vuelvo”. Funciona porque todavía puedes pensar.')}else{t=cl(t-12);cap(r,'Saliste del lugar, bien. Pero con la rabia tan arriba cuesta: tardará más en bajar.')}pinta()};
+ $('#rp',r).onclick=()=>{if(fin)return;t=cl(t-(t>85?4:14));cap(r,t>80?'Respirar en el pico casi no se nota. Respirar al principio sí.':'Respirar lento (exhalar más largo que inhalar) activa el freno del cuerpo.');pinta()};
+ every(()=>{if(!fin&&t>15){t-=1.2;pinta()}},700);pinta();
+},
+vacio(r){
+ let hueco=1,base=0,llen=0,queda=0;
+ const F=[['🛍️','Comprar algo'],['📱','Likes'],['🍕','Comer'],['💘','Una relación intensa'],['🍾','Fiesta']],V=[['🧭','Saber qué me importa'],['🤝','Un vínculo estable'],['🌱','Hacer algo con sentido']];
+ r.innerHTML=`<div class="esc" style="display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center"><div class="vaso" id="vaso"><i class="hueco" id="hu" style="width:120px"></i></div>
+ <div style="display:grid;gap:12px">${mt('ll','Me siento lleno')}<p style="margin:0;font-size:14.5px;color:var(--mut)">Lo que metes al vaso cae hasta el fondo… y si hay hueco, se va.</p></div></div>
+ <div class="ctr"><span class="lab">Para llenarlo rápido:</span>${F.map((f,i)=>`<button class="ch" data-f="${i}">${f[0]} ${f[1]}</button>`).join('')}</div>
+ <div class="ctr"><span class="lab">Lo que tarda más:</span>${V.map((v,i)=>`<button class="ch ok" data-v="${i}">${v[0]} ${v[1]}</button>`).join('')}</div>
+ <p class="cap">Prueba primero con lo rápido.</p>`;
+ const vaso=$('#vaso',r);let usadas=0;
+ $$('[data-f]',r).forEach(b=>b.onclick=()=>{const c=document.createElement('span');c.className='cosa';c.textContent=F[b.dataset.f][0];vaso.appendChild(c);
+  const pasa=Math.random()<hueco;usadas++;
+  if(pasa){c.classList.add('pasa');setM(r,'ll',base+35);later(()=>setM(r,'ll',base),1500);later(()=>c.remove(),2300);
+   cap(r,usadas<3?'Un rato de alivio… y se fue por el fondo.':'Por mucho que metas, el vaso vuelve a vaciarse. Eso es el vacío crónico: lo que entra no se queda.')}
+  else{c.style.setProperty('--y',(150-queda*22)+'px');c.classList.add('queda');queda++;base=cl(base+6);setM(r,'ll',base);cap(r,'Ahora sí se queda: el fondo ya no tiene tanto hueco.')}});
+ $$('[data-v]',r).forEach(b=>b.onclick=()=>{b.disabled=true;hueco=cl(hueco-.34,0,1);base=cl(base+18);$('#hu',r).style.width=(120*hueco)+'px';setM(r,'ll',base);
+  cap(r,hueco>.05?'El hueco se achica despacio. No da un subidón, pero lo que ganas no se va.':'El fondo está cerrado. Así trabaja la terapia en el trastorno límite: no tapa el vacío con algo, construye quién eres.')});
+},
+panico(r){
+ let I=10,vuelta=0,ok=false,anim=false;
+ const N=['El corazón se acelera','Pienso: “me da un infarto”','Siento más miedo','Más adrenalina: más síntomas'];
+ const P=[[200,30],[350,130],[200,230],[50,130]];
+ r.innerHTML=`<div class="esc" style="display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:center"><svg viewBox="-40 0 480 260" style="width:100%">
+  <circle cx="200" cy="130" r="100" fill="none" stroke="#d6e1f1" stroke-width="4" stroke-dasharray="8 8"/>
+  <line id="corte" x1="250" y1="55" x2="300" y2="105" stroke="#e5484d" stroke-width="0" stroke-linecap="round"/>
+  ${P.map((p,i)=>`<g class="nd" data-i="${i}"><rect x="${p[0]-78}" y="${p[1]-22}" width="156" height="44" rx="14" fill="#fff" stroke="#0073ea" stroke-width="2"/><text x="${p[0]}" y="${p[1]+5}" text-anchor="middle" font-size="12" font-weight="700" fill="#0f1f3d">${N[i]}</text></g>`).join('')}</svg>
+  <div style="text-align:center"><div id="cor" class="pulso" style="font-size:54px;--v:1s">❤️</div><div class="lab" style="margin-top:8px">Intensidad</div><div style="font:800 34px var(--disp)" id="iv">10</div></div></div>
+ <div class="ctr"><button class="ch pri" id="vu">Dar una vuelta al círculo</button><button class="ch ok" id="re" disabled>Reinterpretar: “es adrenalina, sube y baja”</button></div>
+ <p class="cap">Pulsa para dar vueltas al círculo y mira qué pasa con la intensidad.</p>`;
+ const pinta=()=>{$('#iv',r).textContent=Math.round(I);$('#cor',r).style.setProperty('--v',(1.1-I/120)+'s')};
+ $('#vu',r).onclick=()=>{if(anim)return;anim=true;vuelta++;const nds=$$('.nd rect',r);nds.forEach((n,i)=>later(()=>{nds.forEach(x=>x.setAttribute('fill','#fff'));n.setAttribute('fill',ok&&i===1?'#d9f5ec':'#ffe1e1');if(!(ok&&i>1)){I=cl(I+(ok?2:6));pinta()}if(i===3){anim=false;later(()=>n.setAttribute('fill','#fff'),400)}},i*380));
+  later(()=>{if(!ok){cap(r,vuelta<2?'Cada vuelta alimenta la siguiente: la sensación se interpreta como peligro, y el miedo crea más sensación.':'Así escala un ataque de pánico, en minutos. Ahora prueba a romper el círculo.');if(I>=40)$('#re',r).disabled=false}},1600)};
+ $('#re',r).onclick=()=>{ok=true;$('#re',r).disabled=true;$('#corte',r).setAttribute('stroke-width',8);$$('.nd text',r)[1].textContent='“Es adrenalina, pasará”';
+  cap(r,'Rompiste el enlace entre la sensación y la catástrofe. El corazón sigue rápido un rato, pero sin miedo añadido la intensidad baja sola: un ataque llega a su pico en unos diez minutos y cede.');
+  const i=every(()=>{I=cl(I-3,8);pinta();if(I<=8)clearInterval(i)},250)};
+ pinta();
+},
+preocupacion(r){
+ const POOL=['¿Y si me jalan el curso?','¿Y si mis papás se decepcionan?','¿Y si no consigo trabajo?','¿Y si me enfermo?','¿Y si me quedo solo?','¿Y si no me alcanza la plata?','¿Y si me olvido de algo importante?','¿Y si algo le pasa a mi familia?','¿Y si todos se dan cuenta?','¿Y si mañana no puedo dormir?','¿Y si pierdo el bus?','¿Y si hice algo mal y no lo sé?'];
+ let min=0,stop=false,pool=[...POOL].sort(()=>Math.random()-.5);
+ r.innerHTML=`<div class="esc"><div class="bur" id="bu"><button class="bu" data-si="1">¿Y si repruebo el examen?</button></div><div class="caja" id="cj">Minutos dándole vueltas: <span id="mn">0</span></div></div>
+ <div class="ctr"><button class="ch ok" id="hoy">¿Puedo hacer algo hoy?</button><button class="ch ok" id="pos">Posponerlo a las 6 pm</button><button class="ch" id="rs">Empezar de nuevo</button></div>
+ <p class="cap">Pulsa una preocupación para seguir el hilo.</p>`;
+ const bu=$('#bu',r);
+ bu.onclick=e=>{const b=e.target.closest('.bu');if(!b||stop||$$('.bu',r).length>18)return;for(let k=0;k<2&&pool.length;k++){const n=document.createElement('button');n.className='bu';n.textContent=pool.pop();bu.appendChild(n)}min+=4;$('#mn',r).textContent=min;
+  cap(r,'Cada “¿y si…?” abre dos más. Se siente como prepararse, pero no lleva a ninguna acción.')};
+ $('#hoy',r).onclick=()=>{$$('.bu',r).forEach(b=>b.classList.add(b.dataset.si?'si':'no'));const s=$('[data-si]',r);if(s)s.textContent='Repasar 30 minutos hoy ✓';cap(r,'De todo eso, solo una cosa se puede hacer hoy. Hazla. El resto no depende de ti ahora mismo.')};
+ $('#pos',r).onclick=()=>{stop=true;$$('.bu',r).forEach((b,i)=>later(()=>b.classList.add('guarda'),i*60));$('#cj',r).innerHTML='Guardado para las 6 pm · 20 min';cap(r,'Posponer la preocupación: no se pelea con ella, se le da una cita. A muchas personas, a las 6 pm, ya no les parece tan urgente.')};
+ $('#rs',r).onclick=()=>W.preocupacion(r);
+},
+gente(r){
+ const per=[];for(let f=0;f<4;f++)for(let c=0;c<6;c++)per.push([60+c*80,40+f*48,rnd(0,Math.PI*2)]);
+ const yo=[260,250];let modo=0,ang=per.map(p=>p[2]);
+ r.innerHTML=`<div class="esc"><svg class="sala" viewBox="0 0 520 290"><g id="pp">${per.map((p,i)=>`<g><circle cx="${p[0]}" cy="${p[1]}" r="13" fill="#c9d6ea"/><line data-i="${i}" x1="${p[0]}" y1="${p[1]}" x2="${p[0]}" y2="${p[1]}" stroke="#0f1f3d" stroke-width="3" stroke-linecap="round"/></g>`).join('')}</g>
+ <circle cx="${yo[0]}" cy="${yo[1]}" r="17" fill="#ffc94a" stroke="#0f1f3d" stroke-width="3"/><text x="${yo[0]}" y="${yo[1]+34}" text-anchor="middle" font-size="12" font-weight="800" fill="#0f1f3d">TÚ</text></svg></div>
+ <div class="ctr">${seg(['Lo que siento','Lo que pasa'])}</div>
+ <div class="ctr" style="display:grid;gap:6px"><span class="lab">Llevas una camiseta llamativa. ¿Qué porcentaje del aula crees que la notó? <b id="gv">50</b>%</span><input type="range" class="rango" id="g" min="0" max="100" value="50"><div><button class="ch pri" id="ver">Ver lo que encontró el estudio</button></div></div>
+ <p class="cap">Cambia entre “lo que siento” y “lo que pasa”.</p>`;
+ const mira=new Set([3,9,14]);
+ const objetivo=()=>per.map((p,i)=>modo===0||mira.has(i)?Math.atan2(yo[1]-p[1],yo[0]-p[0]):per[i][2]);
+ let tgt=objetivo();
+ const loop=()=>{let mov=false;$$('#pp line',r).forEach((l,i)=>{let d=tgt[i]-ang[i];d=Math.atan2(Math.sin(d),Math.cos(d));if(Math.abs(d)>.01){ang[i]+=d*.15;mov=true}const p=per[i];l.setAttribute('x2',p[0]+Math.cos(ang[i])*20);l.setAttribute('y2',p[1]+Math.sin(ang[i])*20);
+  l.previousElementSibling.setAttribute('fill',modo===0||mira.has(i)?'#ffb3b3':'#c9d6ea')});if(mov&&r.isConnected)requestAnimationFrame(loop)};
+ onSeg(r,i=>{modo=i;tgt=objetivo();loop();cap(r,i===0?'Con ansiedad social se siente así: todas las miradas encima. La atención está girada hacia ti mismo.':'En realidad, la mayoría mira su celular, a la profesora o a la ventana. Están pendientes de sí mismos, como tú.')});
+ $('#g',r).oninput=e=>$('#gv',r).textContent=e.target.value;
+ $('#ver',r).onclick=()=>cap(r,`Dijiste ${$('#g',r).value}%. En el estudio (Gilovich y colegas, 2000), quienes llevaban la camiseta creyeron que la había notado cerca de la <b>mitad</b> del grupo. En realidad la notó alrededor de <b>uno de cada cuatro</b>. Sobreestimamos cuánto nos miran: es el efecto foco.`);
+ modo=0;tgt=objetivo();loop();cap(r,'Con ansiedad social se siente así: todas las miradas encima.');
+},
+intrusivos(r){
+ let fase=0,c=[0,0],t=0;
+ r.innerHTML=`<div class="esc" style="display:grid;place-items:center;text-align:center;gap:14px">
+ <div id="ins" style="font:800 clamp(22px,3vw,30px) var(--disp);max-width:560px;line-height:1.15">Un experimento de 40 segundos.</div>
+ <div id="tm" class="lab"></div>
+ <button class="ch pri" id="oso" style="font-size:18px;padding:18px 28px" disabled>🐻‍❄️ Apareció el oso</button>
+ <div id="res" style="width:100%;max-width:460px;display:grid;gap:8px"></div></div>
+ <div class="ctr"><button class="ch pri" id="go">Empezar</button></div>
+ <p class="cap">Durante 20 segundos intentarás <b>no</b> pensar en algo. Cada vez que aparezca, pulsa el botón.</p>`;
+ const oso=$('#oso',r);oso.onclick=()=>{c[fase-1]++;oso.textContent=`🐻‍❄️ Apareció el oso (${c[fase-1]})`};
+ const corre=(f,txt,fin)=>{fase=f;t=20;$('#ins',r).innerHTML=txt;oso.disabled=false;oso.textContent='🐻‍❄️ Apareció el oso';const i=every(()=>{t--;$('#tm',r).textContent=t+' s';if(t<=0){clearInterval(i);fin()}},1000);$('#tm',r).textContent='20 s'};
+ $('#go',r).onclick=()=>{$('#go',r).disabled=true;$('#res',r).innerHTML='';c=[0,0];
+  corre(1,'<b>No pienses</b> en un oso blanco.',()=>{oso.disabled=true;$('#ins',r).textContent='Bien. Ahora la segunda parte…';
+   later(()=>corre(2,'Ahora piensa en lo que quieras. <b>Puedes</b> pensar en el oso.',()=>{oso.disabled=true;$('#go',r).disabled=false;$('#go',r).textContent='Repetir';$('#ins',r).textContent='Resultado';
+    const mx=Math.max(c[0],c[1],1);$('#res',r).innerHTML=[['Intentando no pensar',c[0]],['Con permiso',c[1]]].map(x=>`<div class="mt" style="grid-template-columns:150px 1fr 30px"><span>${x[0]}</span><div class="bar"><i style="width:${x[1]/mx*100}%"></i></div><b>${x[1]}</b></div>`).join('');
+    cap(r,'En el experimento original (Wegner, 1987), quienes primero intentaron suprimir el oso pensaron <b>más</b> en él después. Es el efecto rebote. En el TOC pasa lo mismo con pensamientos que asustan: pelear con ellos los hace volver.')}),1500)})};
+},
+revisar(r){
+ let anx=60,seg_=70,n=0,ocupado=false;
+ r.innerHTML=`<div class="esc" style="display:grid;grid-template-columns:110px 1fr;gap:24px;align-items:center"><div id="pu" style="font-size:84px;text-align:center">🚪</div>
+ <div style="display:grid;gap:12px">${mt('ax','Ansiedad','r')}${mt('sg','Seguro de que cerré')}<div class="lab" id="rl">Revisiones: 0</div></div></div>
+ <div class="ctr"><button class="ch" id="rv">Revisar la puerta otra vez</button><button class="ch ok" id="sl">Salir sin revisar</button><button class="ch" id="rs">Empezar de nuevo</button></div>
+ <p class="cap">Ya cerraste la puerta. Pero ¿la cerraste?</p>`;
+ const pinta=()=>{setM(r,'ax',anx);setM(r,'sg',seg_);$('#rl',r).textContent='Revisiones: '+n};
+ $('#rv',r).onclick=()=>{if(ocupado)return;n++;const prev=anx;anx=15;seg_=cl(seg_-(n<2?2:8));$('#pu',r).classList.add('temb');later(()=>$('#pu',r).classList.remove('temb'),400);pinta();
+  cap(r,'Alivio… por un momento.');later(()=>{anx=cl(prev+9,0,96);pinta();cap(r,n<3?'Y la duda vuelve, un poco más fuerte. Fíjate en la seguridad: no sube, baja.':'Cuanto más revisas, <b>menos</b> seguro estás. Está estudiado: revisar mucho empeora la memoria de haberlo hecho. Y el alivio enseña al cerebro a pedir otra revisión.')},1300)};
+ $('#sl',r).onclick=()=>{if(ocupado)return;ocupado=true;anx=90;pinta();cap(r,'Sales sin revisar. La ansiedad sube mucho… espera.');let m=0;
+  const i=every(()=>{m+=5;anx=cl(anx-6,12);pinta();cap(r,`Minuto ${m}: la ansiedad ${anx>40?'sigue alta, pero ya no sube':'baja sola'}.`);if(anx<=12){clearInterval(i);ocupado=false;cap(r,'Sin revisar, la ansiedad bajó sola. Ese descubrimiento, repetido muchas veces, es la <b>exposición con prevención de respuesta</b>: el tratamiento que mejor funciona en el TOC.')}},500)};
+ $('#rs',r).onclick=()=>W.revisar(r);pinta();
+},
+concentrar(r){
+ const FR=['La fotosíntesis es el proceso por el que las plantas convierten la luz en energía.','Ocurre sobre todo en las hojas, dentro de unas estructuras llamadas cloroplastos.','Allí, la clorofila captura la luz del sol.','Con esa energía, la planta toma agua y dióxido de carbono.','Y los transforma en glucosa, que le sirve de alimento.','Como resultado, libera oxígeno al aire.','Por eso, casi todo el oxígeno que respiramos viene de plantas y algas.'];
+ const D=['📱 Nuevo mensaje','🪰 Una mosca','🔔 Notificación','🌧️ ¿Va a llover?','🎵 Una canción en la cabeza','🍪 ¿Quedan galletas?','👀 Alguien pasa','💭 Lo que dijiste ayer'];
+ let perd=0;
+ r.innerHTML=`<div class="esc"><div class="texto" id="tx">${FR.map(f=>`<span>${f} </span>`).join('')}</div></div>
+ <div class="ctr" style="display:grid;gap:6px"><span class="lab">Filtro de atención: <b id="fl">fuerte</b> · Veces que perdiste el hilo: <b id="pd">0</b></span><input type="range" class="rango" id="f" min="0" max="100" value="90"></div>
+ <p class="cap">Lee el texto. Luego baja el filtro y vuelve a intentarlo. Pulsa las distracciones para quitarlas.</p>`;
+ const tx=$('#tx',r);
+ $('#f',r).oninput=e=>{const v=+e.target.value;$('#fl',r).textContent=v>70?'fuerte':v>35?'medio':'débil';cap(r,v>70?'Con un filtro fuerte, las distracciones existen pero no se llevan la atención.':v>35?'El filtro deja pasar más cosas.':'Así se siente con TDAH: cada estímulo nuevo gana, y lo leído se borra. No es falta de ganas.')};
+ every(()=>{const v=+$('#f',r).value;if($$('.dis',tx).length>=5||Math.random()>(1-v/100)*.85)return;const b=document.createElement('button');b.className='dis';b.textContent=D[Math.floor(Math.random()*D.length)];b.style.left=rnd(2,62)+'%';b.style.top=rnd(4,78)+'%';b.onclick=()=>b.remove();tx.appendChild(b);
+  const sp=$$('span',tx);const s=sp[Math.floor(Math.random()*sp.length)];s.classList.add('perd');later(()=>s.classList.remove('perd'),1800);perd++;$('#pd',r).textContent=perd;later(()=>b.isConnected&&b.remove(),4500)},900);
+},
+dormir(r){
+ let tm=192,al=55,su=40,as=0,lug='cama',fin=false;
+ const hh=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+ r.innerHTML=`<div class="esc" style="display:grid;grid-template-columns:150px 1fr;gap:22px;align-items:center"><div style="text-align:center"><div id="ic" style="font-size:64px">🛏️</div><div style="font:800 36px var(--mono)" id="hr">3:12</div><div class="lab" id="lg">en la cama</div></div>
+ <div style="display:grid;gap:12px">${mt('al','Alerta','r')}${mt('su','Sueño','v')}<div class="lab">La cama significa: <b id="as" style="color:var(--tinta)">dormir</b></div></div></div>
+ <div class="ctr" id="ac"><button class="ch" data-a="reloj">Mirar el reloj</button><button class="ch" data-a="cel">Ver el celular</button><button class="ch" data-a="vuel">Seguir dando vueltas</button><button class="ch ok" data-a="lev">Levantarme a otro cuarto con luz baja</button><button class="ch ok" data-a="vol">Volver a la cama</button></div>
+ <p class="cap">Son las 3:12 y no puedes dormir. ¿Qué haces?</p>`;
+ const pinta=()=>{setM(r,'al',al);setM(r,'su',su);$('#hr',r).textContent=hh(tm);$('#as',r).textContent=as>5?'dormir':as>-15?'dormir… a veces':'dar vueltas y pensar';$('#ic',r).textContent=lug==='cama'?'🛏️':'🛋️';$('#lg',r).textContent=lug==='cama'?'en la cama':'en la sala';
+  $$('[data-a]',r).forEach(b=>b.disabled=fin||(b.dataset.a==='vol'?lug==='cama':b.dataset.a==='lev'?lug!=='cama':false))};
+ const A={reloj:[12,0,-5,5,'«Si me duermo ya, me quedan tres horas…» Hacer la cuenta sube la alerta.'],cel:[18,-10,-8,20,'La luz y lo que lees despiertan todavía más.'],vuel:[4,6,-12,30,'Otra media hora dando vueltas. La cama aprende a ser un lugar para pensar.'],lev:[-22,22,6,25,'En la sala, con luz baja y algo aburrido, la alerta baja y el sueño vuelve a subir.']};
+ $('#ac',r).onclick=e=>{const b=e.target.closest('[data-a]');if(!b||fin)return;const a=b.dataset.a;
+  if(a==='vol'){lug='cama';tm+=5;if(su>=60&&al<=40){fin=true;as+=10;cap(r,`Te dormiste a las ${hh(tm)}. Levantarte cuando no duermes y volver solo con sueño es el <b>control de estímulos</b>, el corazón de la TCC para el insomnio.`)}else{as-=4;cap(r,'Todavía no tienes sueño suficiente: volver tan pronto te deja dando vueltas otra vez.')}}
+  else{const[x,y,z,w,t]=A[a];al=cl(al+x);su=cl(su+y);as+=z;tm+=w;if(a==='lev')lug='sala';cap(r,t)}
+  if(!fin&&tm>=390){fin=true;cap(r,'⏰ 6:30. Suena la alarma y no dormiste. Prueba otra vez: levántate cuando no duermas y vuelve a la cama solo con sueño.')}
+  pinta()};
+ pinta();
+},
+cansancio(r){
+ const T=[['🚿','Ducharte',1],['👕','Vestirte',1],['🍳','Cocinar',2],['💼','Trabajar o estudiar',4],['☕','Ver a un amigo',2],['🧺','Lavar ropa',2],['🏃','Hacer ejercicio',3]];
+ let max=5,c=5;
+ r.innerHTML=`<div class="esc"><div class="lab">Energía del día</div><div id="cu" style="font-size:30px;letter-spacing:4px;margin:8px 0 16px;min-height:40px"></div>
+ <div class="ctr">${T.map((t,i)=>`<button class="ch" data-t="${i}">${t[0]} ${t[1]} <span style="opacity:.6">· ${t[2]}</span></button>`).join('')}</div></div>
+ <div class="ctr">${seg(['Con cansancio patológico','Sin cansancio'])}<button class="ch pri" id="dm">Dormir 9 horas</button></div>
+ <p class="cap">Cada tarea gasta energía (el número). Organiza tu día.</p>`;
+ const pinta=()=>{$('#cu',r).textContent='🔋'.repeat(c)+'▫️'.repeat(max-c)};
+ $$('[data-t]',r).forEach(b=>b.onclick=()=>{const t=T[b.dataset.t];if(b.disabled)return;if(t[2]>c){b.classList.add('temb');later(()=>b.classList.remove('temb'),400);cap(r,`No te alcanza para “${t[1]}”. ${max<8?'Y todavía es mediodía. Desde afuera parece flojera; por dentro es una batería que no da para más.':'Elige otra cosa.'}`);return}c-=t[2];b.disabled=true;pinta();cap(r,c?`Te quedan ${c}.`:'Te quedaste sin energía.')});
+ $('#dm',r).onclick=()=>{c=max;$$('[data-t]',r).forEach(b=>b.disabled=false);pinta();cap(r,max<8?'Dormiste 9 horas… y amaneces con la misma batería corta. Ese es el cansancio que no se quita durmiendo. Ayuda dosificar y, con semanas de actividad suave, la batería suele crecer.':'Con una noche normal, la batería vuelve a estar llena.')};
+ onSeg(r,i=>{max=i?12:5;c=max;$$('[data-t]',r).forEach(b=>b.disabled=false);pinta();cap(r,i?'Sin cansancio patológico, la energía alcanza para casi todo el día.':'Con cansancio patológico, el día empieza con la batería a medias.')});
+ pinta();
+},
+comer(r){
+ const SL=['7:00 Desayuno','10:30 Media mañana','13:00 Almuerzo','16:30 Tarde','20:00 Cena','22:30 Noche'];
+ let i=0,ham=30,cul=0,res=[];
+ r.innerHTML=`<div class="esc"><div class="franja" id="fr" style="grid-template-columns:repeat(6,1fr)">${SL.map(s=>`<div><b>${s.split(' ')[0]}</b>${s.split(' ').slice(1).join(' ')}<span class="r"></span></div>`).join('')}</div>
+ <div style="display:grid;gap:10px;margin-top:16px">${mt('hm','Hambre','r')}${mt('cl','Culpa')}</div></div>
+ <div class="ctr"><button class="ch ok" id="co">Comer normal</button><button class="ch" id="sa">Saltarme esta comida</button><button class="ch" id="rs">Empezar el día otra vez</button></div>
+ <p class="cap">Recorre el día. En cada momento eliges comer o saltártelo.</p>`;
+ const cs=$$('#fr>div',r);
+ const pinta=()=>{setM(r,'hm',ham);setM(r,'cl',cul);cs.forEach((c,k)=>c.style.outline=k===i?'3px solid var(--c)':'none');$('#co',r).disabled=$('#sa',r).disabled=i>=SL.length};
+ const marca=t=>{$('.r',cs[i]).innerHTML='<br>'+t;i++};
+ const paso=comer=>{if(i>=SL.length)return;
+  if(ham>=80){marca('💥 Atracón');ham=5;cul=cl(cul+45);cap(r,'<b>Atracón.</b> Con tanta hambre acumulada el control se rompe: comes rápido, mucho, sin disfrutar. Después llega la culpa, y la culpa dice: “mañana no como nada”. Así se cierra el círculo.')}
+  else if(comer){marca('🍽️');ham=20;cul=cl(cul-5);cap(r,'Comiste normal. El hambre baja a un nivel manejable.')}
+  else{marca('✖️');ham=cl(ham+28);cap(r,ham>=80?'El hambre está muy alta. Lo que venga ahora será difícil de controlar.':'Te saltaste la comida. Sientes control… y el hambre sube.')}
+  if(i>=SL.length)later(()=>cap(r,res.length?'':(cul>40?'Fin del día. Fíjate: saltarse comidas no dio control, preparó el atracón. Por eso el primer paso de la terapia es <b>comer regular</b>: tres comidas y dos meriendas.':'Fin del día. Comer a horas regulares mantiene el hambre en un nivel que no empuja a perder el control.')),1800);
+  pinta()};
+ $('#co',r).onclick=()=>paso(true);$('#sa',r).onclick=()=>paso(false);$('#rs',r).onclick=()=>W.comer(r);pinta();
+},
+irreal(r){
+ const sens=['👁️ 5 cosas que veo','✋ 4 cosas que toco','👂 3 cosas que oigo','👃 2 cosas que huelo','👅 1 cosa que saboreo'];
+ r.innerHTML=`<div class="esc" style="padding:0;min-height:260px"><div id="vi" style="transition:filter .5s,transform .5s"><svg viewBox="0 0 600 260" style="width:100%;display:block">
+  <rect width="600" height="260" fill="#bfe0ff"/><circle cx="500" cy="60" r="30" fill="#ffd34d"/>
+  <rect x="20" y="70" width="110" height="170" fill="#e6b980"/><rect x="140" y="40" width="90" height="200" fill="#d98c6b"/><rect x="240" y="90" width="120" height="150" fill="#f2d0a4"/><rect x="370" y="55" width="100" height="185" fill="#c98f7a"/><rect x="480" y="100" width="110" height="140" fill="#e8c39e"/>
+  ${Array.from({length:30},(_,k)=>`<rect x="${32+(k%10)*58}" y="${110+Math.floor(k/10)*40}" width="16" height="22" fill="#5b7fa8" opacity=".8"/>`).join('')}
+  <rect y="236" width="600" height="24" fill="#7d8796"/><circle cx="90" cy="214" r="22" fill="#3fa266"/><rect x="86" y="214" width="8" height="24" fill="#6b4a2b"/></svg></div>
+  <div id="vd" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 35%,rgba(240,244,250,.95) 100%);opacity:0;transition:opacity .5s"></div></div>
+ <div class="ctr" style="display:grid;gap:6px"><span class="lab">Intensidad: <b id="iv">0</b></span><input type="range" class="rango" id="k" min="0" max="100" value="0"></div>
+ <div class="ctr"><span class="lab">Anclarte:</span>${sens.map((s,i)=>`<button class="ch ok" data-s="${i}">${s}</button>`).join('')}</div>
+ <p class="cap">Sube la intensidad para ver cómo cambia la calle. Después usa los sentidos para volver.</p>`;
+ const k=$('#k',r);
+ const pinta=()=>{const x=k.value/100;$('#iv',r).textContent=k.value;$('#vi',r).style.filter=`blur(${x*2.2}px) saturate(${1-x*.85}) contrast(${1-x*.35}) brightness(${1+x*.35})`;$('#vi',r).style.transform=`scale(${1-x*.12})`;$('#vd',r).style.opacity=x;
+  cap(r,x<.1?'Sube la intensidad para ver cómo cambia la calle.':x<.6?'Todo sigue ahí, pero se siente lejano y plano, como si miraras a través de un vidrio. Sabes que es real; solo no lo sientes real.':'Así de distante puede volverse el mundo cuando la ansiedad es extrema. Es el cerebro bajando el volumen para protegerte. Asusta, pero no es peligroso ni es locura. Ahora usa los sentidos.')};
+ k.oninput=pinta;
+ $$('[data-s]',r).forEach(b=>b.onclick=()=>{b.disabled=true;k.value=cl(k.value-22);pinta();if(+k.value<10)cap(r,'Volviste. El anclaje con los sentidos (5-4-3-2-1) lleva la atención al presente y al cuerpo, y la desrealización suele ceder.')});
+ pinta();
+},
+lagunas(r){
+ const D=[['8:00','Desayuno con tu hermana'],['10:00','Clases'],['12:30','Discusión fuerte por teléfono'],['13:00',''],['14:30',''],['16:00',''],['17:30','“Despiertas” en un parque'],['19:00','Vuelves a casa']];
+ const P={3:'🎫 Un ticket de bus de las 13:20 a un distrito al que no recuerdas ir.',4:'💬 Un mensaje enviado por ti: «ya llegué, no te preocupes».',5:'☕ Una mancha de café en tu polo y el vuelto en el bolsillo.'};
+ let vis=0;
+ r.innerHTML=`<div class="esc"><div class="franja" id="fr">${D.map((d,i)=>`<div class="${d[1]?'':'blanco'}" data-i="${i}"><b>${d[0]}</b>${d[1]||'???'}</div>`).join('')}</div></div>
+ <p class="cap">Este es tu día según tu memoria. Pulsa los tramos en blanco para buscar pistas.</p>`;
+ $$('.blanco',r).forEach(b=>b.onclick=()=>{if(b.classList.contains('vis'))return;b.classList.add('vis');b.classList.remove('blanco');b.innerHTML=`<b>${D[b.dataset.i][0]}</b>${P[b.dataset.i]}`;vis++;
+  cap(r,vis<3?'Una pista. Sabes que pasó algo, pero no lo recuerdas.':'Las pistas cuentan lo que hiciste, pero el recuerdo no vuelve: esas horas no se grabaron. Así es una laguna disociativa, casi siempre después de un estrés muy fuerte. No es un olvido normal ni es inventado.')});
+},
+voces(r){
+ let mio=1;
+ r.innerHTML=`<div class="esc" style="min-height:280px"><svg viewBox="0 0 500 260" style="width:100%;max-width:560px;display:block;margin:0 auto">
+  <path d="M250 40c-55 0-90 40-90 90 0 30 12 50 24 64v40h90v-26h30c12 0 18-8 18-18v-22l18-8-16-34c0-55-24-86-74-86z" fill="#dfe8f6" stroke="#0f1f3d" stroke-width="3"/>
+  <g id="dentro" opacity="0"><rect x="185" y="95" width="130" height="58" rx="18" fill="#fff" stroke="#0073ea" stroke-width="2"/><foreignObject x="190" y="99" width="120" height="52"><div xmlns="http://www.w3.org/1999/xhtml" id="td" style="font:600 12px Figtree;color:#0f1f3d;text-align:center;line-height:1.25;padding:3px"></div></foreignObject></g>
+  <g id="fuera" opacity="0"><text x="30" y="70" font-size="26">🔊</text><rect x="20" y="82" width="140" height="58" rx="18" fill="#ffe1e1" stroke="#e5484d" stroke-width="2"/><foreignObject x="25" y="86" width="130" height="52"><div xmlns="http://www.w3.org/1999/xhtml" id="tf" style="font:700 12px Figtree;color:#7a1f22;text-align:center;line-height:1.25;padding:3px"></div></foreignObject></g>
+ </svg></div>
+ <div class="ctr"><span class="lab">Un pensamiento:</span><select id="sel" class="ch"><option>Tengo que comprar pan</option><option>Qué vergüenza lo de hoy</option><option>No vas a poder</option><option>Cuidado con ese señor</option></select><button class="ch pri" id="pe">Pensarlo</button></div>
+ <div class="ctr">${seg(['Etiqueta “esto lo pensé yo”: encendida','Etiqueta: apagada'])}</div>
+ <p class="cap">Elige un pensamiento y pulsa “Pensarlo”. Luego apaga la etiqueta y repite.</p>`;
+ $('#pe',r).onclick=()=>{const t=$('#sel',r).value;$('#dentro',r).setAttribute('opacity',0);$('#fuera',r).setAttribute('opacity',0);
+  later(()=>{if(mio){$('#td',r).textContent='(pienso) '+t;$('#dentro',r).setAttribute('opacity',1);cap(r,'El cerebro reconoce su propia voz interior y la marca como tuya. Por eso no te sorprende.')}
+   else{$('#tf',r).textContent='«'+t+'»';$('#fuera',r).setAttribute('opacity',1);cap(r,'Las mismas palabras, pero sin la marca de “mío”. Ahora se viven como una voz que viene de afuera, con su propio tono. Esta es una de las explicaciones mejor estudiadas de las voces en la psicosis.')}},250)};
+ onSeg(r,i=>{mio=i===0});
+},
+vigilan(r){
+ const E=[['Un hombre mira hacia tu ventana','Espera un taxi y mira la calle.',4,6],['Un auto se estaciona frente a tu casa','Es el del vecino nuevo.',36,2],['Tu celular hace un ruido raro','Se instaló una actualización.',68,8],['Dos vecinos se ríen cuando pasas','Hablaban de un partido.',6,62],['El correo llegó tarde','Hubo feriado.',37,70],['Alguien tose detrás de ti en la cola','Está resfriado.',68,62]];
+ const L=[[0,1],[1,2],[0,3],[3,4],[4,5],[2,5],[1,4],[0,5]];
+ r.innerHTML=`<div class="esc"><div class="tab" id="tb"><svg id="ln"></svg>${E.map((e,i)=>`<button class="ev" data-i="${i}" style="left:${e[2]}%;top:${e[3]}%">${e[0]}<em>Otra explicación: ${e[1]}</em></button>`).join('')}<div class="titular" id="tt">«Me están vigilando»</div></div></div>
+ <div class="ctr" style="display:grid;gap:6px"><span class="lab">Sensación de amenaza: <b id="sv">0</b></span><input type="range" class="rango" id="s" min="0" max="100" value="0"></div>
+ <p class="cap">Seis cosas sueltas de un día cualquiera. Sube la sensación de amenaza.</p>`;
+ const tb=$('#tb',r),s=$('#s',r);
+ const pinta=()=>{const v=+s.value;$('#sv',r).textContent=v;const R=tb.getBoundingClientRect(),c=$$('.ev',tb).map(e=>{const b=e.getBoundingClientRect();return[b.left-R.left+b.width/2,b.top-R.top+b.height/2]});
+  $('#ln',r).innerHTML=L.map(([a,b],k)=>`<line x1="${c[a][0]}" y1="${c[a][1]}" x2="${c[b][0]}" y2="${c[b][1]}" stroke="#e5484d" stroke-width="3" stroke-dasharray="6 5" opacity="${v>(k+1)*10?1:0}"/>`).join('');
+  $('#tt',r).style.opacity=v>80?1:0;
+  cap(r,v<15?'Seis cosas sueltas de un día cualquiera. Sube la sensación de amenaza.':v<80?'Con la amenaza alta, el cerebro empieza a unir hechos que no tienen relación. Cada línea parece una prueba.':'Y aparece una historia que lo explica todo. Así se forma una idea paranoide: saltando a conclusiones con poca evidencia. Pulsa cada hecho para ver otra explicación.')};
+ s.oninput=pinta;$$('.ev',tb).forEach(e=>e.onclick=()=>{e.classList.toggle('alt');pinta()});
+ later(pinta,60);
+},
+recuerdos(r){
+ let pro=0;const ET=['📅 Fecha: marzo de 2022','📍 Lugar: aquella avenida','✅ Final: sobreviví y estoy a salvo'];
+ r.innerHTML=`<div class="esc"><div class="dos-c"><div><div class="lab">Archivado en el pasado</div><span class="chip">🎓 Mi graduación · 2019</span><span class="chip">🏔️ El viaje a Cusco · 2021</span><span id="zona"></span></div>
+ <div><div class="lab">Sin archivar</div><span class="chip flota" id="tr">🚗 El choque</span><div id="et" style="margin-top:6px"></div></div></div><div class="ahora" id="ah">AHORA.<br>El frenazo, el golpe, el corazón a mil.<br>Estás otra vez ahí.</div></div>
+ <div class="ctr"><span class="lab">Algo te lo recuerda:</span><button class="ch" data-g>Un frenazo</button><button class="ch" data-g>Olor a gasolina</button><button class="ch" data-g>Una bocina</button></div>
+ <div class="ctr"><button class="ch ok" id="te">Trabajarlo en terapia</button></div>
+ <p class="cap">Los recuerdos normales tienen fecha y lugar. El del trauma quedó suelto. Pulsa un disparador.</p>`;
+ $$('[data-g]',r).forEach(b=>b.onclick=()=>{if(pro<3){$('#ah',r).classList.add('on');later(()=>$('#ah',r).classList.remove('on'),2200);cap(r,'Un detalle basta para que el recuerdo vuelva <b>como si pasara ahora</b>, no como algo del pasado. Eso es un flashback: el recuerdo se guardó sin su “sello de fecha”.')}
+  else{const c=$('#zona .chip',r);c.style.background='#d9f5ec';later(()=>c.style.background='',1500);cap(r,'El disparador sigue ahí y el recuerdo aparece, pero <b>como recuerdo</b>: duele, y sabes que fue en 2022 y que ya pasó.')}});
+ $('#te',r).onclick=()=>{if(pro>=3)return;$('#et',r).innerHTML+=`<span class="chip">${ET[pro]}</span>`;pro++;
+  if(pro===3){$('#tr',r).remove();$('#et',r).innerHTML='';$('#zona',r).innerHTML='<span class="chip">🚗 El choque · 2022 · sobreviví</span>';$('#te',r).disabled=true;cap(r,'El recuerdo ya tiene fecha, lugar y final. Las terapias centradas en el trauma (TCC para TEPT, EMDR) hacen esto: lo archivan en el pasado. Prueba otra vez un disparador.')}
+  else cap(r,'Cada sesión le añade contexto al recuerdo.')};
+},
+impulsos(r){
+ const I=[['🛒','Comprar ya','«¡50% solo hoy!»','S/ 240 menos y algo que no necesitabas.'],['💬','Responder con rabia','Un comentario que te hirió','Un mensaje que ya no puedes borrar.'],['🍫','Comer sin hambre','Estás ansioso y hay chocolate','Alivio dos minutos, culpa una hora.']];
+ let k=0,u=90,min=0,fin=false;
+ r.innerHTML=`<div class="esc"><div style="display:grid;grid-template-columns:90px 1fr;gap:20px;align-items:center"><div id="ic" style="font-size:64px;text-align:center">🛒</div><div><div id="es" style="font:800 22px var(--disp)"></div><div style="margin-top:12px">${mt('ur','Ganas de hacerlo','r')}</div><div class="lab" id="mi" style="margin-top:8px">Minuto 0</div></div></div></div>
+ <div class="ctr">${seg(I.map(x=>x[0]+' '+x[1]))}</div>
+ <div class="ctr"><button class="ch" id="ya">Hacerlo ya</button><button class="ch ok" id="es1">Esperar un minuto</button></div>
+ <p class="cap">El impulso está en su punto alto. ¿Lo haces o esperas?</p>`;
+ const ini=()=>{u=90;min=0;fin=false;$('#ic',r).textContent=I[k][0];$('#es',r).textContent=I[k][2];setM(r,'ur',u);$('#mi',r).textContent='Minuto 0';$('#ya',r).disabled=$('#es1',r).disabled=false;cap(r,'El impulso está en su punto alto. ¿Lo haces o esperas?')};
+ $('#ya',r).onclick=()=>{if(fin)return;fin=true;setM(r,'ur',0);cap(r,'Alivio inmediato…');later(()=>cap(r,`…y luego: ${I[k][3]} El alivio enseña al cerebro a repetirlo la próxima vez.`),1400);$('#ya',r).disabled=$('#es1',r).disabled=true};
+ $('#es1',r).onclick=()=>{if(fin)return;min++;u=cl(min<=2?u+4:u-15);setM(r,'ur',u);$('#mi',r).textContent='Minuto '+min;
+  if(u<=30){fin=true;$('#ya',r).disabled=$('#es1',r).disabled=true;cap(r,`Minuto ${min}: la ola pasó sola. Un impulso sube, llega a su pico y baja si no lo alimentas. Esa es la regla de los diez minutos, o “surfear el impulso”.`)}
+  else cap(r,min<=2?'Al principio las ganas suben un poco más. Es normal: aguanta.':'Ya empiezan a bajar.')};
+ onSeg(r,i=>{k=i;ini()});ini();
+},
+dejarlo(r){
+ let n=0,base=70,sin=0;
+ r.innerHTML=`<div class="esc" style="display:grid;gap:14px">${mt('ef','Efecto que sientes al consumir','v')}${mt('ba','Cómo estás sin consumir')}<div class="lab" id="do">Dosis para el mismo efecto que la primera vez: ×1.0</div></div>
+ <div class="ctr"><button class="ch" id="co">Consumir</button><button class="ch ok" id="de">Dejarlo una semana más</button><button class="ch" id="rs">Empezar de nuevo</button></div>
+ <p class="cap">Pulsa “Consumir” varias veces y mira las dos barras.</p>`;
+ const pinta=()=>{setM(r,'ba',base);$('#do',r).textContent='Dosis para el mismo efecto que la primera vez: ×'+(1/Math.pow(.8,n)).toFixed(1)};
+ $('#co',r).onclick=()=>{const e=100*Math.pow(.8,n);n++;sin=0;base=cl(base-8,8);setM(r,'ef',e);later(()=>setM(r,'ef',0),1200);pinta();
+  cap(r,n<3?'Cada vez el efecto es un poco menor: es la tolerancia.':'El efecto es cada vez más pequeño y, sin consumir, estás peor que al principio. Ya no se consume para sentirse bien, sino para sentirse normal.')};
+ $('#de',r).onclick=()=>{sin++;if(sin===1){base=cl(base-10,4);cap(r,'Primera semana: abstinencia. Es la parte más dura, y con alcohol o ciertos fármacos debe hacerse con ayuda médica.')}else{base=cl(base+12,0,70);n=Math.max(0,n-1);cap(r,base>=70?'Con las semanas, el cuerpo y el ánimo vuelven a su base. El cerebro se readapta.':`Semana ${sin}: la base empieza a recuperarse.`)}pinta()};
+ $('#rs',r).onclick=()=>W.dejarlo(r);pinta();
+},
+abandono(r){
+ let t=0,msgs=1,miedo=30,hechos=false,fin=false;
+ const P=['Estará ocupado.','¿Por qué no contesta? Ya vio el mensaje… o no.','Está molesto conmigo. Algo hice.','Seguro está con alguien más.','Me va a dejar. Todos se van.'];
+ r.innerHTML=`<div class="esc"><div class="chat" id="ch"><div class="msg yo">¿Todo bien? 🙂<small>21:04 · enviado</small></div></div><div style="margin-top:16px">${mt('mi','Miedo','r')}</div></div>
+ <div class="ctr"><button class="ch" id="pa">Pasa media hora</button><button class="ch" id="ot">Escribirle otra vez</button><button class="ch ok" id="hc">Comprobar los hechos</button><button class="ch" id="rs">Empezar de nuevo</button></div>
+ <p class="cap">Le escribiste a alguien importante. No responde.</p>`;
+ const ch=$('#ch',r),add=(h,c)=>{const d=document.createElement('div');d.className=c;d.innerHTML=h;ch.appendChild(d)};
+ const hora=()=>{const m=4+t*30;return `${21+Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`};
+ const responde=()=>{fin=true;add(`Perdón!! Se me murió el celular y recién llego a casa 🙈${msgs>=4?' Oye… me asusté un poco con tantos mensajes 😕':''}<small>${hora()}</small>`,'msg el');miedo=msgs>=4?50:10;setM(r,'mi',miedo);
+  cap(r,msgs>=4?'Había otra explicación. Pero tantos mensajes dejaron preocupado al otro: las conductas para calmar el miedo pueden empujar justo lo que se teme.':'Había otra explicación. El miedo al abandono convierte un silencio en una prueba de rechazo.');$$('#pa,#ot,#hc',r).forEach(b=>b.disabled=true)};
+ $('#pa',r).onclick=()=>{if(fin)return;t++;miedo=cl(miedo+(hechos?5:16));add(P[Math.min(t+msgs-1,4)],'pens');setM(r,'mi',miedo);if(t>=3||(hechos&&t>=2))later(responde,700);else cap(r,'El silencio se llena de interpretaciones, cada una peor que la anterior.')};
+ $('#ot',r).onclick=()=>{if(fin)return;msgs++;miedo=cl(miedo-8);add(['¿Hola?','¿Estás molesto?','Contéstame por favor','¿¿Por qué no me respondes??','Ok, ya entendí'][Math.min(msgs-2,4)]+`<small>${hora()}</small>`,'msg yo');setM(r,'mi',miedo);later(()=>{miedo=cl(miedo+14);setM(r,'mi',miedo)},900);cap(r,'Escribir alivia un segundo… y el miedo vuelve más fuerte.')};
+ $('#hc',r).onclick=()=>{if(fin||hechos)return;hechos=true;miedo=cl(miedo-25);add('<b>Hechos:</b> lleva un rato sin responder. Suele contestar tarde en la noche. Ayer estuvo cariñoso.<br><b>Lo que supongo:</b> que me va a dejar.<br><b>Otra explicación:</b> está ocupado o sin batería.','msg el');setM(r,'mi',miedo);$('#hc',r).disabled=true;cap(r,'Comprobar los hechos (una habilidad de DBT) separa lo que sabes de lo que temes. El miedo baja.')};
+ $('#rs',r).onclick=()=>W.abandono(r);setM(r,'mi',miedo);
+},
+danio(r){
+ const N=[[0,3,'Ola baja','Nombra lo que sientes. Escríbelo o cuéntaselo a alguien. Haz algo que te calme (música, caminar, una ducha).'],[4,7,'Ola que sube','Distráete con algo que exija atención: un juego, ordenar algo, salir de la habitación. Escríbele a alguien de confianza: «no estoy bien, ¿puedes hablar?».'],[8,10,'Ola muy alta','Baja el cuerpo primero: agua muy fría en la cara 30 segundos, ejercicio intenso 5 minutos o respirar exhalando largo. Y no te quedes solo: llama a la Línea 113, opción 5, o a alguien ahora.']];
+ r.innerHTML=`<div class="esc"><div class="lab">¿Qué tan intensa es la emoción ahora? <b id="v">5</b> / 10</div><input type="range" class="rango" id="k" min="0" max="10" value="5" style="margin:12px 0 16px">
+ <div style="background:#fff;border-radius:16px;padding:18px"><div id="nv" style="font:800 22px var(--disp)"></div><p id="tx" style="margin:8px 0 0;font-size:16px;line-height:1.55"></p></div></div>
+ <p class="cap">Las emociones intensas son olas: suben, llegan a un pico y bajan. Mueve el control para ver qué ayuda en cada momento.</p>`;
+ const pinta=()=>{const v=+$('#k',r).value;$('#v',r).textContent=v;const n=N.find(x=>v>=x[0]&&v<=x[1]);$('#nv',r).textContent=n[2];$('#tx',r).textContent=n[3]};
+ $('#k',r).oninput=pinta;pinta();
+},
+morir(r){
+ const P=[['1. Mis señales de alerta','Pensamientos, emociones o situaciones que me avisan de que viene una crisis.',''],['2. Lo que puedo hacer solo para calmarme','Cosas que me ayudan a bajar la intensidad (caminar, música, ducha…).',''],['3. Personas y lugares que me distraen','Con quién o dónde puedo estar para no quedarme solo con esto.',''],['4. Personas a las que puedo pedir ayuda','Nombre y número.',''],['5. Profesionales y líneas de ayuda','',"Línea 113, opción 5 (salud mental, gratuita)\nSAMU: 106 · Emergencias"],['6. Cómo hacer mi entorno más seguro','Qué puedo alejar o pedir que alguien guarde por un tiempo.','']];
+ r.innerHTML=`<div class="esc" id="plan-imp"><div style="font:800 24px var(--disp);margin-bottom:6px">Mi plan de seguridad</div><p style="margin:0 0 16px;color:var(--mut);font-size:14.5px">Se escribe en un momento tranquilo, para usarlo en un momento difícil. Lo que escribas aquí no se guarda ni se envía a ningún lado.</p>
+ <div class="plan">${P.map(p=>`<label>${p[0]}${p[1]?`<span>${p[1]}</span>`:''}<textarea>${p[2]}</textarea></label>`).join('')}</div></div>
+ <div class="ctr"><button class="ch pri" id="im">Imprimir o guardar como PDF</button></div>
+ <p class="cap">Este plan (de Stanley y Brown) es una de las herramientas con más evidencia para atravesar una crisis. Compártelo con alguien de confianza.</p>`;
+ $('#im',r).onclick=()=>print();
+}
+};
+
+/* ===== índice ===== */
+const orden=G.flatMap(g=>g.s);
+const num=id=>String(orden.indexOf(id)+1).padStart(2,'0');
+const grupoDe=id=>G.find(g=>g.s.includes(id));
+$('#grupos').innerHTML=G.map((g,gi)=>`<div class="grupo" style="--c:${g.c}"><div class="gcab"><small>${String(gi+1).padStart(2,'0')} / ${String(G.length).padStart(2,'0')}</small><div><h2>${g.n}</h2><p>${g.d}</p></div></div>
+ <div class="glis">${g.s.map(id=>`<a class="fil" href="#${id}"><span class="n">${num(id)}</span><div><b>${S[id].t}</b><span class="d">${S[id].d}</span></div><div class="tags"><span class="tag o">Interactivo</span>${XP[id]?'<span class="tag x">▶ En primera persona</span>':''}</div></a>`).join('')}</div></div>`).join('');
+
+/* ===== ficha ===== */
+const flecha='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+function abrir(id){
+ limpiar();const s=S[id],g=grupoDe(id),x=XP[id],tr=TRS[id]||[];
+ document.body.classList.add('en-ficha');scrollTo(0,0);document.title=s.t+' · Síntomas · Psyches AI';
+ const f=$('#ficha');f.style.setProperty('--c',g.c);
+ let k=0;const fila=(t,p,html)=>`<div class="fila"><div class="blq"><i>${String(++k).padStart(2,'0')}</i><div><h2>${t}</h2><p>${p}</p></div></div><div class="pan">${html}</div></div>`;
+ f.innerHTML=`<a class="volver" href="#">${flecha} Todos los síntomas</a>
+ <header class="fcab"><div><small>SÍNTOMA ${num(id)} · ${g.n.toUpperCase()}</small><h1>${s.t}</h1><p>${s.d}</p></div>
+ ${x?`<a class="cta-x" href="/experiencias/${x[0]}/"><small>EXPERIENCIA 3D · 3 MIN</small><b>Vívelo en primera persona ▶</b></a>`:''}</header>
+ <div class="filas">
+ ${fila('Entiéndelo','Muévelo, púlsalo, pruébalo.','<div class="wg" id="wg"></div>')}
+ ${fila('Qué pasa por dentro','Lo que explica la investigación.',s.m.map(p=>`<p>${p}</p>`).join(''))}
+ ${x?fila('Vívelo en primera persona','Una experiencia 3D hecha a partir de relatos reales.',`<div class="vx"><p>${x[1]} Al final, una ficha explica lo que viviste y cómo se trata.</p><a href="/experiencias/${x[0]}/">Entrar ▶</a></div>`):''}
+ ${fila('Qué ayuda','Lo que tiene evidencia.',`<ul class="ay">${s.a.map((a,i)=>`<li data-n="${i+1}">${a}</li>`).join('')}</ul>`)}
+ ${fila('Aparece en','Trastornos donde este síntoma es frecuente.',`<div class="trs">${tr.map(t=>`<a href="/trastornos/#${t[0]}">${t[1]}</a>`).join('')}</div>`)}
+ </div>
+ <div class="ayuda"><b>Línea 113, opción 5</b><span>Si esto te está pasando y te pesa, habla con alguien hoy. Es gratuita. Si hay peligro inmediato, llama al 106.</span></div>
+ <p class="nota">Información educativa con palabras propias. No reemplaza una evaluación: solo un profesional puede diagnosticar.</p>`;
+ W[id]($('#wg'));
+}
+function cerrar(){limpiar();document.body.classList.remove('en-ficha');document.title='Síntomas · Psyches AI'}
+function ruta(){const h=decodeURIComponent(location.hash.replace(/^#\/?/,''));if(S[h])abrir(h);else{const v=document.body.classList.contains('en-ficha');cerrar();if(v)scrollTo(0,0)}}
+addEventListener('hashchange',ruta);ruta();
+addEventListener('scroll',()=>$('#cab').classList.toggle('solid',scrollY>10),{passive:true});
+</script>
+</body>
+</html>

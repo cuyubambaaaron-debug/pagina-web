@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>3:12 — No puedo dormir · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,800;1,6..72,300&family=JetBrains+Mono:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#060914;--azul:#26346b;--sodio:#ff9e4a;--rojo:#ff3b30;--hueso:#e9e6df;--nar:#ff7a1a;--gris:#7d8496}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--hueso);transition:opacity 1.4s;
+  background:repeating-linear-gradient(172deg,transparent 0 46px,rgba(255,158,74,.07) 46px 58px),radial-gradient(60% 50% at 70% 20%,rgba(38,52,107,.55),transparent 70%),var(--noche)}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:500 .78rem 'JetBrains Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1060px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.dig{font:500 clamp(3.6rem,9vw,7.5rem) 'JetBrains Mono',monospace;color:var(--rojo);text-shadow:0 0 24px rgba(255,59,48,.65);letter-spacing:-.04em}
+.dig b{animation:parpa 1s steps(1) infinite;font-weight:500}
+@keyframes parpa{50%{opacity:0}}
+.k{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.8rem)/1 'Newsreader',serif;letter-spacing:-.03em;margin:.35em 0 .45em}
+h1 i{font-style:italic;font-weight:300;color:var(--sodio)}
+p{font:300 .88rem/1.75 'JetBrains Mono',monospace;max-width:60ch;color:#b4b8c4}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#dad7d0}
+button{margin-top:1.6rem;font:800 1.1rem 'Newsreader',serif;background:var(--hueso);color:#0b0e16;border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:300 .72rem 'JetBrains Mono',monospace;color:#5d6375;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;top:7vh;transform:translateX(-50%);z-index:8;font:500 .74rem 'JetBrains Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.8}
+#piensa{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:8;font:300 italic clamp(1.3rem,2.6vw,2.2rem) 'Newsreader',serif;color:#fff;text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.9}
+/* los párpados */
+.pa{position:fixed;left:-5%;right:-5%;height:0;background:#000;z-index:6;pointer-events:none}
+#paA{top:0;border-radius:0 0 50% 50%/0 0 26% 26%}#paB{bottom:0;border-radius:50% 50% 0 0/26% 26% 0 0}
+#luz{position:fixed;inset:0;z-index:5;pointer-events:none;background:radial-gradient(60% 60% at 60% 70%,rgba(140,170,255,.35),transparent 70%);opacity:0;transition:opacity .4s}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#cartel{position:fixed;inset:0;z-index:10;display:grid;place-items:center;font:200 clamp(1.6rem,3.6vw,3rem) 'Newsreader',serif;color:#d8d4cc;opacity:0;transition:opacity 1s;pointer-events:none;text-align:center;padding:0 10vw}
+#cartel.on{opacity:1}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--hueso);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto;background:var(--noche)}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:920px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Newsreader',serif;letter-spacing:-.03em}
+#end h2 i{font-weight:300;color:var(--nar)}
+#end p{margin-top:1.3rem;color:#a7abb6}
+#end p.tu{font:800 1.25rem/1.4 'Newsreader',serif;color:#fff;max-width:none}
+#end p.ayuda{color:#e4dfd5;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Newsreader',serif;color:#0b0e16;background:var(--hueso);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:#5f636e}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.8;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f51-0">← Volver a Psyches AI</a><div class="box">
+  <div class="dig" aria-hidden="true">3<b>:</b>12</div>
+  <div>
+    <div class="k">Síntoma · No puedo dormir</div>
+    <h1>Mañana tienes que estar bien.<br><i>Por eso no te duermes.</i></h1>
+    <p>Ratón para girar la cabeza · mantén ESPACIO para cerrar los ojos · clic en el celular si quieres mirarlo · L para levantarte. Dura unos tres minutos. Con audífonos, en un cuarto oscuro.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con insomnio crónico. Cuentan que el cansancio no alcanza, que en cuanto se acuestan la cabeza se prende, que miran el reloj y hacen cuentas de cuántas horas les quedan, y que cuanto más intentan dormirse, más despiertos están.</p>
+    <button id="go" disabled>Cargando el cuarto…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="luz"></div>
+<div class="pa" id="paA"></div><div class="pa" id="paB"></div>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="negro"></div>
+<div id="cartel"></div>
+<section id="end"><div>
+  <h2>No puedo dormir<br><i>es un síntoma.</i></h2>
+  <p class="tu" id="tu"></p>
+  <p>Cuando cuesta dormirse o mantener el sueño al menos tres noches por semana durante meses, y eso afecta el día, se llama insomnio. Lo tiene de forma crónica alrededor de 1 de cada 10 adultos. Lo mantiene sobre todo un círculo: la cama se vuelve el lugar donde la cabeza se prende, miras el reloj, haces cuentas, te preocupas por no dormir, y esa preocupación te despierta más. Esforzarse por dormir no funciona: el sueño llega cuando dejas de buscarlo.</p>
+  <p>El tratamiento que más funciona no es una pastilla, es la terapia cognitivo-conductual para el insomnio (TCC-I). Incluye levantarse si no duermes en unos 20 minutos y volver a la cama solo con sueño, usar la cama solo para dormir, horarios fijos para levantarse, no mirar el reloj y trabajar las preocupaciones antes de acostarse. El insomnio también puede ser parte de una depresión, de la ansiedad o de un trauma, y vale la pena revisarlo.</p>
+  <p class="ayuda">Si llevas semanas así, consúltalo. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/f51-0">Ver la ficha del insomnio →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Referencias: Harvey A. G., «A cognitive model of insomnia», Behaviour Research and Therapy (2002); Riemann D. et al., «European guideline for the diagnosis and treatment of insomnia», Journal of Sleep Research (2017).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,agarre,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t'),XS=+(Q.get('x')||0);
+const MODELS={"alarm_clock_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/alarm_clock_01/alarm_clock_01_1k.gltf","inc":{"textures/alarm_clock_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_diff_1k.jpg","textures/alarm_clock_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_nor_gl_1k.jpg","alarm_clock_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/alarm_clock_01/alarm_clock_01.bin","textures/alarm_clock_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/alarm_clock_01/alarm_clock_01_arm_1k.jpg"}},"ClassicNightstand_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ClassicNightstand_01/ClassicNightstand_01_1k.gltf","inc":{"textures/ClassicNightstand_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_arm_1k.jpg","ClassicNightstand_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ClassicNightstand_01/ClassicNightstand_01.bin","textures/ClassicNightstand_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_nor_gl_1k.jpg","textures/ClassicNightstand_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ClassicNightstand_01/ClassicNightstand_01_diff_1k.jpg"}},"painted_wooden_cabinet":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/painted_wooden_cabinet/painted_wooden_cabinet_1k.gltf","inc":{"textures/painted_wooden_cabinet_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_diff_1k.jpg","textures/painted_wooden_cabinet_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_arm_1k.jpg","textures/painted_wooden_cabinet_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/painted_wooden_cabinet/painted_wooden_cabinet_nor_gl_1k.jpg","painted_wooden_cabinet.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/painted_wooden_cabinet/painted_wooden_cabinet.bin"}},"potted_plant_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_02/potted_plant_02_1k.gltf","inc":{"textures/potted_plant_02_leaves_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_diff_1k.jpg","potted_plant_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_02/potted_plant_02.bin","textures/potted_plant_02_pot_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_rough_1k.jpg","textures/potted_plant_02_leaves_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_rough_1k.jpg","textures/potted_plant_02_pot_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_diff_1k.jpg","textures/potted_plant_02_leaves_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_leaves_nor_gl_1k.jpg","textures/potted_plant_02_pot_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_02/potted_plant_02_pot_nor_gl_1k.jpg"}},"hanging_picture_frame_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_picture_frame_01/hanging_picture_frame_01_1k.gltf","inc":{"textures/hanging_picture_frame_01_artwork_roughness_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_roughness_1k.jpg","hanging_picture_frame_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/hanging_picture_frame_01/hanging_picture_frame_01.bin","textures/hanging_picture_frame_01_artwork_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_diff_1k.jpg","textures/hanging_picture_frame_01_artwork_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_artwork_nor_gl_1k.jpg","textures/hanging_picture_frame_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_arm_1k.jpg","textures/hanging_picture_frame_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_nor_gl_1k.jpg","textures/hanging_picture_frame_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_01/hanging_picture_frame_01_diff_1k.jpg"}},"ceiling_fan":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ceiling_fan/ceiling_fan_1k.gltf","inc":{"textures/ceiling_fan_emissive_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceiling_fan/ceiling_fan_emissive_1k.jpg","textures/ceiling_fan_spec_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceiling_fan/ceiling_fan_spec_1k.jpg","textures/ceiling_fan_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceiling_fan/ceiling_fan_nor_gl_1k.jpg","textures/ceiling_fan_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceiling_fan/ceiling_fan_diff_1k.jpg","textures/ceiling_fan_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ceiling_fan/ceiling_fan_arm_1k.jpg","ceiling_fan.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ceiling_fan/ceiling_fan.bin"}}};
+const VOZ={"s_r1":[0.0,1.739],"s_r2":[2.139,3.006],"s_r3":[5.545,2.534],"s_r4":[8.479,2.392],"s_r5":[11.271,2.666],"s_r6":[14.338,1.796],"s_r7":[16.534,1.422],"s_r8":[18.357,1.611]};
+const {scene,cam,composer,bloom,G,cv}=motor({exposure:1.5,fov:66,bg:0x020308,bloom:[.5,.6,.8]});
+const {manager,pbr,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* ---------- el cuarto de noche: cama con la cabecera en z=2 ---------- */
+const RX0=-2,RX1=2,RZ0=-2.2,RZ1=2.1,RH=2.45,W=RX1-RX0,D=RZ1-RZ0,ZC=(RZ0+RZ1)/2;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xc9ccd6,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('oak_wood_planks',2),roughness:.55});
+const ceilM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',3),color:0xdedde2,roughness:1});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function rbox(w,h,d,r,mat,x,y,z,p=scene){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+plane(W,D,floorM,V(0,0,ZC),[-Math.PI/2,0,0]);plane(W,D,ceilM,V(0,RH,ZC),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ0),[0,0,0]);plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);plane(D,RH,wallM,V(RX0,RH/2,ZC),[0,Math.PI/2,0]);
+// ventana a la derecha con persiana (z -.6..0.8): la luz de la calle entra a rayas
+const WZ0=-.6,WZ1=.8,WY0=.95,WY1=2.1;
+plane(WZ0-RZ0,RH,wallM,V(RX1,RH/2,(RZ0+WZ0)/2),[0,-Math.PI/2,0]);plane(RZ1-WZ1,RH,wallM,V(RX1,RH/2,(WZ1+RZ1)/2),[0,-Math.PI/2,0]);
+plane(WZ1-WZ0,WY0,wallM,V(RX1,WY0/2,(WZ0+WZ1)/2),[0,-Math.PI/2,0]);plane(WZ1-WZ0,RH-WY1,wallM,V(RX1,(RH+WY1)/2,(WZ0+WZ1)/2),[0,-Math.PI/2,0]);
+const slatM=new THREE.MeshStandardMaterial({color:0xd9d4c8,roughness:.6});for(let y=WY0+.03;y<WY1;y+=.045){const s=box(.03,.03,WZ1-WZ0,slatM,RX1-.06,y,(WZ0+WZ1)/2);s.rotation.z=.5;}
+const glowM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xff9e4a).multiplyScalar(.5)});plane(WZ1-WZ0,WY1-WY0,glowM,V(RX1+.02,(WY0+WY1)/2,(WZ0+WZ1)/2),[0,-Math.PI/2,0]);
+// rayas de la persiana en el techo y la pared (lienzo aditivo); se mueven cuando pasa un auto
+const ray=lienzo(256,512);{const g=ray.g;g.clearRect(0,0,256,512);for(let i=0;i<14;i++){const gr=g.createLinearGradient(0,0,256,0);gr.addColorStop(0,'rgba(255,170,90,0)');gr.addColorStop(.3,'rgba(255,170,90,.55)');gr.addColorStop(1,'rgba(255,170,90,0)');g.fillStyle=gr;g.fillRect(0,i*36+8,256,15);}ray.t.needsUpdate=true;}
+const rayM=new THREE.MeshBasicMaterial({map:ray.t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:.35});
+const rayP=new THREE.Mesh(new THREE.PlaneGeometry(1.4,2.6),rayM);rayP.rotation.x=Math.PI/2;rayP.rotation.z=.35;rayP.position.set(.8,RH-.005,.2);scene.add(rayP);
+const carLight=new THREE.Mesh(new THREE.PlaneGeometry(1.2,2.2),new THREE.MeshBasicMaterial({map:ray.t,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,opacity:0,color:0xfff4e0}));carLight.rotation.x=Math.PI/2;carLight.position.set(0,RH-.006,0);scene.add(carLight);
+const street=new THREE.RectAreaLight(0xff9e4a,4,WZ1-WZ0,WY1-WY0);street.position.set(RX1-.05,(WY0+WY1)/2,(WZ0+WZ1)/2);street.lookAt(-1,2.4,(WZ0+WZ1)/2);scene.add(street);
+scene.add(new THREE.HemisphereLight(0x3a4a86,0x14141c,1.1));{const moon=new THREE.PointLight(0x7f95d6,1.2,6,1.2);moon.position.set(1.2,2,.2);scene.add(moon);}
+// la puerta a los pies (z -2.2), un ropero
+const doorM=new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0xd8d1c4,roughness:.6});box(.85,2.05,.04,doorM,-1.1,1.025,RZ0+.02);
+const gap=new THREE.Mesh(new THREE.PlaneGeometry(.8,.012),new THREE.MeshBasicMaterial({color:0x3a4258}));gap.position.set(-1.1,.006,RZ0+.045);scene.add(gap);
+// la cama
+const frm=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),color:0x5d4636,roughness:.6});box(1.1,.3,2.05,frm,0,.15,1.05);box(1.15,.9,.06,frm,0,.45,RZ1-.03);
+const matt=new THREE.MeshStandardMaterial({color:0xcfd2dc,roughness:.9});rbox(1.04,.2,2.0,.06,matt,0,.4,1.05);
+rbox(.62,.13,.36,.06,new THREE.MeshStandardMaterial({color:0xe6e5ea,roughness:.95}),0,.55,1.8);
+const shM=new THREE.MeshStandardMaterial({...pbr('cotton_jersey',3),color:0x4a5590,roughness:1,side:THREE.DoubleSide});
+const blG=new THREE.PlaneGeometry(1.2,1.55,36,36);{const p=blG.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);const body=Math.exp(-x*x/.05)*.13*ss(-.75,-.3,y);p.setZ(i,body+.025*Math.sin(x*11+y*6)+(Math.abs(x)>.5?-.16*ss(.5,.6,Math.abs(x)):0));}blG.computeVertexNormals();}
+const blanket=new THREE.Mesh(blG,shM);blanket.rotation.x=-Math.PI/2;blanket.position.set(0,.5,.72);blanket.castShadow=blanket.receiveShadow=true;scene.add(blanket);
+// el velador: reloj digital y celular
+const NS=V(.85,0,1.75);
+const dclk=lienzo(256,96);function drawClk(txt){const g=dclk.g;g.fillStyle='#050505';g.fillRect(0,0,256,96);g.font='500 66px "JetBrains Mono", monospace';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff3b30';g.shadowBlur=12;g.fillStyle='#ff4a3f';g.fillText(txt,128,52);g.shadowBlur=0;dclk.t.needsUpdate=true;}
+drawClk('3:12');
+const clockG=new THREE.Group();scene.add(clockG);box(.17,.07,.07,new THREE.MeshStandardMaterial({color:0x151515,roughness:.4}),0,.035,0,clockG);
+const clkP=new THREE.Mesh(new THREE.PlaneGeometry(.16,.06),new THREE.MeshBasicMaterial({map:dclk.t,toneMapped:false}));clkP.position.set(-.036,.036,0);clkP.rotation.y=-Math.PI/2;clockG.add(clkP);
+const clkL=new THREE.PointLight(0xff3b30,.25,1.2,2);clockG.add(clkL);clkL.position.set(-.1,.05,0);
+const phoneG=new THREE.Group();scene.add(phoneG);rbox(.075,.008,.155,.01,new THREE.MeshStandardMaterial({color:0x111,roughness:.3,metalness:.5}),0,0,0,phoneG);
+const phM=new THREE.MeshBasicMaterial({color:0x000000});const phScr=new THREE.Mesh(new THREE.PlaneGeometry(.068,.145),phM);phScr.rotation.x=-Math.PI/2;phScr.position.y=.0045;phoneG.add(phScr);
+const phL=new THREE.PointLight(0xa8c4ff,0,2.5,1.5);phoneG.add(phL);phL.position.y=.2;
+// ventilador del techo (gira lento)
+const fanG=new THREE.Group();fanG.position.set(0,RH,.7);scene.add(fanG);
+function placeProps(){
+  const ns=prep('ClassicNightstand_01',.48);let top=.55;if(ns){ns.position.copy(NS);ns.rotation.y=-Math.PI/2;scene.add(ns);top=new THREE.Box3().setFromObject(ns).max.y;}
+  clockG.position.set(NS.x-.12,top,NS.z+.02);clockG.rotation.y=-.12;phoneG.position.set(NS.x+.02,top+.005,NS.z-.12);phoneG.rotation.y=.4;
+  const f=prep('ceiling_fan',.9);if(f){const bb=new THREE.Box3().setFromObject(f);f.position.y=-(bb.max.y-bb.min.y);fanG.add(f);}
+  const cab=prep('painted_wooden_cabinet',.95);if(cab){cab.position.set(1.4,0,RZ0+.35);scene.add(cab);}
+  const pl=prep('potted_plant_02',.9,{by:'y'});if(pl){pl.position.set(-1.65,0,-1.6);scene.add(pl);}
+  const fr=prep('hanging_picture_frame_01',.55);if(fr){fr.position.set(RX0+.03,1.45,.6);fr.rotation.y=Math.PI/2;scene.add(fr);}
+  setupHands();}
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('jogging_melange',3),color:0x50566a,roughness:1});
+const H=manos(scene,HANDS,sleeveM);const HR={};
+// una mano sobre la frazada, a la altura del pecho
+function setupHands(){HR.right=H.setup('right',V(.16,.66,1.05),V(-.55,-.1,-.8),V(.1,1,.1),V(.3,.62,1.45),{sleeve:.045});}
+
+/* ---------- mirar acostado: girar la cabeza y bajar la vista ---------- */
+const EYE=V(0,.74,1.68);
+const look=mirar(cv,{yaw:[-1.8,1.8],pitch:[-.15,1.45]});
+const qa=new THREE.Quaternion(),qb=new THREE.Quaternion();
+function headQ(turn,nod){qa.setFromAxisAngle(V(0,0,1),turn);qb.setFromAxisAngle(V(1,0,0),Math.PI/2-nod);return qa.clone().multiply(qb);}
+let spaceDown=false;
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended()){restart();return;}if(e.code==='Space'){e.preventDefault();spaceDown=true;}if(e.code==='KeyL')levantarse();});
+addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false;});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv){cv.requestPointerLock?.();return;}if(mirando(phoneG.position,.97))celular();});
+function mirando(p,th){const f=V(0,0,-1).applyQuaternion(cam.quaternion);return f.dot(p.clone().sub(cam.position).normalize())>th;}
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.3;
+  au.fr=A.at(V(-3,1,-3),{ref:1});au.fr.connect(A.W);A.loop(A.brown(6),{f:110,gain:.03,out:au.fr});
+  au.calle=A.at(V(4,1.5,0),{ref:2});au.calle.connect(A.W);A.loop(A.brown(6),{f:260,gain:.025,out:au.calle});
+  au.fan=A.at(V(0,2.3,.7),{ref:1});au.fan.connect(A.W);A.loop(A.noise(4),{f:500,gain:.012,out:au.fan});
+  au.clock=A.at(V(.85,.6,1.8),{ref:.5});au.clock.connect(A.W);
+  au.far=A.at(V(9,1,-14),{ref:4});au.far.connect(A.W);
+  au.bano=A.at(V(-3.2,1,-2.6),{ref:1.2});au.bano.connect(A.W);
+  au.cab=ac.createGain();au.cab.gain.value=1;{const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=240;const sp=ac.createChannelMerger(2),dl=ac.createDelay();dl.delayTime.value=.011;au.cab.connect(hp);hp.connect(sp,0,0);hp.connect(dl).connect(sp,0,1);sp.connect(A.M);const r=ac.createGain();r.gain.value=.3;hp.connect(r).connect(A.rev);}
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function noiseHit(out,{f=800,q=1,type='bandpass',v=.2,d=.3}={}){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*2);s.stop(t+d+.05);}
+function ladrido(){if(!A.ac)return;for(let i=0;i<4;i++)setTimeout(()=>{const ac=A.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(260,t+.12);const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=900;f.Q.value=2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+.16);o.connect(f).connect(g).connect(au.far);o.start(t);o.stop(t+.2);},i*rnd(260,420));}
+function moto(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain(),p=A.at(V(-12,0,6),{ref:4});p.connect(A.W);o.type='sawtooth';o.frequency.setValueAtTime(70,t);o.frequency.linearRampToValueAtTime(110,t+2);o.frequency.linearRampToValueAtTime(65,t+5);const f=ac.createBiquadFilter();f.frequency.value=700;
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+2.2);g.gain.linearRampToValueAtTime(0,t+5.5);o.connect(f).connect(g).connect(p);o.start(t);o.stop(t+5.6);p.positionX.setValueAtTime(-12,t);p.positionX.linearRampToValueAtTime(14,t+5.5);}
+function gota(){noiseHit(au.bano,{f:rnd(1800,2400),q:14,v:.12,d:.12});}
+function portazo(){noiseHit(au.far,{f:200,type:'lowpass',v:.5,d:.4});}
+function sobresalto(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(40,t+.25);g.gain.setValueAtTime(.7,t);g.gain.exponentialRampToValueAtTime(.001,t+.35);o.connect(g).connect(A.M);o.start(t);o.stop(t+.4);noiseHit(A.M,{f:1200,type:'lowpass',v:.25,d:.3});}
+function alarma(){if(!A.ac)return;const ac=A.ac;for(let i=0;i<10;i++){const t=ac.currentTime+i*.5;for(const d of[0,.12,.24]){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=1050;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.06,t+d+.005);g.gain.setValueAtTime(.06,t+d+.07);g.gain.linearRampToValueAtTime(0,t+d+.08);o.connect(g).connect(au.clock);o.start(t+d);o.stop(t+d+.1);}}}
+function rumia(id){if(!A.voz||!A.vmap[id])return 0;return A.say(id,au.cab,{gain:lerp(.9,1.5,S.R),rate:.97});}
+
+/* ---------- estado ---------- */
+const paA=document.getElementById('paA'),paB=document.getElementById('paB'),luzEl=document.getElementById('luz'),cartel=document.getElementById('cartel');
+let started=false,ready=false,t0=0,clock=0;const S={};
+const MIN0=3*60+12,ALARMA=6*60+30;
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{R:.4,sl:0,lid:0,min:MIN0,mins:0,said:{},thought:'',thoughtT:-99,endT:-1,nextR:7,nextN:12,nextDrip:0,drip:0,jerks:0,checks:0,cel:0,celT:-9,closedT:0,awakeSince:0,levanto:0,durmio:0,sleepMin:0,carT:-9,nextCar:9,ri:0,lastThink:-9,final:''});
+  look.yaw=0;look.pitch=.15;U.end(false);U.negro(0);U.think('');cartel.classList.remove('on');drawClk('3:12');}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+const hh=m=>`${Math.floor(m/60)}:${String(Math.round(m)%60).padStart(2,'0')}`;
+const RUM=['s_r1','s_r3','s_r5','s_r7','s_r8','s_r6','s_r2','s_r4'];
+function celular(){if(S.endT>0||S.levanto)return;S.cel=clock;S.celT=clock;S.R=Math.min(1,S.R+.14);S.sl=0;S.min+=9;phM.color.set(0xb8ccff);
+  think(['Solo un ratito.','Ya son las '+hh(S.min)+'.','Nadie más está despierto.'][Math.min(S.cels=(S.cels||0)+1,3)-1],clock+.5);}
+function levantarse(){if(S.endT>0||S.levanto||S.durmio||clock<20)return;S.levanto=clock;}
+function dormirse(){if(S.durmio)return;S.durmio=clock;S.sleepMin=ALARMA-S.min;}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000)*(XS||1);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000*(XS||1);clock=t;G.uTime.value=t;look.step();
+  if(DBG){look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||.15);if(Q.has('lid'))S.lid=+Q.get('lid');}
+  const ac=A.ac;
+  // ---- el tiempo: más o menos un minuto por segundo ----
+  if(!S.durmio&&!S.levanto)S.min+=dt*1.15;
+  if(Math.floor(S.min)!==S._lm){S._lm=Math.floor(S.min);drawClk(hh(Math.min(S.min,ALARMA)));}
+  // ---- levantarse (control de estímulos): la sala con luz baja, y volver con sueño ----
+  if(S.levanto){const e=t-S.levanto;U.negro(e<1.2?ss(0,1.2,e):e<9?1:1-ss(9,10.5,e));
+    at('lv1',e>1.3,()=>{cartel.innerHTML='Te levantas. Sala, luz baja.<br><span style="font-size:.6em;opacity:.75">Lees algo aburrido hasta que se te cierran los ojos.</span>';cartel.classList.add('on');S.min+=32;});
+    at('lv2',e>7.6,()=>cartel.classList.remove('on'));
+    if(e>10.5){S.levanto=0;S.R=.12;S.sl=.35;S.calmo=1;S.awakeSince=t;}}
+  // ---- ojos: ESPACIO los cierra; sin ESPACIO se abren solos ----
+  const want=(spaceDown&&!S.levanto)?1:0;S.lid=lerp(S.lid,S.durmio?1:want,1-Math.exp(-dt*(want?3:6)));
+  const lidPx=(S.lid*51).toFixed(1)+'%';paA.style.height=lidPx;paB.style.height=lidPx;
+  if(S.lid>.9){S.closedT+=dt;}else S.closedT=0;
+  // ---- sueño: sube con los ojos cerrados si la cabeza se calma ----
+  if(!S.durmio&&!S.levanto){const rate=S.lid>.9?lerp(.075,.008,S.R)*(S.calmo?1.6:1):-.05;S.sl=clamp(S.sl+rate*dt,0,1);
+    // forzarse a dormir también despierta
+    if(S.closedT>18&&!S.calmo){S.R=Math.min(1,S.R+dt*.006);at('fz',true,()=>think('Duérmete. Duérmete ya.'));}
+    S.R=clamp(S.R-dt*(S.lid>.9?.005:.002)*(S.calmo?3:1)-(S.min>5*60+20&&S.lid>.9?dt*.03:0),0,1);
+    // el sobresalto al quedarte dormido
+    if(S.sl>.78&&S.jerks<2&&!S.calmo){S.jerks++;S.sl=.15;S.R=Math.min(1,S.R+.15);S.jerkT=t;sobresalto();think('¡…!',t+.1);}
+    if(S.sl>=1)dormirse();}
+  // ---- la cabeza no para: pensamientos (más con los ojos cerrados) ----
+  if(!S.durmio&&!S.levanto&&t>S.nextR){const id=RUM[S.ri++%RUM.length];const d=rumia(id);S.R=Math.min(1,S.R+.07);if(S.lid>.9)S.sl=Math.max(0,S.sl-.18);
+    S.nextR=t+(S.calmo?rnd(18,26):lerp(11,6,S.R)*(S.lid>.9?.75:1)*rnd(.8,1.2))+d;}
+  // ---- ruidos de la noche ----
+  if(!S.durmio&&!S.levanto&&t>S.nextN){const r=S._nk=(S._nk||0)+1;if(r%4===1)ladrido();else if(r%4===2){moto();S.carT=t;}else if(r%4===3){S.drip=t;}else portazo();
+    if(S.lid>.9&&S.sl>.4){S.sl=Math.max(0,S.sl-.3);S.R=Math.min(1,S.R+.06);}S.nextN=t+rnd(14,22)*(S.calmo?1.6:1);}
+  if(S.drip&&t-S.drip<22&&t>S.nextDrip&&!S.durmio){S.nextDrip=t+1.9;gota();}
+  at('dr',S.drip&&t-S.drip>5,()=>think('Esa gota. Otra vez esa gota.'));
+  if(t>S.nextCar){S.carT=t;S.nextCar=t+rnd(16,30);}
+  const ce=t-S.carT;carLight.material.opacity=ce<3.5?.45*Math.sin(Math.PI*ce/3.5):0;carLight.position.x=lerp(1.6,-1.6,clamp(ce/3.5,0,1));
+  if(ac&&Math.floor(t)!==Math.floor(t-dt)&&S.lid>.5)noiseHit(au.clock,{f:4000,type:'highpass',v:.02,d:.03});
+  // ---- mirar el reloj: hacer cuentas ----
+  if(mirando(clockG.position,.985)&&S.lid<.3&&!S.levanto){S.ck=(S.ck||0)+dt;if(S.ck>.8){S.ck=-6;S.checks++;S.R=Math.min(1,S.R+.08);const left=ALARMA-S.min;
+    think(`Si me duermo ya, duermo ${Math.floor(left/60)} h ${Math.round(left%60)} min.`);}}else if(S.ck>0)S.ck=0;
+  if(S.ck<0)S.ck+=dt;
+  // celular encendido
+  if(S.cel&&t-S.cel>5){S.cel=0;phM.color.set(0x000000);}
+  phL.intensity=S.cel?1.4:0;luzEl.style.opacity=S.cel&&S.lid<.5?.9:0;
+  // ---- el guion ----
+  at('t1',t>3,()=>think('Mañana tengo la presentación.'));
+  at('t2',t>40&&!S.levanto,()=>think('Ya van veinte minutos. Dicen que si no te duermes, te levantas.'));
+  at('fin',(S.min>=ALARMA&&!S.durmio)||(S.durmio&&t-S.durmio>4),()=>{S.endT=t;S.final=S.durmio?'durmio':'no';});
+  if(S.durmio&&S.endT<0){U.negro(ss(S.durmio,S.durmio+3,t));}
+  if(S.endT>0){const e=t-S.endT;
+    at('al',e>.3,()=>{if(S.final==='durmio'){cartel.innerHTML='6:30';cartel.classList.add('on');}alarma();});
+    U.negro(S.final==='durmio'?1:ss(1,4,e));if(e>5.5)cartel.classList.remove('on');if(e>6.5&&!U.ended()){finalTxt();U.end(true);}}
+  // ---- cuerpo ----
+  if(ac){const bpm=lerp(58,92,S.R);if(t>(S.nb||0)){S.nb=t+60/bpm;if(S.R>.45&&S.lid>.5)A.beat(clamp((S.R-.4)*.8,0,.4),{f:52});}
+    A.tg(A.WLP.frequency,lerp(20000,2500,S.sl),.3);}
+  // ---- cámara acostado ----
+  const jerk=S.jerkT&&t-S.jerkT<.4?(1-(t-S.jerkT)/.4)*.06:0;
+  cam.position.copy(EYE).add(V(0,.004*Math.sin(t*.9)+jerk,0));{const q=headQ(look.yaw,look.pitch+jerk*Math.sin(t*50)),f=V(0,0,-1).applyQuaternion(q),uh=V(0,1,0).applyQuaternion(q);cam.up.copy(uh.lerp(V(0,1,0),.6*Math.min(1,Math.abs(look.yaw)/1.6)).normalize());cam.lookAt(cam.position.clone().add(f));}A.listener(cam);
+  fanG.rotation.y+=dt*.9;
+  if(HR.right){H.pose(HR.right,relajada(.4));H.move(HR.right,V(0,.003*Math.sin(t*.9),0));}
+  G.uSat.value=lerp(.85,.6,S.sl);G.uVig.value=.5+.3*S.sl;G.uGrain.value=.06;G.uTint.value.setRGB(.82,.88,1.08);G.uBright.value=1-.4*S.sl;G.uTunnel.value=.25*S.sl;
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+3)S.thought='';}else if(!S.thought)U.think('');
+  U.hint(t>1&&t<6?'mueve el ratón para girar la cabeza':t>6&&t<20&&S.closedT===0&&S.sl<.05?'mantén ESPACIO para cerrar los ojos':S.said.t2&&t<S.said.t2+12&&!S.levanto&&!S.durmio?'L para levantarte · o sigue intentando':'');
+  composer.render();}
+requestAnimationFrame(frame);
+function finalTxt(){const s=S.durmio?S.sleepMin:0;document.getElementById('tu').textContent=S.durmio?
+  `Dormiste ${Math.floor(s/60)} h ${Math.round(s%60)} min. ${S.calmo?'Te dormiste después de levantarte: dejaste de pelear con el sueño.':'Te costó horas.'} Miraste el reloj ${S.checks} ${S.checks===1?'vez':'veces'}.`:
+  `Sonó la alarma y no dormiste nada. Miraste el reloj ${S.checks} ${S.checks===1?'vez':'veces'}${S.cels?` y el celular ${S.cels}`:''}. Ahora tienes que ir a la presentación.`;}
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Acostarse';document.getElementById('load').textContent='';
+  if(DBG||XS){document.getElementById('intro').classList.add('gone');if(XS){setupAudio();window._S=S;window._sp=v=>spaceDown=v;window._lev=levantarse;}started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

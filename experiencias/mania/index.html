@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Nadie me para — Cambios bruscos de humor · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,800&family=Fira+Code:wght@300;500&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#0b0614;--mag:#ff2fb3;--cian:#22e6ff;--lima:#c6ff3d;--oro:#ffcf3a;--hueso:#f4efe6;--nar:#ff7a1a;--gris:#8a8f9c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--hueso);transition:opacity 1.4s;
+  background:conic-gradient(from 210deg at 80% 30%,rgba(255,47,179,.25),rgba(34,230,255,.18),rgba(198,255,61,.16),rgba(255,207,58,.2),rgba(255,47,179,.25)),var(--noche)}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:500 .78rem 'Fira Code',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1060px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.ideas{width:clamp(160px,22vw,300px);aspect-ratio:1;position:relative}
+.ideas span{position:absolute;font:800 clamp(.8rem,1.4vw,1.1rem) 'Bricolage Grotesque',sans-serif;white-space:nowrap;animation:salta 2.4s ease-in-out infinite}
+.ideas span:nth-child(1){left:0;top:8%;color:var(--mag)}.ideas span:nth-child(2){left:30%;top:30%;color:var(--cian);animation-delay:.3s}
+.ideas span:nth-child(3){left:5%;top:52%;color:var(--lima);animation-delay:.6s}.ideas span:nth-child(4){left:40%;top:72%;color:var(--oro);animation-delay:.9s}
+.ideas span:nth-child(5){left:12%;top:90%;color:#fff;animation-delay:1.2s}
+@keyframes salta{0%,100%{transform:translate(0,0) rotate(-3deg)}50%{transform:translate(10px,-8px) rotate(3deg)}}
+.k{font:500 .72rem 'Fira Code',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.8rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:.35em 0 .45em}
+h1 b{font-weight:800;background:linear-gradient(90deg,var(--mag),var(--oro),var(--lima),var(--cian));-webkit-background-clip:text;background-clip:text;color:transparent}
+p{font:300 .88rem/1.75 'Fira Code',monospace;max-width:60ch;color:#c4bccf}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#e2dcea}
+button{margin-top:1.6rem;font:800 1.1rem 'Bricolage Grotesque',sans-serif;background:var(--hueso);color:#0b0614;border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:300 .72rem 'Fira Code',monospace;color:#6d6880;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;top:6vh;transform:translateX(-50%);z-index:8;font:500 .76rem 'Fira Code',monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:7;font:200 clamp(1.3rem,2.6vw,2.2rem) 'Bricolage Grotesque',sans-serif;color:#fff;
+  text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.92}
+#ideas{position:fixed;inset:0;z-index:6;pointer-events:none;overflow:hidden}
+#ideas span{position:absolute;font:800 clamp(1rem,2vw,1.7rem) 'Bricolage Grotesque',sans-serif;white-space:nowrap;text-shadow:0 0 18px rgba(0,0,0,.6);opacity:0;animation:idea var(--d,3s) ease-out forwards}
+@keyframes idea{0%{opacity:0;transform:translate(0,10px) scale(.9)}12%{opacity:.95;transform:translate(0,0) scale(1)}75%{opacity:.85}100%{opacity:0;transform:translate(var(--dx,30px),var(--dy,-40px)) scale(1.08)}}
+#mira{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);z-index:6;opacity:.55;pointer-events:none}
+#mira.sobre{width:18px;height:18px;margin:-9px;background:transparent;border:2px solid var(--lima);opacity:1}
+#notis{position:fixed;right:2.5vw;top:3vh;z-index:8;display:flex;flex-direction:column;gap:8px;width:min(330px,80vw);pointer-events:none}
+.noti{background:rgba(20,18,28,.92);color:#eee;border-radius:16px;padding:10px 14px;font:400 13.5px/1.35 Figtree,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:baja .5s cubic-bezier(.2,.8,.2,1)}
+.noti b{display:block;font-weight:600;font-size:12.5px;opacity:.75;margin-bottom:2px}
+.noti.banco{border-left:4px solid var(--nar)}
+@keyframes baja{from{opacity:0;transform:translateY(-16px)}}
+/* el celular */
+#cel{position:fixed;left:50%;top:50%;z-index:11;width:min(340px,86vw);height:min(660px,88vh);transform:translate(-50%,-50%) scale(.9);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.8,.2,1);
+  background:#0d0d0f;border-radius:44px;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 0 0 2px #2a2a2e}
+#cel.on{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1)}
+#pant{width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fbfaf7;font-family:Figtree,sans-serif;color:#14121a;display:flex;flex-direction:column}
+#pant .barra{display:flex;justify-content:space-between;padding:14px 24px 8px;font-size:13px;font-weight:600}
+#pant header{padding:6px 18px 12px;border-bottom:1px solid #eee}
+#pant header b{font:800 1.3rem 'Bricolage Grotesque',sans-serif;letter-spacing:-.02em}
+#pant header small{display:block;font-size:12px;color:#6a6575}
+#saldo{font-weight:800;color:#14121a}
+#saldo.rojo{color:#d4241c}
+#items{flex:1;overflow:auto;padding:8px 12px;display:flex;flex-direction:column;gap:8px}
+.it{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;padding:8px;border-radius:12px;background:#f1eee8}
+.it i{width:52px;height:52px;border-radius:10px;display:block}
+.it b{display:block;font-size:13.5px;line-height:1.2}
+.it small{font-size:13px;font-weight:800;color:#14121a}
+.it button{margin:0;font:800 .78rem Figtree,sans-serif;padding:.55rem .7rem;border-radius:20px;background:#14121a;color:#fff}
+.it button[disabled]{background:#19a35b;opacity:1;cursor:default}
+#cerrar{margin:6px 12px 14px;padding:.75rem;border-radius:14px;background:#e9e5dd;color:#14121a;font:800 .85rem Figtree,sans-serif}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#cartel{position:fixed;inset:0;z-index:10;display:grid;place-items:center;font:200 clamp(1.8rem,4vw,3.4rem) 'Bricolage Grotesque',sans-serif;color:#d8d4cc;opacity:0;transition:opacity 1.2s;pointer-events:none}
+#cartel.on{opacity:1}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--hueso);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto;background:#101014}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:920px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+#end h2 b{font-weight:800;color:var(--nar)}
+#end p{margin-top:1.3rem;color:#a7a3ad}
+#end p.tu{font:800 1.25rem/1.4 'Bricolage Grotesque',sans-serif;color:#fff;max-width:none}
+#end p.ayuda{color:#e4dfd5;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;margin-right:.6rem;font:800 1rem 'Bricolage Grotesque',sans-serif;color:#0b0614;background:var(--hueso);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end a.otra{background:transparent;color:var(--hueso);box-shadow:inset 0 0 0 2px #4a4752}
+#end small{display:block;margin-top:1.6rem;font:500 .7rem 'Fira Code',monospace;letter-spacing:.3em;color:#5f636e}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.8;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f31">← Volver a Psyches AI</a><div class="box">
+  <div class="ideas" aria-hidden="true"><span>¡ya lo tengo!</span><span>todo está conectado</span><span>dormir es perder el tiempo</span><span>Tokio la próxima semana</span><span>nadie me para</span></div>
+  <div>
+    <div class="k">Síntoma · Cambios bruscos de humor</div>
+    <h1>Son las 4 de la mañana y tercera noche sin dormir.<br><b>Nunca estuviste mejor.</b></h1>
+    <p>Ratón para mirar · escribe con cualquier tecla · clic en el celular para abrirlo. Dura unos tres minutos. Mejor con audífonos: la música está fuerte.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con trastorno bipolar sobre sus episodios de manía. Cuentan que se sentían brillantes, que las ideas llegaban más rápido de lo que podían escribirlas, que los colores se veían más intensos, que gastaron lo que no tenían, y que después vino la caída.</p>
+    <button id="go" disabled>Cargando el cuarto…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="ideas"></div>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="mira"></div>
+<div id="notis"></div>
+<div id="cel"><div id="pant">
+  <div class="barra"><span id="celHora">4:07</span><span>23%</span></div>
+  <header><b>Compra ya</b><small>Tarjeta ···· 4471 · disponible <span id="saldo">S/ 3 860,00</span></small></header>
+  <div id="items"></div>
+  <button id="cerrar">Volver al plan</button>
+</div></div>
+<div id="negro"></div>
+<div id="cartel">Tres semanas después.</div>
+<section id="end"><div>
+  <h2>Cambios bruscos de humor<br><b>es un síntoma.</b></h2>
+  <p class="tu" id="tu"></p>
+  <p>Lo que viviste se llama manía y es la cara alta del trastorno bipolar. No es estar muy feliz. Es un cambio que dura días o semanas: casi no duermes y no te cansas, las ideas saltan de una a otra más rápido de lo que puedes decirlas, hablas sin parar, te sientes capaz de todo y haces cosas que de otra forma no harías, como gastar lo que no tienes, renunciar o arriesgarte. Desde adentro casi nunca se siente como un problema: por eso suelen ser la familia o los amigos quienes lo notan primero.</p>
+  <p>Después de la manía muchas veces llega la caída: una depresión profunda, con las deudas, los mensajes y la vergüenza de lo que pasó esas semanas. El trastorno bipolar afecta a 1 o 2 de cada 100 personas y suele empezar entre los 15 y los 25 años. Tiene tratamiento: estabilizadores del ánimo como el litio, terapia, horarios regulares de sueño y un plan con la familia para reconocer las primeras señales. La más clara suele ser dormir mucho menos y no sentir sueño.</p>
+  <p class="ayuda">Si alguien cercano lleva noches sin dormir y no parece él mismo, no esperes a que pase solo. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/f31">Ver la ficha del trastorno bipolar →</a><a class="otra" href="/experiencias/gris/">Vivir la caída: «Todo se ve gris»</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Música: generada en el navegador. Muebles y texturas: Poly Haven (CC0). Referencias: Grande I. et al., «Bipolar disorder», The Lancet (2016); Merikangas K. R. et al., «Prevalence and correlates of bipolar spectrum disorder in the World Mental Health Survey Initiative», Archives of General Psychiatry (2011).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,agarre,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t'),XS=+(Q.get('x')||0);
+const MODELS={"classic_laptop":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/classic_laptop/classic_laptop_1k.gltf","inc":{"textures/classic_laptop_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/classic_laptop/classic_laptop_nor_gl_1k.jpg","textures/classic_laptop_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/classic_laptop/classic_laptop_diff_1k.jpg","textures/classic_laptop_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/classic_laptop/classic_laptop_arm_1k.jpg","classic_laptop.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/classic_laptop/classic_laptop.bin"}},"desk_lamp_arm_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf","inc":{"textures/desk_lamp_arm_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_nor_gl_1k.jpg","textures/desk_lamp_arm_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_arm_1k.jpg","textures/desk_lamp_arm_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/desk_lamp_arm_01/desk_lamp_arm_01_diff_1k.jpg","desk_lamp_arm_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/desk_lamp_arm_01/desk_lamp_arm_01.bin"}},"WoodenTable_03":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_03/WoodenTable_03_1k.gltf","inc":{"textures/WoodenTable_03_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_diff_1k.jpg","WoodenTable_03.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/WoodenTable_03/WoodenTable_03.bin","textures/WoodenTable_03_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_nor_gl_1k.jpg","textures/WoodenTable_03_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_03/WoodenTable_03_arm_1k.jpg"}},"boombox":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/boombox/boombox_1k.gltf","inc":{"textures/boombox_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boombox/boombox_nor_gl_1k.jpg","textures/boombox_speakers_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boombox/boombox_speakers_arm_1k.jpg","textures/boombox_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boombox/boombox_diff_1k.jpg","boombox.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/boombox/boombox.bin","textures/boombox_speakers_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boombox/boombox_speakers_diff_1k.jpg","textures/boombox_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/boombox/boombox_arm_1k.jpg"}},"cardboard_box_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cardboard_box_01/cardboard_box_01_1k.gltf","inc":{"textures/cardboard_box_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_arm_1k.jpg","cardboard_box_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/cardboard_box_01/cardboard_box_01.bin","textures/cardboard_box_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_diff_1k.jpg","textures/cardboard_box_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/cardboard_box_01/cardboard_box_01_nor_gl_1k.jpg"}},"office_notepads":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/office_notepads/office_notepads_1k.gltf","inc":{"textures/office_notepads_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_nor_gl_1k.jpg","textures/office_notepads_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_diff_1k.jpg","textures/office_notepads_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/office_notepads/office_notepads_arm_1k.jpg","office_notepads.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/office_notepads/office_notepads.bin"}},"throw_pillows_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/throw_pillows_01/throw_pillows_01_1k.gltf","inc":{"textures/throw_pillows_01_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_rough_1k.jpg","textures/throw_pillows_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_diff_1k.jpg","throw_pillows_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/throw_pillows_01/throw_pillows_01.bin","textures/throw_pillows_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_nor_gl_1k.jpg"}},"potted_plant_04":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_04/potted_plant_04_1k.gltf","inc":{"potted_plant_04.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_04/potted_plant_04.bin","textures/potted_plant_04_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_nor_gl_1k.jpg","textures/potted_plant_04_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_arm_1k.jpg","textures/potted_plant_04_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_04/potted_plant_04_diff_1k.jpg"}},"GreenChair_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/GreenChair_01/GreenChair_01_1k.gltf","inc":{"textures/GreenChair_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_arm_1k.jpg","textures/GreenChair_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_nor_gl_1k.jpg","textures/GreenChair_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/GreenChair_01/GreenChair_01_diff_1k.jpg","GreenChair_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/GreenChair_01/GreenChair_01.bin"}}};
+const VOZ={"m_ami":[0.0,6.493],"m_her1":[6.893,3.392],"m_her2":[10.686,3.181],"m_her3":[14.266,2.491],"m_mama":[17.157,5.939],"m_yo1":[23.496,7.611],"m_yo2":[31.508,4.982],"m_yo3":[36.889,3.565],"m_yo4":[40.854,5.109]};
+
+const {renderer,scene,cam,composer,bloom,G,cv}=motor({exposure:1.2,fov:64,bg:0x05040a,bloom:[.75,.5,.86]});
+const {manager,pbr,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* =========================================================
+   EL CUARTO (x -2..2, z -2..2.2, alto 2.45)
+   ========================================================= */
+const RX0=-2,RX1=2,RZ0=-2,RZ1=2.2,RH=2.45,W=RX1-RX0,D=RZ1-RZ0,ZC=(RZ0+RZ1)/2;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xd9d4cc,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('oak_wood_planks',2),roughness:.55});
+const ceilM=new THREE.MeshStandardMaterial({color:0xe6e1d8,roughness:1});
+function plane(w,h,mat,pos,rot,p=scene){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;p.add(m);return m;}
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function rbox(w,h,d,r,mat,x,y,z,p=scene){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+plane(W,D,floorM,V(0,0,ZC),[-Math.PI/2,0,0]);plane(W,D,ceilM,V(0,RH,ZC),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ0),[0,0,0]);plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);
+// pared izquierda con ventana (z -.9..0.5, y .9..2.1)
+const WZ0=-.9,WZ1=.5,WY0=.9,WY1=2.1;
+plane(WZ0-RZ0,RH,wallM,V(RX0,RH/2,(RZ0+WZ0)/2),[0,Math.PI/2,0]);plane(RZ1-WZ1,RH,wallM,V(RX0,RH/2,(WZ1+RZ1)/2),[0,Math.PI/2,0]);
+plane(WZ1-WZ0,WY0,wallM,V(RX0,WY0/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);plane(WZ1-WZ0,RH-WY1,wallM,V(RX0,(RH+WY1)/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);
+const frameM=new THREE.MeshStandardMaterial({color:0x8a8f96,roughness:.4,metalness:.7});
+box(.08,.05,WZ1-WZ0+.08,frameM,RX0,WY0,(WZ0+WZ1)/2);box(.08,.05,WZ1-WZ0+.08,frameM,RX0,WY1,(WZ0+WZ1)/2);box(.08,WY1-WY0,.04,frameM,RX0,(WY0+WY1)/2,(WZ0+WZ1)/2);
+const fach=lienzo(512,512);function drawFach(dia){const g=fach.g;g.fillStyle=dia?'#9a9ea4':'#0a0912';g.fillRect(0,0,512,512);for(let j=0;j<9;j++)for(let i=0;i<7;i++){const on=!dia&&Math.random()<.15;g.fillStyle=dia?'#6d7177':on?'#ffcf8a':'#05040a';g.fillRect(i*73+14,j*56+12,44,30);}fach.t.needsUpdate=true;}
+drawFach(false);
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:fach.t,color:0x9a9a9a}));outside.position.set(-12,1,-.2);outside.rotation.y=Math.PI/2;scene.add(outside);
+// cortina (abierta en la manía, cerrada después)
+const curtM=new THREE.MeshStandardMaterial({...pbr('cotton_jersey',2),color:0x3b3f6b,roughness:1,side:THREE.DoubleSide});
+const curtG=new THREE.PlaneGeometry(.5,2.2,30,1);{const p=curtG.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.03*Math.sin(p.getX(i)*40));curtG.computeVertexNormals();}
+const curt=new THREE.Mesh(curtG,curtM);curt.position.set(RX0+.1,1.25,WZ1+.15);curt.rotation.y=Math.PI/2;scene.add(curt);
+const curt2=new THREE.Mesh(new THREE.PlaneGeometry(WZ1-WZ0+.3,2.2,40,1),curtM);{const p=curt2.geometry.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.03*Math.sin(p.getX(i)*40));curt2.geometry.computeVertexNormals();}
+curt2.position.set(RX0+.1,1.25,(WZ0+WZ1)/2);curt2.rotation.y=Math.PI/2;curt2.visible=false;scene.add(curt2);
+// pared derecha con la puerta (z .3..1.15)
+const DZ0=.3,DZ1=1.15,DH=2.05,DZ=(DZ0+DZ1)/2;
+plane(DZ0-RZ0,RH,wallM,V(RX1,RH/2,(RZ0+DZ0)/2),[0,-Math.PI/2,0]);plane(RZ1-DZ1,RH,wallM,V(RX1,RH/2,(DZ1+RZ1)/2),[0,-Math.PI/2,0]);plane(DZ1-DZ0,RH-DH,wallM,V(RX1,(RH+DH)/2,DZ),[0,-Math.PI/2,0]);
+const doorM=new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0xe8e1d3,roughness:.6});
+const hinge=new THREE.Group();hinge.position.set(RX1,0,DZ0);scene.add(hinge);box(.04,DH-.01,DZ1-DZ0-.01,doorM,0,DH/2,(DZ1-DZ0)/2,hinge);
+const hallGlow=new THREE.Mesh(new THREE.PlaneGeometry(DZ1-DZ0,DH),new THREE.MeshBasicMaterial({color:new THREE.Color(0xffe2b0).multiplyScalar(1.6)}));hallGlow.position.set(RX1+.3,DH/2,DZ);hallGlow.rotation.y=-Math.PI/2;scene.add(hallGlow);
+const hallL=new THREE.SpotLight(0xffd9a0,0,6,.9,.6,1.5);hallL.position.set(RX1+.4,1.9,DZ);hallL.target.position.set(0,0,DZ);scene.add(hallL,hallL.target);
+
+/* ---------- el escritorio ---------- */
+const tableTop=.75;const tbM=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),roughness:.45});
+box(1.5,.035,.72,tbM,0,tableTop-.0175,RZ0+.38);for(const x of[-.7,.7])box(.04,tableTop-.035,.66,tbM,x,(tableTop-.035)/2,RZ0+.38);
+// laptop: base + tapa con pantalla de lienzo
+const lapM=new THREE.MeshStandardMaterial({color:0xb9bcc2,roughness:.3,metalness:.8});
+const LAP=V(0,tableTop,-1.42);
+rbox(.34,.016,.235,.006,lapM,LAP.x,LAP.y+.008,LAP.z);
+const kb=lienzo(512,256);{const g=kb.g;g.fillStyle='#2a2b2f';g.fillRect(0,0,512,256);g.fillStyle='#16171a';for(let r=0;r<5;r++)for(let c=0;c<14;c++)g.fillRect(14+c*35,18+r*36,30,30);g.fillRect(120,198,270,30);kb.t.needsUpdate=true;}
+const kbM=new THREE.Mesh(new THREE.PlaneGeometry(.29,.11),new THREE.MeshStandardMaterial({map:kb.t,roughness:.6}));kbM.rotation.x=-Math.PI/2;kbM.position.set(LAP.x,LAP.y+.0165,LAP.z-.035);scene.add(kbM);
+const lid=new THREE.Group();lid.position.set(LAP.x,LAP.y+.016,LAP.z-.115);scene.add(lid);
+rbox(.34,.225,.01,.006,lapM,0,.1125,-.005,lid);
+const scr=lienzo(1024,660);const scrM=new THREE.MeshBasicMaterial({map:scr.t,toneMapped:false,color:0xb0b0b0});
+const scrP=new THREE.Mesh(new THREE.PlaneGeometry(.31,.2),scrM);scrP.position.set(0,.115,.001);lid.add(scrP);lid.rotation.x=-.32;
+const scrL=new THREE.RectAreaLight(0xdfe8ff,3,.31,.2);scrL.position.set(0,.115,.01);lid.add(scrL);scrL.rotation.y=0;
+// celular en la mesa (brilla cuando llega algo)
+const phoneG=new THREE.Group();phoneG.position.set(.42,tableTop+.005,-1.36);phoneG.rotation.y=-.35;scene.add(phoneG);
+rbox(.075,.008,.155,.01,new THREE.MeshStandardMaterial({color:0x111,roughness:.3,metalness:.5}),0,0,0,phoneG);
+const phScr=new THREE.Mesh(new THREE.PlaneGeometry(.068,.145),new THREE.MeshBasicMaterial({color:0x111318}));phScr.rotation.x=-Math.PI/2;phScr.position.y=.0045;phoneG.add(phScr);
+// taza y latas de energizante
+const canM=new THREE.MeshStandardMaterial({color:0x167a45,roughness:.5,metalness:.35});
+for(const [x,z,ry] of[[-.5,-1.55,0],[-.42,-1.3,.4],[.62,-1.65,0]]){const c=new THREE.Mesh(new THREE.CylinderGeometry(.033,.033,.12,20),canM);c.position.set(x,tableTop+.06,z);c.castShadow=true;scene.add(c);}
+{const c=new THREE.Mesh(new THREE.CylinderGeometry(.033,.033,.12,20),canM);c.position.set(.25,tableTop+.033,-1.15);c.rotation.z=Math.PI/2;c.rotation.y=.7;scene.add(c);}
+// el reloj digital
+const dclk=lienzo(256,96);function drawClk(txt,dim){const g=dclk.g;g.fillStyle='#050505';g.fillRect(0,0,256,96);g.font='700 64px "Fira Code", monospace';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#ff2f2f';g.shadowBlur=dim?2:12;g.fillStyle=dim?'#7a1d1d':'#ff4242';g.fillText(txt,128,52);g.shadowBlur=0;dclk.t.needsUpdate=true;}
+drawClk('4:07');
+box(.16,.065,.06,new THREE.MeshStandardMaterial({color:0x151515,roughness:.4}),-.62,tableTop+.0325,-1.72).rotation.y=.35;
+const clkP=new THREE.Mesh(new THREE.PlaneGeometry(.14,.05),new THREE.MeshBasicMaterial({map:dclk.t,toneMapped:false}));clkP.position.set(-.62+.031*Math.sin(.35),tableTop+.033,-1.72+.031*Math.cos(.35));clkP.rotation.y=.35;scene.add(clkP);
+
+/* ---------- la pared de las ideas: notas que se multiplican ---------- */
+const NOTAS=['SOMNIA','app para\nlos que no\nduermen','¡MILLONES!','Tokio\n→ oficina','libro:\n«todo está\nconectado»','banda\n(yo canto)','renunciar\nlunes','11:11\n= señal','aprender\njaponés\n(1 semana)','invertir\nTODO','llamar\na Elon','dominio\n.app YA','maratón\nmañana','pintar\nel cuarto\ndorado','dormir =\nperder\nel tiempo','la música\nme habla','todo\nencaja','yo lo vi\nprimero','presidente\n(?)','24/7','x100','¡¡YA!!','plan B:\nno hay\nplan B','¿?¿?','ser\nleyenda'];
+const NCOL=['#ffe14d','#ff7ad1','#6ff0ff','#c6ff3d','#ffb04d'];
+const notas=[];
+NOTAS.forEach((txt,i)=>{const c=lienzo(160,160);const g=c.g;g.fillStyle=NCOL[i%5];g.fillRect(0,0,160,160);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,0,160,26);
+  g.fillStyle='#1a1530';g.textAlign='center';const ls=txt.split('\n');g.font=`800 ${ls.length>2?26:30}px "Bricolage Grotesque", sans-serif`;ls.forEach((l,k)=>g.fillText(l,80,80+(k-(ls.length-1)/2)*30));c.t.needsUpdate=true;
+  const m=new THREE.Mesh(new THREE.PlaneGeometry(.13,.13),new THREE.MeshStandardMaterial({map:c.t,roughness:.9,side:THREE.DoubleSide}));
+  const col=i%9,row=Math.floor(i/9);m.position.set(-1.05+col*.26+rnd(-.05,.05),1.95-row*.3+rnd(-.06,.06),RZ0+.006+i*.0004);m.rotation.z=rnd(-.18,.18);m.visible=false;scene.add(m);notas.push({m,base:m.position.clone(),rz:m.rotation.z});});
+// hilos rojos entre algunas notas (todo está conectado)
+const hilos=new THREE.LineSegments(new THREE.BufferGeometry(),new THREE.LineBasicMaterial({color:0xff2f2f}));scene.add(hilos);
+
+/* ---------- la cama (deshecha) ---------- */
+{const frm=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),color:0x6b5040,roughness:.6});box(1.0,.28,2.0,frm,-1.45,.14,1.18);
+  const matt=new THREE.MeshStandardMaterial({color:0x8d93a6,roughness:.9});rbox(.96,.2,1.96,.06,matt,-1.45,.38,1.18);
+  const sh=new THREE.MeshStandardMaterial({...pbr('cotton_jersey',3),color:0x4a5a8a,roughness:1,side:THREE.DoubleSide});
+  const g=new THREE.PlaneGeometry(1.1,1.4,30,30);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.05*Math.sin(x*9+y*5)+.04*Math.cos(y*11)+(Math.abs(x)>.48?-.12:0));}g.computeVertexNormals();
+  const blk=new THREE.Mesh(g,sh);blk.rotation.x=-Math.PI/2;blk.position.set(-1.42,.5,.85);blk.castShadow=blk.receiveShadow=true;scene.add(blk);
+  rbox(.55,.12,.32,.05,new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.95}),-1.45,.54,1.98);}
+/* ---------- tira LED, lámpara, parlante ---------- */
+const ledM=new THREE.MeshBasicMaterial({color:0xff2fb3});
+for(const [w,d,x,z] of[[W,.02,0,RZ0+.02],[W,.02,0,RZ1-.02],[.02,D,RX0+.02,ZC],[.02,D,RX1-.02,ZC]])box(w,.015,d,ledM,x,RH-.04,z);
+const ledL=[V(-1.5,2.3,-1.6),V(1.5,2.3,-1.6),V(-1.5,2.3,1.6),V(1.5,2.3,1.6)].map(p=>{const l=new THREE.PointLight(0xff2fb3,3,4.5,1.6);l.position.copy(p);scene.add(l);return l;});
+const deskL=new THREE.SpotLight(0xfff1dc,3,3,.8,.6,1.6);deskL.position.set(-.55,1.25,-1.6);deskL.target.position.set(-.05,tableTop,-1.3);deskL.castShadow=true;deskL.shadow.mapSize.set(1024,1024);deskL.shadow.bias=-.0004;scene.add(deskL,deskL.target);
+const amb=new THREE.HemisphereLight(0x3b2a5a,0x120a14,.35);scene.add(amb);
+const dayL=new THREE.RectAreaLight(0xc9d2dc,0,WZ1-WZ0,WY1-WY0);dayL.position.set(RX0+.03,(WY0+WY1)/2,(WZ0+WZ1)/2);dayL.lookAt(0,1,(WZ0+WZ1)/2);scene.add(dayL);
+// cajas de lo que compraste (aparecen después)
+const cajas=[];
+
+/* ---------- celular: la tienda ---------- */
+const TIENDA=[['Dron 4K con cámara y GPS',2349,'#2b2f3a'],['Curso «Millonario en 30 días»',1890,'#ffcf3a'],['Pasaje Lima–Tokio, ida',6420,'#ff2fb3'],
+  ['Guitarra eléctrica + amplificador',3150,'#c6ff3d'],['Dominio somnia.app + servidores (1 año)',980,'#22e6ff'],['Proyector láser 4K',4200,'#ff7a1a'],['20 polos «SOMNIA» para el equipo',1100,'#7d5cff']];
+const SAL0=3860;
+const celEl=document.getElementById('cel'),itemsEl=document.getElementById('items'),saldoEl=document.getElementById('saldo'),notis=document.getElementById('notis'),ideasEl=document.getElementById('ideas'),mira=document.getElementById('mira');
+const soles=n=>(n<0?'−':'')+'S/ '+Math.abs(n).toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2}).replace(/,/g,' ').replace('.',',');
+function pintaTienda(){itemsEl.innerHTML='';TIENDA.forEach(([n,p,c],i)=>{const d=document.createElement('div');d.className='it';d.innerHTML=`<i style="background:linear-gradient(135deg,${c},#14121a)"></i><div><b>${n}</b><small>${soles(p)}</small></div><button ${S.comprado[i]?'disabled':''}>${S.comprado[i]?'Comprado':'Comprar'}</button>`;
+  d.querySelector('button').onclick=()=>comprar(i);itemsEl.appendChild(d);});saldoEl.textContent=soles(S.saldo);saldoEl.classList.toggle('rojo',S.saldo<0);}
+function abrirCel(){if(S.crash)return;S.cel=true;celEl.classList.add('on');document.exitPointerLock?.();pintaTienda();}
+function cerrarCel(){S.cel=false;celEl.classList.remove('on');}
+document.getElementById('cerrar').onclick=()=>{cerrarCel();cv.requestPointerLock?.();};
+function comprar(i){if(S.comprado[i]||S.crash)return;S.comprado[i]=true;S._lastBuy=clock;S.compras++;S.gasto+=TIENDA[i][1];S.saldo-=TIENDA[i][1];S.M=Math.min(1,S.M+.06);kaching();pintaTienda();
+  setTimeout(()=>noti('BCP · Alerta','Consumo aprobado '+soles(TIENDA[i][1])+(S.saldo<0?' · sobregiro '+soles(S.saldo):''),true),900);
+  burst(['¡Es una inversión!','Lo recupero x100','Me lo merezco','¡Uno más!','Mañana lo vendo al doble'][Math.min(S.compras-1,4)],1);}
+function noti(quien,txt,banco){const d=document.createElement('div');d.className='noti'+(banco?' banco':'');d.innerHTML=`<b>${quien}</b>${txt}`;notis.prepend(d);while(notis.children.length>3)notis.lastChild.remove();ding();S.phGlow=clock;}
+
+/* ---------- las ideas que vuelan ---------- */
+const IDEAS=['¡Esto va a cambiar el mundo!','Todo está conectado','¿Y si armo una banda?','Los números cuadran perfecto','Soy más rápido que todos','Dormir es perder el tiempo','¡Comprar el dominio YA!',
+  'Escribir un libro esta semana','11:11. Es una señal.','Correr una maratón mañana','Renunciar el lunes','Invertir todo','Oficina en Tokio','Ya entendí todo','Tengo que contárselo a todos',
+  '¡Brillante!','4 apps, 3 libros, 1 empresa','No tengo hambre','La música me habla','Somos millones','Nadie me para','¿Por qué nadie lo vio antes?','Mamá no entiende','Los colores, mira los colores','Llamar a Diego, a Ana, a todos',
+  'Pintar el cuarto de dorado','Ritmo, ritmo, ritmo','Mañana duermo. O no.','¡Otra idea!','Hablar con el presidente'];
+const ICOL=['#ff2fb3','#22e6ff','#c6ff3d','#ffcf3a','#ffffff','#ff7a1a'];
+function burst(txt,big){const s=document.createElement('span');s.textContent=txt;s.style.left=rnd(6,72)+'vw';s.style.top=rnd(10,80)+'vh';s.style.color=ICOL[Math.floor(Math.random()*ICOL.length)];
+  const d=lerp(3.4,1.9,S.M);s.style.setProperty('--d',d+'s');s.style.setProperty('--dx',rnd(-80,80)+'px');s.style.setProperty('--dy',rnd(-80,-20)+'px');if(big)s.style.fontSize='clamp(1.4rem,3vw,2.6rem)';
+  s.style.transform=`rotate(${rnd(-6,6)}deg)`;ideasEl.appendChild(s);setTimeout(()=>s.remove(),d*1000+100);}
+
+/* ---------- la pantalla: el plan ---------- */
+const PLAN=['SOMNIA','—','La red social de los que no duermen.','Millones de personas despiertas a las 4 a. m.','¿Por qué nadie lo vio antes?','Fase 1: Lima. Fase 2: el mundo.','Inversión: lo que haga falta.',
+  'OTRA IDEA','Libro: «Todo está conectado».','Capítulo 1: los números.','Capítulo 2: las señales.','11 11 11 11 11','BANDA','Nombre: SOMNIA también.','Yo canto. Diego batería.',
+  'Gira por Japón.','TOKIO','Oficina en Shibuya.','Aprender japonés: 1 semana.','RENUNCIAR','Lunes 9 a. m. Sin miedo.','EL COLOR','Los colores están más fuertes. Lo veo todo.','DINERO','Préstamo + tarjeta + vender la moto = capital semilla','x100 x100 x100','yaaaa','todo encaja todo encaja todo encaja'];
+function drawScr(){const g=scr.g,Wd=1024,Hd=660;g.fillStyle='#fbfaf7';g.fillRect(0,0,Wd,Hd);g.fillStyle='#ececf2';g.fillRect(0,0,Wd,44);
+  g.fillStyle='#ff5f57';g.beginPath();g.arc(26,22,8,0,7);g.fill();g.fillStyle='#febc2e';g.beginPath();g.arc(52,22,8,0,7);g.fill();g.fillStyle='#28c840';g.beginPath();g.arc(78,22,8,0,7);g.fill();
+  g.fillStyle='#6a6575';g.font='500 20px "Fira Code", monospace';g.fillText('PLAN_DEFINITIVO_v14_FINAL_FINAL.doc   ·   '+S.hhmm,110,29);
+  // el texto escrito: se llena, desborda y salta de tema
+  const txt=S.doc;let y=86,x=40;const lines=[];let cur='';
+  for(const w of txt.split(' ')){const big=w===w.toUpperCase()&&w.length>3&&/[A-ZÁÉÍÓÚ]/.test(w);const t=cur?cur+' '+w:w;if(t.length>36||(big&&cur)){lines.push(cur);cur=w;}else cur=t;}
+  if(cur)lines.push(cur);
+  const vis=lines.slice(-10);
+  vis.forEach((l,i)=>{const big=l===l.toUpperCase()&&/[A-ZÁÉÍÓÚ]{4}/.test(l);g.font=big?'800 52px "Bricolage Grotesque", sans-serif':'500 40px Figtree, sans-serif';g.fillStyle=big?['#d6168e','#0a8fb0','#5a8a00','#c27a00'][i%4]:'#1a1726';g.fillText(l,x,y);y+=big?60:50;});
+  if(Math.floor(clock*2)%2===0){g.fillStyle='#2f6bff';g.fillRect(x+g.measureText(vis.at(-1)||'').width+4,y-66,3,32);}
+  scr.t.needsUpdate=true;}
+
+/* ---------- manos sobre el teclado ---------- */
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('jogging_melange',3),color:0x23232a,roughness:1});
+const H=manos(scene,HANDS,sleeveM);const HR={};
+function setupHands(){HR.left=H.setup('left',V(-.1,tableTop+.03,-1.2),V(.12,-.35,-1),V(-.05,1,.3),V(-.3,tableTop-.08,-.82),{sleeve:.042});
+  HR.right=H.setup('right',V(.1,tableTop+.03,-1.2),V(-.12,-.35,-1),V(.05,1,.3),V(.3,tableTop-.08,-.82),{sleeve:.042});}
+function placeProps(){
+  const dl=prep('desk_lamp_arm_01',.5,{by:'y'});if(dl){dl.position.set(-.6,tableTop,-1.75);dl.rotation.y=.5;scene.add(dl);}
+  const bb=prep('boombox',.5);if(bb){bb.position.set(1.45,.0,-1.65);bb.rotation.y=-.4;scene.add(bb);}
+  const ch=prep('GreenChair_01',.6);if(ch){ch.position.set(1.5,0,1.75);ch.rotation.y=-2.4;scene.add(ch);}
+  const pl=prep('potted_plant_04',.4);if(pl){pl.position.set(-1.7,0,-1.7);scene.add(pl);}
+  const tp=prep('throw_pillows_01',.5);if(tp){tp.position.set(-1.6,.48,1.6);scene.add(tp);}
+  const np=prep('office_notepads',.18);if(np){np.position.set(-.3,tableTop,-1.65);np.rotation.y=.3;scene.add(np);}
+  {const c=prep('cardboard_box_01',.38);if(c)for(let i=0;i<5;i++){const g=c.clone(true);g.scale.multiplyScalar((.38+i*.05)/.38);g.position.set(1.55-(i%2)*.4,i>2?.4:0,-.2+(i%3)*.3-.3);g.rotation.y=rnd(-.4,.4);g.visible=false;scene.add(g);cajas.push(g);}}
+  setupHands();}
+
+/* ---------- controles ---------- */
+const look=mirar(cv,{yaw:[-1.6,1.6],pitch:[-.85,.7]});
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended()){restart();return;}if(S.cel||S.crash||U.ended())return;
+  if(e.key.length===1||e.key==='Enter'||e.key==='Backspace'){e.preventDefault();teclea();}});
+cv.addEventListener('mousedown',()=>{if(!started||S.crash)return;if(document.pointerLockElement!==cv){cv.requestPointerLock?.();return;}if(apuntaCel())abrirCel();});
+function apuntaCel(){const o=cam.getWorldPosition(V(0,0,0)),f=V(0,0,-1).applyQuaternion(cam.quaternion),to=phoneG.position.clone().sub(o);const al=to.dot(f);return al>0&&to.sub(f.multiplyScalar(al)).length()<.12;}
+let wpm=0;
+function teclea(){S.keys++;S.lastKey=clock;S.M=Math.min(1,S.M+.004);
+  // cada tecla escribe mucho más de lo que tecleas
+  const n=Math.round(lerp(2,6,S.M));for(let i=0;i<n;i++){const w=S.words[S.wi%S.words.length];S.doc+=(S.doc?' ':'')+w;S.wi++;}
+  if(S.doc.length>2400)S.doc=S.doc.slice(-1600);S.typT=clock;keyClick();
+  if(S.keys%9===0)burst(IDEAS[Math.floor(Math.random()*IDEAS.length)]);
+  const nv=Math.min(notas.length,Math.floor(S.keys/4)+Math.floor(clock/9));notas.forEach((n,i)=>n.m.visible=i<nv);}
+
+/* ---------- sonido: la música (generada) y lo demás ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.22;
+  au.box=A.at(V(1.45,.4,-1.65),{ref:1.6});au.mus=ac.createGain();au.mus.gain.value=.9;au.musLP=ac.createBiquadFilter();au.musLP.frequency.value=16000;au.mus.connect(au.musLP).connect(au.box).connect(A.W);
+  au.door=A.at(V(RX1+.3,1.5,DZ),{ref:1.2});au.door.connect(A.W);
+  au.city=A.at(V(-5,1.5,0),{ref:2});au.city.connect(A.W);au.cityL=A.loop(A.brown(6),{f:300,gain:.05,out:au.city});
+  au.spk=ac.createGain();au.spk.gain.value=1.3;{const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=350;const lp=ac.createBiquadFilter();lp.frequency.value=4800;au.spk.connect(hp).connect(lp).connect(A.M);}
+  au.me=ac.createGain();au.me.gain.value=1;{const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=120;au.me.connect(hp).connect(A.M);const r=ac.createGain();r.gain.value=.2;hp.connect(r).connect(A.rev);}
+  au.fr=A.at(V(-1,1,2.5),{ref:1});au.fr.connect(A.W);
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));S.nextStep=ac.currentTime+.1;S.step=0;}
+const BASS=[45,45,57,45,43,43,55,43,48,48,60,48,50,50,62,52];const ARP=[69,72,76,79,81,79,76,72];
+const mtof=m=>440*Math.pow(2,(m-69)/12);
+function nota16(t,i,bpm){const ac=A.ac,o=au.mus,s16=60/bpm/4;
+  if(i%4===0){const k=ac.createOscillator(),g=ac.createGain();k.frequency.setValueAtTime(140,t);k.frequency.exponentialRampToValueAtTime(42,t+.11);g.gain.setValueAtTime(.55,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);k.connect(g).connect(o);k.start(t);k.stop(t+.25);}
+  if(i%4===2||(S.M>.7&&i%2===1)){const s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=7000;const g=ac.createGain();g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);s.connect(f).connect(g).connect(o);s.start(t,Math.random());s.stop(t+.06);}
+  if(i%8===4){const s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=1800;const g=ac.createGain();g.gain.setValueAtTime(.22,t);g.gain.exponentialRampToValueAtTime(.001,t+.16);s.connect(f).connect(g).connect(o);s.start(t,Math.random());s.stop(t+.18);}
+  {const b=ac.createOscillator(),g=ac.createGain(),f=ac.createBiquadFilter();b.type='sawtooth';b.frequency.value=mtof(BASS[(i>>1)%16]-12);f.frequency.value=380+500*S.M;g.gain.setValueAtTime(.0,t);g.gain.linearRampToValueAtTime(.16,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+s16*1.8);b.connect(f).connect(g).connect(o);b.start(t);b.stop(t+s16*2);}
+  if(S.M>.35){const a=ac.createOscillator(),g=ac.createGain();a.type='square';a.frequency.value=mtof(ARP[i%8]+(Math.floor(i/32)%2?2:0));g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.035*S.M,t+.005);g.gain.exponentialRampToValueAtTime(.001,t+s16*.9);const f=ac.createBiquadFilter();f.frequency.value=2500+3000*S.M;a.connect(f).connect(g).connect(o);a.start(t);a.stop(t+s16);}}
+function keyClick(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=rnd(2200,3200);f.Q.value=2;const g=ac.createGain();g.gain.setValueAtTime(.07,t);g.gain.exponentialRampToValueAtTime(.001,t+.025);s.connect(f).connect(g).connect(A.W);s.start(t,Math.random()*2);s.stop(t+.03);}
+function ding(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const [f,d] of[[988,0],[1319,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.05,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.25);o.connect(g).connect(A.M);o.start(t+d);o.stop(t+d+.3);}}
+function kaching(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const [f,d] of[[1568,0],[2093,.07],[2637,.14]]){const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.07,t+d+.005);g.gain.exponentialRampToValueAtTime(.001,t+d+.4);o.connect(g).connect(A.M);o.start(t+d);o.stop(t+d+.45);}}
+function knock(){if(!A.ac)return;const ac=A.ac;for(let i=0;i<3;i++){const t=ac.currentTime+i*.24,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(70,t+.06);g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.12);o.connect(g).connect(au.door);o.start(t);o.stop(t+.15);}}
+function scratch(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.Q.value=4;f.frequency.setValueAtTime(3000,t);f.frequency.exponentialRampToValueAtTime(200,t+.4);const g=ac.createGain();g.gain.setValueAtTime(.4,t);g.gain.exponentialRampToValueAtTime(.001,t+.45);s.connect(f).connect(g).connect(A.M);s.start(t);s.stop(t+.5);}
+
+/* ---------- estado ---------- */
+let started=false,ready=false,t0=0,clock=0;const S={};
+const T_CRASH=150;
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{M:.5,keys:0,doc:'',words:PLAN.join(' ').split(' '),wi:0,lastKey:-9,typT:-9,cel:false,comprado:{},compras:0,gasto:0,saldo:SAL0,said:{},thought:'',thoughtT:-99,endT:-1,
+    crash:0,nextIdea:3,hhmm:'4:07',min:4*60+7,nextMin:0,phGlow:-9,door:0,doorT:0,step:0,nextStep:A.ac?A.ac.currentTime+.1:0,lastBurst:0});
+  notis.innerHTML='';ideasEl.innerHTML='';cerrarCel();notas.forEach(n=>{n.m.visible=false;n.m.position.copy(n.base);n.m.rotation.z=n.rz;n.m.material.color.set(0xffffff);});cajas.forEach(c=>c.visible=false);
+  lid.rotation.x=-.32;curt.visible=true;curt2.visible=false;drawFach(false);dayL.intensity=0;deskL.intensity=6;ledM.color.set(0xff2fb3);ledL.forEach(l=>l.visible=true);scrP.visible=true;scrL.visible=true;
+  hallGlow.visible=true;look.yaw=0;look.pitch=-.28;U.end(false);U.negro(0);U.think('');document.getElementById('cartel').classList.remove('on');if(au.mus)au.mus.gain.value=.9;}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000*(XS||1);clock=t;G.uTime.value=t;look.step();
+  if(DBG){look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||0);if(Q.has('keys')&&!S._dk){S._dk=1;for(let i=0;i<+Q.get('keys');i++)teclea();S.typT=t;}if(Q.has('crash')&&!S.crash){S.crash=t-12;S.said.gris=1;bajon();}}
+  const ac=A.ac;
+
+  // ---- guion ----
+  at('t0',t>1.5,()=>think('Ya lo tengo. YA LO TENGO.'));
+  at('y1',t>9,()=>A.say('m_yo1',au.me,{gain:1.1}));
+  at('n1',t>22,()=>noti('WhatsApp · Diego','Visto 4:09 · Enviaste 41 audios'));
+  at('y2',t>34,()=>A.say('m_yo2',au.me,{gain:1.1}));
+  at('cel',t>40,()=>{noti('Compra ya','Solo hoy: 70 % en todo. Tu tarjeta está preaprobada.');think('Necesito el dron para el video de lanzamiento.',t+1.5);});
+  at('h1',t>56,()=>{knock();A.say('m_her1',au.door,{gain:1.4,delay:.9});});
+  at('y3',S.said.h1&&t>S.said.h1+5,()=>A.say('m_yo3',au.me,{gain:1.1}));
+  at('h2',t>84,()=>{S.doorT=1;A.say('m_her2',au.door,{gain:1.5,delay:.6});if(ac)A.tg(au.musLP.frequency,16000,.1);});
+  at('ami',t>100,()=>{noti('WhatsApp · Diego','Nota de voz · 0:07');A.say('m_ami',au.spk,{gain:1.2,delay:.8});});
+  at('h3',S.compras>0&&t>Math.max(112,(S._lastBuy||0)+3),()=>A.say('m_her3',au.door,{gain:1.5}));
+  at('h3b',!S.compras&&t>118,()=>{think('¿Qué hace en la puerta? Que se vaya.',t);});
+  at('y4',t>124,()=>A.say('m_yo4',au.me,{gain:1.15}));
+  at('crash',t>T_CRASH,()=>{S.crash=t;cerrarCel();scratch();if(ac){au.mus.gain.setValueAtTime(0,ac.currentTime+.05);}U.think('');ideasEl.innerHTML='';});
+  // la caída
+  if(S.crash){const e=t-S.crash;U.negro(e<.2?1:e<4?1:1-ss(4,6.5,e));document.getElementById('cartel').classList.toggle('on',e>.8&&e<4.4);
+    at('gris',e>1,()=>bajon());
+    at('mama',e>9,()=>{knock();A.say('m_mama',au.door,{gain:1.3,delay:1});});
+    at('fin',e>21,()=>{S.endT=t;});}
+
+  // ---- reloj: el tiempo vuela ----
+  if(!S.crash&&t>S.nextMin){S.nextMin=t+3.2;S.min++;S.hhmm=`${Math.floor(S.min/60)}:${String(S.min%60).padStart(2,'0')}`;drawClk(S.hhmm);document.getElementById('celHora').textContent=S.hhmm;}
+  // ---- manía: sube sola, más rápido con lo que haces ----
+  if(!S.crash){S.M=clamp(Math.max(S.M,lerp(.5,1,ss(0,130,t))),0,1);
+    // ideas que llegan solas, cada vez más seguido y encimadas
+    if(t>S.nextIdea){S.nextIdea=t+lerp(3,.55,S.M)*rnd(.7,1.3);burst(IDEAS[Math.floor(Math.random()*IDEAS.length)]);}
+    if(t-S.typT<.2||Math.floor(t*4)!==Math.floor((t-dt)*4))drawScr();
+    // si no escribes, el texto igual avanza (las ideas no esperan)
+    if(t-S.lastKey>2.5&&t>6&&Math.random()<dt*lerp(1,4,S.M)){S.doc+=(S.doc?' ':'')+S.words[S.wi%S.words.length];S.wi++;}
+    const nv=Math.min(notas.length,Math.floor(S.keys/4)+Math.floor(t/7));notas.forEach((n,i)=>n.m.visible=i<nv);
+    if(nv>3&&Math.floor(t)!==Math.floor(t-dt)){const pos=[];for(let i=0;i<nv-1;i++){if(i%2)continue;const a=notas[i].m.position,b=notas[(i*7+3)%nv].m.position;pos.push(a.x,a.y,a.z+.002,b.x,b.y,b.z+.002);}hilos.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));}}
+
+  // ---- música ----
+  if(ac&&!S.crash){const bpm=lerp(122,140,S.M);while(S.nextStep<ac.currentTime+.12){nota16(S.nextStep,S.step,bpm);S.nextStep+=60/bpm/4;S.step++;}}
+  // ---- puerta (la hermana) ----
+  S.door=lerp(S.door,S.doorT,1-Math.exp(-dt*2.5));hinge.rotation.y=-S.door*.6;hallL.intensity=S.door*5;
+
+  // ---- color, luz, LED ----
+  const M=S.M;
+  if(!S.crash){const hue=(t*lerp(.04,.3,M))%1;ledM.color.setHSL(hue,1,.55);ledL.forEach((l,i)=>{l.color.setHSL((hue+i*.25)%1,1,.55);l.intensity=2.5+1.5*Math.sin(t*lerp(2,8,M)+i);});
+    G.uSat.value=lerp(1.3,1.75,M);G.uCon.value=lerp(1.06,1.16,M);G.uVig.value=.22;G.uBright.value=lerp(1.02,1.12,M);bloom.strength=lerp(.7,1.25,M);G.uAb.value=.25*M;G.uGrain.value=.035;
+    phScr.material.color.set(t-S.phGlow<4?0x8a98aa:0x111318);}
+  else{G.uSat.value=.22;G.uCon.value=.88;G.uVig.value=.55;G.uBright.value=.82;bloom.strength=.15;G.uAb.value=0;G.uGrain.value=.05;}
+
+  // ---- cámara: sentado al escritorio, inquieto; después, echado en la cama ----
+  if(!S.crash){const jit=.0025*M;cam.position.set(Math.sin(t*3.1)*.01*M,1.2+Math.sin(t*lerp(3,6,M))*.006+Math.sin(t*17)*jit,-.72);
+    cam.quaternion.setFromEuler(new THREE.Euler(look.pitch+Math.sin(t*13)*jit,look.yaw+Math.sin(t*11)*jit,Math.sin(t*1.3)*.008*M,'YXZ'));}
+  else{cam.position.set(-1.4,.9,1.95);cam.quaternion.setFromEuler(new THREE.Euler(-.08+look.pitch*.35,-.37+look.yaw*.35,.22,'YXZ'));}
+  A.listener(cam);
+  // ---- manos: tecleando ----
+  const typing=t-S.typT<.35;
+  for(const [k,h] of[['left',HR.left],['right',HR.right]]){if(!h)continue;h.grp.visible=!S.crash;if(S.crash)continue;const ph=k==='left'?0:1.7;
+    const tw=typing?.35*Math.max(0,Math.sin(t*lerp(26,40,M)+ph)):0;H.pose(h,relajada(.32,tw));H.move(h,V(Math.sin(t*9+ph)*.006*(typing?1:.3),typing?.006*Math.abs(Math.sin(t*30+ph)):0,0));}
+
+  // ---- interfaz ----
+  mira.classList.toggle('sobre',!S.crash&&!S.cel&&apuntaCel());mira.style.opacity=S.crash?0:'';
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+2.8)S.thought='';}else if(!S.thought)U.think('');
+  U.hint(S.crash?'':t>1&&t<6?'mueve el ratón para mirar':t>6&&S.keys<3&&t<30?'escribe con cualquier tecla: tienes que anotar el plan':
+    S.said.cel&&!S.compras&&!S.cel&&t<S.said.cel+25?'el celular está a tu derecha: clic para abrirlo':'');
+  if(S.endT>0){U.negro(ss(S.endT,S.endT+3,t));if(t>S.endT+3.2&&!U.ended()){finalTxt();U.end(true);}}
+  composer.render();}
+requestAnimationFrame(frame);
+
+function bajon(){curt.visible=false;curt2.visible=true;drawFach(true);dayL.intensity=4;deskL.intensity=0;ledL.forEach(l=>l.visible=false);ledM.color.set(0x1a1a1a);
+  lid.rotation.x=Math.PI/2-.03;scrP.visible=false;scrL.visible=false;S.doorT=0;S.door=0;hallGlow.visible=false;
+  notas.forEach((n,i)=>{if(i%3===0){n.m.position.set(n.base.x+rnd(-.1,.1),.002+i*.0003,RZ0+.15+rnd(0,.35));n.m.rotation.set(-Math.PI/2,0,rnd(0,6));}n.m.material.color.set(0x9a9a9a);});hilos.geometry.setAttribute('position',new THREE.Float32BufferAttribute([],3));
+  cajas.forEach((c,i)=>c.visible=i<Math.max(2,S.compras+1));amb.intensity=1.1;amb.color.set(0x8a8f99);amb.groundColor.set(0x3a3a3a);
+  if(A.ac){au.cityL.g.gain.value=.12;}
+  notis.innerHTML='';setTimeout(()=>{noti('BCP · Aviso','Tu deuda vence hoy: '+soles(Math.max(S.gasto,3860)+8240)+'. Evita intereses moratorios.',true);},7000);
+  setTimeout(()=>noti('WhatsApp · Diego','¿Estás bien? No contestas hace días.'),12000);}
+function finalTxt(){const g=S.gasto;document.getElementById('tu').textContent=g>0?`En una noche gastaste ${soles(g)} que no tenías${S.saldo<0?` (${soles(S.saldo)} de sobregiro)`:''}. Escribiste ${S.keys} teclas de un plan que hoy no puedes leer.`:
+  `No compraste nada esta vez, y aun así no dormiste en tres noches ni pudiste parar. Escribiste ${S.keys} teclas de un plan que hoy no puedes leer.`;}
+
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Sentarse al escritorio';document.getElementById('load').textContent='';
+  if(DBG||XS){document.getElementById('intro').classList.add('gone');if(XS){setupAudio();window._S=S;window._buy=comprar;window._key=teclea;}started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Una vez más — Tengo que revisar o repetir cosas · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,800&family=JetBrains+Mono:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--papel:#f2ede3;--tinta:#14161b;--nar:#ff6a13;--gas:#2f6bff;--gris:#7b7f88}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--tinta);transition:opacity 1.4s;
+  background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(20,22,27,.06) 31px 32px),radial-gradient(50% 60% at 85% 15%,rgba(255,106,19,.16),transparent 70%),var(--papel)}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:500 .78rem 'JetBrains Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1040px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.perillas{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;width:clamp(150px,20vw,250px)}
+.perillas div{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#d9d4ca 60%,#b9b3a7);box-shadow:0 6px 0 #c9c2b5,0 10px 24px rgba(0,0,0,.18);position:relative;animation:gira 3.2s ease-in-out infinite}
+.perillas div::after{content:'';position:absolute;left:46%;top:10%;width:8%;height:40%;background:var(--tinta);border-radius:3px}
+.perillas div:nth-child(2){animation-delay:.8s}.perillas div:nth-child(3){animation-delay:1.6s}.perillas div:nth-child(4){animation-delay:2.4s}
+@keyframes gira{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-14deg)}86%{transform:rotate(8deg)}}
+.k{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.8rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:.35em 0 .45em}
+h1 b{font-weight:800}
+p{font:300 .88rem/1.75 'JetBrains Mono',monospace;max-width:60ch;color:#3d4048}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#2a2d33}
+button{margin-top:1.6rem;font:800 1.1rem 'Bricolage Grotesque',sans-serif;background:var(--tinta);color:var(--papel);border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:300 .72rem 'JetBrains Mono',monospace;color:#8a8d94;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;top:7vh;transform:translateX(-50%);z-index:8;font:500 .76rem 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:7;font:200 clamp(1.4rem,2.8vw,2.4rem) 'Bricolage Grotesque',sans-serif;color:#fff;
+  text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.92}
+#mira{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);z-index:6;opacity:.6;pointer-events:none;transition:all .15s}
+#mira.sobre{width:18px;height:18px;margin:-9px;background:transparent;border:2px solid var(--nar);opacity:1}
+#etiq{position:fixed;left:50%;top:calc(50% + 22px);transform:translateX(-50%);z-index:6;font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 0 10px #000;pointer-events:none;white-space:nowrap}
+#reloj{position:fixed;left:3vw;top:3vh;z-index:7;font:800 1.9rem 'Bricolage Grotesque',sans-serif;color:#fff;text-shadow:0 0 16px rgba(0,0,0,.7);pointer-events:none}
+#reloj small{display:block;font:500 .62rem 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
+#recs{position:fixed;left:3vw;top:15vh;z-index:7;display:flex;flex-direction:column;gap:.5rem;pointer-events:none;width:min(240px,40vw)}
+.rec{background:rgba(242,237,227,.9);color:var(--tinta);border-radius:3px;padding:.55rem .7rem;font:400 .8rem Figtree,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.3);transition:filter .8s,opacity .8s}
+.rec b{display:block;font:800 .95rem 'Bricolage Grotesque',sans-serif}
+.rec i{display:block;height:4px;margin-top:.35rem;background:#d8d2c6;border-radius:2px;overflow:hidden}
+.rec i::before{content:'';display:block;height:100%;width:var(--c,90%);background:var(--nar);transition:width .8s}
+.rec small{font:500 .62rem 'JetBrains Mono',monospace;color:#6b6f78;letter-spacing:.06em}
+#notis{position:fixed;right:2.5vw;top:3vh;z-index:8;display:flex;flex-direction:column;gap:8px;width:min(330px,80vw);pointer-events:none}
+.noti{background:rgba(28,30,36,.92);color:#eee;border-radius:16px;padding:10px 14px;font:400 13.5px/1.35 Figtree,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:baja .5s cubic-bezier(.2,.8,.2,1)}
+.noti b{display:block;font-weight:600;font-size:12.5px;opacity:.75;margin-bottom:2px}
+@keyframes baja{from{opacity:0;transform:translateY(-16px)}}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--tinta);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto;background:var(--papel)}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:920px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+#end h2 b{font-weight:800;color:var(--nar)}
+#end p{margin-top:1.3rem;color:#3d4048}
+#end p.tu{font:800 1.3rem/1.35 'Bricolage Grotesque',sans-serif;color:var(--tinta);max-width:none}
+#end p.ayuda{border-left:3px solid var(--nar);padding-left:1rem;color:#22252b}
+#curva{display:block;width:100%;height:170px;margin-top:1.2rem;background:#fbf8f2;border:1px solid #ddd6c8;border-radius:3px}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Bricolage Grotesque',sans-serif;color:var(--papel);background:var(--tinta);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:#8a8d94}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.9;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f42">← Volver a Psyches AI</a><div class="box">
+  <div class="perillas" aria-hidden="true"><div></div><div></div><div></div><div></div></div>
+  <div>
+    <div class="k">Síntoma · Tengo que revisar o repetir cosas</div>
+    <h1>Son las 7:42. El taxi ya llegó.<br><b>Solo tienes que salir.</b></h1>
+    <p>Ratón para mirar · clic en lo que quieras revisar o adonde quieras ir. Dura entre dos y cuatro minutos: depende de ti. Mejor con audífonos.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con TOC de comprobación (revisar la cocina, la puerta, el enchufe) y de los estudios de Van den Hout y Kindt, que muestran algo que ellas describen siempre: cuanto más revisas, menos te acuerdas de haberlo revisado.</p>
+    <button id="go" disabled>Cargando el departamento…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="mira"></div><div id="etiq"></div>
+<div id="reloj">7:42<small>reunión a las 9:00</small></div>
+<div id="recs"></div>
+<div id="notis"></div>
+<div id="negro"></div>
+<section id="end"><div>
+  <h2>Tengo que revisar<br><b>es un síntoma.</b></h2>
+  <p class="tu" id="tu"></p>
+  <canvas id="curva" width="1600" height="340"></canvas>
+  <p>La línea es tu ansiedad de esta mañana. Cada vez que revisaste bajó un poco, y por eso revisar engancha. Pero mira lo que pasó después: volvió a subir más rápido y cada alivio duró menos. Es el círculo del trastorno obsesivo-compulsivo (TOC). La duda («¿y si dejé el gas abierto?») es la obsesión, y revisar es la compulsión que la calma por un rato y la alimenta para la próxima.</p>
+  <p>Revisar además borra la seguridad. En los experimentos de Van den Hout y Kindt, las personas que revisaban la misma cocina una y otra vez recordaban cada vez peor si la habían apagado, aunque nada había cambiado. Por eso tus notas se fueron borrando.</p>
+  <p>El TOC afecta a 2 o 3 de cada 100 personas y no es «ser ordenado»: puede comerse horas del día. Tiene tratamiento muy eficaz, la exposición con prevención de respuesta, que consiste en dejar la duda sin contestar y ver que la ansiedad baja sola, como cuando bajaste la escalera. A veces se acompaña de medicación (ISRS).</p>
+  <p class="ayuda">Si te pasa, se trata y mejora. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/f42">Ver la ficha del TOC →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Referencias: van den Hout M., Kindt M., «Repeated checking causes memory distrust», Behaviour Research and Therapy (2003); Radomsky A. et al. (2006); Ruscio A. M. et al., «The epidemiology of obsessive-compulsive disorder in the National Comorbidity Survey Replication», Molecular Psychiatry (2010).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,agarre,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t'),XS=+(Q.get('x')||0);
+const MODELS={"electric_stove":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/electric_stove/electric_stove_1k.gltf","inc":{"electric_stove.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/electric_stove/electric_stove.bin","textures/electric_stove_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/electric_stove/electric_stove_nor_gl_1k.jpg","textures/electric_stove_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/electric_stove/electric_stove_arm_1k.jpg","textures/electric_stove_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/electric_stove/electric_stove_diff_1k.jpg"}},"drawer_cabinet":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/drawer_cabinet/drawer_cabinet_1k.gltf","inc":{"textures/drawer_cabinet_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_arm_1k.jpg","textures/drawer_cabinet_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_nor_gl_1k.jpg","textures/drawer_cabinet_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_diff_1k.jpg","drawer_cabinet.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/drawer_cabinet/drawer_cabinet.bin"}},"vintage_electric_kettle":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_electric_kettle/vintage_electric_kettle_1k.gltf","inc":{"textures/vintage_electric_kettle_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_nor_gl_1k.jpg","textures/vintage_electric_kettle_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_diff_1k.jpg","textures/vintage_electric_kettle_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_arm_1k.jpg","vintage_electric_kettle.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_electric_kettle/vintage_electric_kettle.bin"}},"wall_clock":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wall_clock/wall_clock_1k.gltf","inc":{"textures/wall_clock_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_nor_gl_1k.jpg","textures/wall_clock_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_diff_1k.jpg","textures/wall_clock_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_arm_1k.jpg","textures/wall_clock_glass_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_glass_arm_1k.jpg","wall_clock.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wall_clock/wall_clock.bin"}},"potted_plant_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf","inc":{"textures/potted_plant_01_pot_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg","textures/potted_plant_01_leaves_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg","textures/potted_plant_01_pot_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg","potted_plant_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin","textures/potted_plant_01_leaves_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg","textures/potted_plant_01_pot_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg","textures/potted_plant_01_leaves_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg"}},"WoodenChair_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenChair_01/WoodenChair_01_1k.gltf","inc":{"textures/WoodenChair_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenChair_01/WoodenChair_01_nor_gl_1k.jpg","textures/WoodenChair_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenChair_01/WoodenChair_01_arm_1k.jpg","WoodenChair_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/WoodenChair_01/WoodenChair_01.bin","textures/WoodenChair_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenChair_01/WoodenChair_01_diff_1k.jpg"}},"vintage_suitcase":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_suitcase/vintage_suitcase_1k.gltf","inc":{"textures/vintage_suitcase_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_arm_1k.jpg","textures/vintage_suitcase_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_nor_gl_1k.jpg","textures/vintage_suitcase_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_diff_1k.jpg","textures/vintage_suitcase_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_arm_1k.jpg","textures/vintage_suitcase_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_nor_gl_1k.jpg","vintage_suitcase.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_suitcase/vintage_suitcase.bin","textures/vintage_suitcase_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_diff_1k.jpg"}},"hanging_picture_frame_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_picture_frame_02/hanging_picture_frame_02_1k.gltf","inc":{"textures/hanging_picture_frame_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_diff_1k.jpg","textures/hanging_picture_frame_02_artwork_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_diff_1k.jpg","textures/hanging_picture_frame_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_arm_1k.jpg","textures/hanging_picture_frame_02_artwork_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_nor_gl_1k.jpg","textures/hanging_picture_frame_02_artwork_roughness_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_artwork_roughness_1k.jpg","hanging_picture_frame_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/hanging_picture_frame_02/hanging_picture_frame_02.bin","textures/hanging_picture_frame_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_picture_frame_02/hanging_picture_frame_02_nor_gl_1k.jpg"}}};
+const VOZ={"o_d1":[0.0,1.32],"o_d2":[1.72,1.24],"o_d3":[3.36,1.913],"o_d4":[5.673,2.461],"o_d5":[8.534,2.133],"o_d6":[11.068,2.051],"o_d7":[13.518,2.437],"o_d8":[16.356,1.973],"o_jefa":[18.729,5.89],"o_tx1":[25.018,3.919],"o_tx2":[29.337,3.017],"o_tx3":[32.754,3.267]};
+
+const {renderer,scene,cam,composer,bloom,G,cv}=motor({exposure:1.3,fov:64,bg:0xbfd3e6,bloom:[.25,.5,.9]});
+const {manager,pbr,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* =========================================================
+   EL DEPARTAMENTO (x -2.6..2.6, z -2.3..2.3) y el pasadizo afuera (x 2.6..4.8)
+   ========================================================= */
+const RX0=-2.6,RX1=2.6,RZ0=-2.3,RZ1=2.3,RH=2.45,W=RX1-RX0,D=RZ1-RZ0,ZC=0;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xeee6d6,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('floor_tiles_06',3),color:0xd2cbbf,roughness:.5});
+const ceilM=new THREE.MeshStandardMaterial({color:0xf1ede6,roughness:1});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function rbox(w,h,d,r,mat,x,y,z,p=scene){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function cyl(rt,rb,h,mat,x,y,z,p=scene,seg=28){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+plane(W,D,floorM,V(0,0,ZC),[-Math.PI/2,0,0]);plane(W,D,ceilM,V(0,RH,ZC),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);plane(D,RH,wallM,V(RX0,RH/2,ZC),[0,Math.PI/2,0]);
+// pared del fondo con ventana sobre el lavadero (x -.55..0.65, y 1.15..2.0)
+const WX0=-.55,WX1=.65,WY0=1.15,WY1=2.0;
+plane(WX0-RX0,RH,wallM,V((RX0+WX0)/2,RH/2,RZ0),[0,0,0]);plane(RX1-WX1,RH,wallM,V((RX1+WX1)/2,RH/2,RZ0),[0,0,0]);
+plane(WX1-WX0,WY0,wallM,V((WX0+WX1)/2,WY0/2,RZ0),[0,0,0]);plane(WX1-WX0,RH-WY1,wallM,V((WX0+WX1)/2,(RH+WY1)/2,RZ0),[0,0,0]);
+const frameM=new THREE.MeshStandardMaterial({color:0xf4f2ee,roughness:.4});
+const metalM=new THREE.MeshStandardMaterial({color:0xb8bcc2,roughness:.25,metalness:.9});
+box(WX1-WX0+.08,.05,.08,frameM,(WX0+WX1)/2,WY0,RZ0);box(WX1-WX0+.08,.05,.08,frameM,(WX0+WX1)/2,WY1,RZ0);box(.05,WY1-WY0,.08,frameM,WX0,(WY0+WY1)/2,RZ0);box(.05,WY1-WY0,.08,frameM,WX1,(WY0+WY1)/2,RZ0);box(.035,WY1-WY0,.06,frameM,(WX0+WX1)/2,(WY0+WY1)/2,RZ0);
+// afuera: edificio de enfrente al sol de la mañana
+const fach=lienzo(512,512);{const g=fach.g;g.fillStyle='#d9c7a8';g.fillRect(0,0,512,512);for(let j=0;j<8;j++)for(let i=0;i<6;i++){g.fillStyle='#5d6670';g.fillRect(i*85+16,j*64+14,52,36);g.fillStyle='rgba(255,255,255,.25)';g.fillRect(i*85+16,j*64+14,52,6);}
+  g.fillStyle='rgba(0,0,0,.12)';for(let j=0;j<8;j++)g.fillRect(0,j*64+54,512,4);fach.t.needsUpdate=true;}
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(18,18),new THREE.MeshBasicMaterial({map:fach.t,color:0xcfcfcf}));outside.position.set(0,2,-11);scene.add(outside);
+// pared derecha con la puerta de entrada (z .45..1.35, alto 2.05)
+const DZ0=.45,DZ1=1.35,DH=2.05,DZ=(DZ0+DZ1)/2;
+plane(DZ0-RZ0,RH,wallM,V(RX1,RH/2,(RZ0+DZ0)/2),[0,-Math.PI/2,0]);plane(RZ1-DZ1,RH,wallM,V(RX1,RH/2,(DZ1+RZ1)/2),[0,-Math.PI/2,0]);plane(DZ1-DZ0,RH-DH,wallM,V(RX1,(RH+DH)/2,DZ),[0,-Math.PI/2,0]);
+const jambM=new THREE.MeshStandardMaterial({color:0x6b4a32,roughness:.6});
+box(.16,DH,.05,jambM,RX1,DH/2,DZ0-.025);box(.16,DH,.05,jambM,RX1,DH/2,DZ1+.025);box(.16,.05,DZ1-DZ0+.1,jambM,RX1,DH+.025,DZ);
+const doorM=new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0x8a6446,roughness:.55});
+const hinge=new THREE.Group();hinge.position.set(RX1,0,DZ1);scene.add(hinge);       // bisagra en z 1.35; abre hacia afuera (+x)
+const door=box(.045,DH-.01,DZ1-DZ0-.01,doorM,0,DH/2,-(DZ1-DZ0)/2,hinge);
+// manijas y chapa (a ambos lados)
+const HDZ=DZ0+.09;
+for(const s of[-1,1]){const k=cyl(.022,.022,.06,metalM,s*.045,1.0,-(DZ1-HDZ),hinge,20);k.rotation.z=Math.PI/2;const lev=box(.02,.02,.12,metalM,s*.08,1.0,-(DZ1-HDZ)+.05,hinge);
+  const lock=cyl(.02,.02,.012,metalM,s*.03,1.15,-(DZ1-HDZ),hinge,20);lock.rotation.z=Math.PI/2;}
+const handleOut=V(RX1+.08,1.0,HDZ),lockOut=V(RX1+.04,1.15,HDZ);
+
+// el pasadizo de afuera (x 2.6..4.8, z -.4..2.3): baldosa, fluorescente, escalera al fondo
+const PX1=4.8,PZ0=-.4;
+const hallFloor=new THREE.MeshStandardMaterial({...pbr('rubber_tiles',2),color:0x9a9488,roughness:.7});
+const SZ2=3.8,SX0=3.3,SD=1.36;
+plane(PX1-RX1,1.45-PZ0,hallFloor,V((RX1+PX1)/2,0,(PZ0+1.45)/2),[-Math.PI/2,0,0]);plane(SX0-RX1,RZ1-1.45,hallFloor,V((RX1+SX0)/2,0,(1.45+RZ1)/2),[-Math.PI/2,0,0]);
+plane(PX1-RX1,SZ2-PZ0,ceilM,V((RX1+PX1)/2,RH,(PZ0+SZ2)/2),[Math.PI/2,0,0]);
+const hallW=new THREE.MeshStandardMaterial({...pbr('plastered_wall_04',2),color:0xd9d3c4,roughness:1});
+plane(PX1-RX1,RH,hallW,V((RX1+PX1)/2,RH/2,PZ0),[0,0,0]);plane(SZ2-PZ0,RH+SD,hallW,V(PX1,(RH-SD)/2,(PZ0+SZ2)/2),[0,-Math.PI/2,0]);
+plane(SX0-RX1,RH,hallW,V((RX1+SX0)/2,RH/2,RZ1),[0,Math.PI,0]);plane(SZ2-RZ1,RH+SD,hallW,V(SX0,(RH-SD)/2,(RZ1+SZ2)/2),[0,Math.PI/2,0]);
+plane(PX1-SX0,RH+SD,hallW,V((SX0+PX1)/2,(RH-SD)/2,SZ2),[0,Math.PI,0]);
+// pared exterior del depa (cara hacia el pasadizo)
+for(const [z0,z1] of[[PZ0,DZ0],[DZ1,RZ1]])plane(z1-z0,RH,hallW,V(RX1+.002,RH/2,(z0+z1)/2),[0,Math.PI/2,0]);plane(DZ1-DZ0,RH-DH,hallW,V(RX1+.002,(RH+DH)/2,DZ),[0,Math.PI/2,0]);
+// la escalera que baja (z 1.45 -> 3.8)
+const stairM=new THREE.MeshStandardMaterial({...pbr('concrete_pavement',1),color:0xa9a398,roughness:.9});
+for(let i=0;i<8;i++)box(PX1-SX0,.17,.28,stairM,(SX0+PX1)/2,-.085-i*.17,1.59+i*.28);
+plane(PX1-SX0,SZ2-3.6,stairM,V((SX0+PX1)/2,-SD,(3.6+SZ2)/2),[-Math.PI/2,0,0]);
+const rail=new THREE.MeshStandardMaterial({color:0x2c2f33,roughness:.4,metalness:.6});{const r=box(.04,.04,2.6,rail,SX0+.06,.35,2.6);r.rotation.x=Math.atan2(SD,2.24);}
+// número del depa y tapete
+const num=lienzo(128,64);num.g.fillStyle='#c9a24a';num.g.font='800 44px "Bricolage Grotesque", sans-serif';num.g.textAlign='center';num.g.fillText('302',64,48);num.t.needsUpdate=true;
+const numM=new THREE.Mesh(new THREE.PlaneGeometry(.16,.08),new THREE.MeshStandardMaterial({map:num.t,transparent:true,metalness:.6,roughness:.3}));numM.position.set(-.024,1.7,-.45);numM.rotation.y=Math.PI/2;hinge.add(numM);
+numM.position.x=.025;
+const mat=box(.5,.01,.8,new THREE.MeshStandardMaterial({color:0x5a3a28,roughness:1}),RX1+.35,.005,DZ);
+const tubeM=new THREE.MeshBasicMaterial({color:new THREE.Color(0xeaf4ff).multiplyScalar(2.2)});box(.06,.04,1.2,tubeM,3.7,RH-.03,.9);
+const hallL=new THREE.RectAreaLight(0xdfeaff,5,.2,1.2);hallL.position.set(3.7,RH-.06,.9);hallL.lookAt(3.7,0,.9);scene.add(hallL);
+const hallP=new THREE.PointLight(0xdfeaff,2.2,5,1.8);hallP.position.set(3.7,2.1,.9);scene.add(hallP);
+
+/* ---------- la cocina ---------- */
+const woodM=new THREE.MeshStandardMaterial({...pbr('kitchen_wood',1),roughness:.6});
+const topM=new THREE.MeshStandardMaterial({...pbr('granite_tile',1),color:0x8d8a85,roughness:.35});
+const tileM=new THREE.MeshStandardMaterial({...pbr('square_tiles_02',3),color:0xf1ede4,roughness:.25});
+// muebles bajos a la izquierda de la cocina y a la derecha
+box(.85,.86,.6,woodM,-2.15,.43,RZ0+.3);box(.89,.04,.64,topM,-2.15,.88,RZ0+.32);
+box(1.7,.86,.6,woodM,.25,.43,RZ0+.3);box(1.74,.04,.64,topM,.25,.88,RZ0+.32);
+plane(3.6,.62,tileM,V(-.75,1.21,RZ0+.004),[0,0,0]);
+// lavadero y caño
+const sinkM=new THREE.MeshStandardMaterial({color:0xcfd3d8,roughness:.15,metalness:.9});
+box(.55,.02,.4,sinkM,.05,.895,RZ0+.3);box(.5,.16,.36,new THREE.MeshStandardMaterial({color:0x8c9096,roughness:.2,metalness:.9,side:THREE.BackSide}),.05,.82,RZ0+.3);
+{const p=cyl(.014,.014,.3,metalM,.05,1.05,RZ0+.08);const s=cyl(.012,.012,.2,metalM,.05,1.19,RZ0+.17);s.rotation.x=Math.PI/2;}
+// la cocina a gas (blanca, con horno), x -1.4
+const SX=-1.42,SW=.62,SZ=RZ0+.32;
+const enamel=new THREE.MeshStandardMaterial({color:0xf2f1ee,roughness:.25,metalness:.05});
+const blackM=new THREE.MeshStandardMaterial({color:0x1a1b1d,roughness:.45,metalness:.3});
+rbox(SW,.86,.62,.015,enamel,SX,.43,SZ);
+box(SW-.02,.01,.6,new THREE.MeshStandardMaterial({color:0x2a2c30,roughness:.3,metalness:.4}),SX,.865,SZ);
+box(SW-.1,.42,.01,new THREE.MeshStandardMaterial({color:0x111214,roughness:.05,metalness:.5}),SX,.38,SZ+.312);   // vidrio del horno
+box(SW-.2,.02,.03,metalM,SX,.62,SZ+.33);
+box(SW,.13,.04,enamel,SX,.79,SZ+.33);                                                                            // panel de perillas
+const BURN=[[-.15,-.12],[.15,-.12],[-.15,.14],[.15,.14]];const flames=[];
+for(const [dx,dz] of BURN){cyl(.055,.06,.02,blackM,SX+dx,.88,SZ+dz);cyl(.035,.035,.015,new THREE.MeshStandardMaterial({color:0x3a3a3a,roughness:.5,metalness:.7}),SX+dx,.895,SZ+dz);
+  for(let a=0;a<4;a++){const b=box(.18,.012,.012,blackM,SX+dx,.91,SZ+dz);b.rotation.y=a*Math.PI/4;}}
+// perillas: la raya hacia arriba = apagada
+const KN=[];const knobM=new THREE.MeshStandardMaterial({color:0xe8e6e1,roughness:.3});
+for(let i=0;i<4;i++){const g=new THREE.Group();g.position.set(SX-.21+i*.14,.79,SZ+.36);scene.add(g);const k=cyl(.026,.03,.035,knobM,0,0,0,g,24);k.rotation.x=Math.PI/2;
+  const line=box(.006,.034,.006,blackM,0,.006,.019,g);const tag=box(.004,.004,.001,new THREE.MeshBasicMaterial({color:0x2f6bff}),0,.042,-.016,g);KN.push({g,pos:g.position.clone(),ok:false});}
+// balón de gas a la derecha de la cocina, con su válvula
+const VALVE=V(SX+.48,.62,SZ+.05);
+// enchufe con el hervidor desenchufado
+const OUT=V(.72,1.13,RZ0+.005);
+box(.08,.12,.01,frameM,OUT.x,OUT.y,OUT.z);for(const dx of[-.012,.012])box(.006,.012,.004,blackM,OUT.x+dx,OUT.y+.015,OUT.z+.006);
+const plugG=new THREE.Group();plugG.position.set(.62,.92,RZ0+.2);scene.add(plugG);box(.03,.02,.045,blackM,0,0,0,plugG);for(const dx of[-.01,.01])box(.004,.004,.02,metalM,dx,0,-.03,plugG);
+// mesa con mochila, llaves y café a medio tomar
+const tbM=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),roughness:.5});
+const tableTop=.75;box(1.0,.04,.7,tbM,.2,tableTop-.02,.15);for(const [x,z] of[[-.25,-.15],[.65,-.15],[-.25,.45],[.65,.45]])box(.045,tableTop-.04,.045,tbM,x,(tableTop-.04)/2,z);
+const mug=cyl(.04,.036,.095,new THREE.MeshStandardMaterial({color:0x2f6bff,roughness:.3}),.45,tableTop+.048,.05);
+/* ---------- luz de la mañana ---------- */
+const sun=new THREE.DirectionalLight(0xffe2b8,4.2);sun.position.set(1.5,6,-9);sun.target.position.set(-.5,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4,near:1,far:20});sun.shadow.bias=-.0004;sun.shadow.radius=3;scene.add(sun,sun.target);
+const winL=new THREE.RectAreaLight(0xdfeaff,4,WX1-WX0,WY1-WY0);winL.position.set((WX0+WX1)/2,(WY0+WY1)/2,RZ0+.02);winL.lookAt((WX0+WX1)/2,1,0);scene.add(winL);
+scene.add(new THREE.HemisphereLight(0xdfe8f2,0x8a7a66,1.0));const kitL=new THREE.PointLight(0xfff2de,2.5,4,1.4);kitL.position.set(-1.2,2.2,-1.2);scene.add(kitL);
+const fill=new THREE.PointLight(0xfff0dc,1.2,7,1.5);fill.position.set(0,2.2,.4);scene.add(fill);
+// la imagen intrusiva: fuego en la cocina (dura un parpadeo)
+const fireL=new THREE.PointLight(0xff6a1a,0,6,1.5);fireL.position.set(SX,1.2,SZ+.2);scene.add(fireL);
+const fireTex=(()=>{const c=lienzo(128,256),g=c.g,gr=g.createRadialGradient(64,200,0,64,170,150);gr.addColorStop(0,'rgba(255,240,180,1)');gr.addColorStop(.3,'rgba(255,140,30,.85)');gr.addColorStop(1,'rgba(120,20,0,0)');g.fillStyle=gr;g.fillRect(0,0,128,256);c.t.needsUpdate=true;return c.t;})();
+const fires=[];for(let i=0;i<9;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:fireTex,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false,opacity:0}));s.position.set(SX+rnd(-.3,.3),1.0+rnd(0,.3),SZ+rnd(-.2,.2));s.scale.set(.35,.7,1);scene.add(s);fires.push(s);}
+
+const SPOTS={};
+function placeProps(){
+  const bal=prep('small_lpg_tank',.6,{by:'y'});if(bal){bal.position.set(SX+.48,0,SZ+.05);scene.add(bal);const bb=new THREE.Box3().setFromObject(bal);VALVE.y=bb.max.y-.02;}
+  // la válvula: palanca roja (horizontal = cerrada)
+  const vg=new THREE.Group();vg.position.copy(VALVE).add(V(0,.03,0));scene.add(vg);cyl(.018,.018,.04,metalM,0,0,0,vg);box(.09,.012,.022,new THREE.MeshStandardMaterial({color:0xc4261d,roughness:.4}),.03,.025,0,vg);SPOTS.valveG=vg;
+  const k=prep('vintage_electric_kettle',.24);if(k){k.position.set(.55,.9,RZ0+.3);k.rotation.y=-.4;scene.add(k);}
+  const dc=prep('drawer_cabinet',.7);if(dc){dc.position.set(-2.2,0,1.6);dc.rotation.y=Math.PI/2;scene.add(dc);}
+  const c=prep('wall_clock',.3);if(c){c.position.set(-2.58,1.85,-.4);c.rotation.y=Math.PI/2;scene.add(c);const bb=new THREE.Box3().setFromObject(c),sz=bb.getSize(V(0,0,0));if(sz.x>sz.z)c.rotation.y=0;}
+  const pl=prep('potted_plant_01',.4);if(pl){pl.position.set(2.15,0,-1.9);scene.add(pl);}
+  for(const [x,z,r] of[[-.42,.15,.3]]){const ch=prep('WoodenChair_01',.45);if(ch){ch.position.set(x,0,z);ch.rotation.y=Math.PI/2*Math.sign(r)*-1;scene.add(ch);}}
+  const bag=prep('vintage_suitcase',.5);if(bag){bag.position.set(1.8,0,1.9);bag.rotation.y=-.3;scene.add(bag);}
+  const fr=prep('hanging_picture_frame_02',.5);if(fr){fr.position.set(.4,1.35,RZ1-.03);fr.rotation.y=Math.PI;scene.add(fr);}
+  setupHand();}
+
+/* ---------- la mano (pegada a la cámara) ---------- */
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('denim_fabric_04',3),color:0x3a5f8a,roughness:1});
+const H=manos(scene,HANDS,sleeveM);let HR=null;const HAND_REST=V(.21,-.42,-.32);
+function setupHand(){cam.position.set(0,0,0);cam.quaternion.identity();cam.updateMatrixWorld(true);
+  HR=H.setup('right',HAND_REST.clone(),V(-.08,.12,-1),V(-.35,1,0),V(.3,-.62,.05),{sleeve:.048});if(HR){cam.add(HR.grp);}}
+
+/* ---------- lugares y desplazamiento ---------- */
+const P={
+  centro:{pos:V(-.1,1.62,1.75),yaw:.2,pitch:-.12},
+  cocina:{pos:V(SX+.08,1.62,SZ+.95),yaw:0,pitch:-.62},
+  enchufe:{pos:V(.55,1.62,SZ+.95),yaw:-.05,pitch:-.38},
+  puerta:{pos:V(1.95,1.62,DZ),yaw:-Math.PI/2,pitch:-.08},
+  afuera:{pos:V(3.6,1.62,DZ),yaw:Math.PI/2,pitch:-.12},
+  escalera:{pos:V(4.05,1.05,2.55),yaw:Math.PI,pitch:-.3}};
+const look=mirar(cv,{yaw:[-2.2,2.2],pitch:[-.7,.75]});
+const camPos=P.centro.pos.clone();let baseYaw=P.centro.yaw,basePitch=P.centro.pitch;
+
+/* ---------- lo que se puede tocar ---------- */
+// cada objetivo: dónde está, radio, en qué lugar se puede usar y qué hace
+function objetivos(){const L=[];const at=S.at;const inside=at!=='afuera'&&at!=='escalera';
+  if(inside){
+    if(at==='cocina'){KN.forEach((k,i)=>L.push({id:'k'+i,pos:k.pos,r:.04,label:'perilla '+(i+1)}));L.push({id:'valvula',pos:VALVE,r:.09,label:'llave del balón'});}
+    else L.push({id:'ir-cocina',pos:V(SX,.9,SZ),r:.45,label:'la cocina'});
+    if(at==='enchufe')L.push({id:'enchufe',pos:OUT.clone().lerp(plugG.position,.4),r:.14,label:'el enchufe'});
+    else L.push({id:'ir-enchufe',pos:V(.55,1.0,RZ0+.2),r:.3,label:'el hervidor'});
+    L.push({id:'salir',pos:V(RX1,1.1,DZ),r:.5,label:'salir'});}
+  if(at==='afuera'){L.push({id:'chapa',pos:lockOut,r:.075,label:S.locked?'revisar la chapa':'echar llave'});L.push({id:'manija',pos:handleOut,r:.07,label:'probar la manija'});
+    L.push({id:'entrar',pos:V(RX1,1.35,DZ+.15),r:.45,label:'volver a entrar'});L.push({id:'irse',pos:V(4.05,-.2,2.1),r:.6,label:'bajar la escalera'});}
+  return L;}
+function apuntado(){const o=cam.getWorldPosition(V(0,0,0)),f=V(0,0,-1).applyQuaternion(cam.quaternion);let best=null,bd=99;
+  for(const c of objetivos()){const to=c.pos.clone().sub(o),along=to.dot(f);if(along<.1)continue;const perp=to.clone().sub(f.clone().multiplyScalar(along)).length();const sc=perp/c.r;if(sc<1&&sc+along*.05<bd){bd=sc+along*.05;best=c;}}return best;}
+
+/* ---------- controles ---------- */
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended())restart();});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv){cv.requestPointerLock?.();return;}const c=apuntado();if(c)accion(c.id);});
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.25;
+  au.calle=A.at(V(.05,1.5,-4),{ref:2});au.calle.connect(A.W);A.loop(A.brown(6),{f:420,gain:.16,out:au.calle});
+  au.fr=A.at(V(-2.2,1,1.6),{ref:.8});au.fr.connect(A.W);
+  au.clock=A.at(V(-2.58,1.85,-.4),{ref:.7});au.clock.connect(A.W);
+  au.taxi=A.at(V(6,0,-6),{ref:3});au.taxi.connect(A.W);
+  au.hall=A.at(V(3.7,2.3,.9),{ref:1});au.hall.connect(A.W);{const o=ac.createOscillator();o.frequency.value=120;const g=ac.createGain();g.gain.value=.008;o.connect(g).connect(au.hall);o.start();}
+  // las dudas: un susurro adentro de la cabeza (cerca, sin dirección, con poco eco)
+  au.duda=ac.createGain();au.duda.gain.value=1;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=260;const lp=ac.createBiquadFilter();lp.frequency.value=5200;
+  const sp=ac.createChannelMerger(2),dl=ac.createDelay();dl.delayTime.value=.012;au.duda.connect(hp).connect(lp);lp.connect(sp,0,0);lp.connect(dl).connect(sp,0,1);sp.connect(A.M);
+  const r=ac.createGain();r.gain.value=.25;lp.connect(r).connect(A.rev);
+  // celular (altavoz)
+  au.spk=ac.createGain();au.spk.gain.value=1.3;{const hp2=ac.createBiquadFilter();hp2.type='highpass';hp2.frequency.value=350;const lp2=ac.createBiquadFilter();lp2.frequency.value=4800;au.spk.connect(hp2).connect(lp2).connect(A.M);}
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function click(out,f=2400,v=.08,d=.02){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const fl=ac.createBiquadFilter();fl.type='bandpass';fl.frequency.value=f;fl.Q.value=3;const g=ac.createGain();g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0005,t+d);s.connect(fl).connect(g).connect(out||A.W);s.start(t,Math.random()*2);s.stop(t+d+.01);}
+function rattle(n=5){for(let i=0;i<n;i++)setTimeout(()=>click(A.W,rnd(1500,3200),.07,.03),i*rnd(55,85));}
+function lockSnd(){click(A.W,1800,.1,.04);setTimeout(()=>click(A.W,1200,.12,.05),260);setTimeout(()=>click(A.W,1800,.1,.04),560);setTimeout(()=>click(A.W,1200,.12,.05),820);}
+function thud(v=.4){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(90,t);o.frequency.exponentialRampToValueAtTime(45,t+.15);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(A.W);o.start(t);o.stop(t+.3);}
+function step(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=500;const g=ac.createGain();g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.09);s.connect(f).connect(g).connect(A.W);s.start(t,Math.random()*2);s.stop(t+.1);}
+function honk(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const d of[0,.32]){for(const f of[420,520]){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.05,t+d+.02);g.gain.setValueAtTime(.05,t+d+.2);g.gain.linearRampToValueAtTime(0,t+d+.24);const lp=ac.createBiquadFilter();lp.frequency.value=1800;o.connect(lp).connect(g).connect(au.taxi);o.start(t+d);o.stop(t+d+.3);}}}
+function ding(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const [f,d] of[[988,0],[1319,.12]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.05,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.25);o.connect(g).connect(au.spk);o.start(t+d);o.stop(t+d+.3);}}
+function duda(id,gain=1.25){if(!A.voz||!A.vmap[id]||clock-S.lastDuda<3)return 0;S.lastDuda=clock;return A.say(id,au.duda,{gain,rate:.97});}
+
+/* ---------- UI: notas de lo revisado, notificaciones, reloj ---------- */
+const recs=document.getElementById('recs'),notis=document.getElementById('notis'),reloj=document.getElementById('reloj'),mira=document.getElementById('mira'),etiq=document.getElementById('etiq');
+const ITEMS={perillas:'Las 4 perillas',valvula:'La llave del balón',enchufe:'El hervidor',puerta:'La puerta'};
+const CONF=[.92,.8,.68,.57,.47,.39,.32,.27,.23,.2];
+function nota(id){const it=S.items[id];let el=recs.querySelector(`[data-id="${id}"]`);if(!el){el=document.createElement('div');el.className='rec';el.dataset.id=id;recs.appendChild(el);}
+  const c=CONF[Math.min(it.n-1,CONF.length-1)];el.innerHTML=`<b>${ITEMS[id]}</b><small>${id==='puerta'?'con llave':id==='enchufe'?'desenchufado':'cerrada'+(id==='perillas'?'s':'')} · revisado ${it.n} ${it.n===1?'vez':'veces'}</small><i style="--c:${Math.round(c*100)}%"></i><small>¿seguro? ${Math.round(c*100)}%</small>`;
+  it.conf=c;it.at=clock;el.style.filter=`blur(${((1-c)*2.2).toFixed(2)}px)`;el.style.opacity=(.45+.55*c).toFixed(2);}
+function noti(quien,txt){const d=document.createElement('div');d.className='noti';d.innerHTML=`<b>${quien}</b>${txt}`;notis.prepend(d);while(notis.children.length>3)notis.lastChild.remove();ding();}
+
+/* ---------- acciones ---------- */
+function ir(dest,dur=1.15,then){if(S.walk)return;S.walk={from:camPos.clone(),to:P[dest].pos.clone(),y0:baseYaw+look.yaw,y1:P[dest].yaw,p0:basePitch+look.pitch,p1:P[dest].pitch,t0:clock,dur,dest,then};S.at='camino';S.nextStep=clock;}
+function alcanzar(target,dur,mid,fin){S.act={target:target.clone(),t0:clock,dur,mid,fin,midDone:false};}
+function revisado(id){const it=S.items[id];it.n++;S.checks++;S.marks.push([clock,id]);nota(id);
+  const c=it.conf;S.A=Math.max(.05,S.A*(1-.6*c));S.relief=clock;
+  if(S.checks>=3&&!S.said.d8&&Math.random()<.6){S.said.d8=clock;setTimeout(()=>duda('o_d8',1.1),1200);}
+  think(['Ya está.','Apagado.','Ya. Ya está.','Ok… creo.','Está bien. ¿No?','Lo vi. Lo vi.'][Math.min(S.checks-1,5)],clock+.6);}
+function accion(id){if(S.walk||S.act||S.endT>0||S.leaving)return;const at=S.at;
+  if(id==='ir-cocina')return ir('cocina');
+  if(id==='ir-enchufe')return ir('enchufe');
+  if(id[0]==='k'&&id.length===2){const i=+id[1],k=KN[i];alcanzar(k.pos,1.0,()=>{click(A.W,2800,.09,.02);k.g.rotation.z=.25;setTimeout(()=>{k.g.rotation.z=0;click(A.W,2200,.07,.02);},260);k.ok=true;
+      k.g.children[2].material.color.set(0x19c37d);},()=>{if(KN.every(k=>k.ok)){
+        // el ritual: a veces no «se siente bien» y hay que empezar de nuevo
+        if(S.items.perillas.n<3&&S.round<1&&Math.random()<.65){S.round++;duda('o_d5',1.2);KN.forEach(k=>{k.ok=false;k.g.children[2].material.color.set(0x2f6bff);});S.A=Math.min(1,S.A+.15);}
+        else{S.round=0;revisado('perillas');setTimeout(()=>KN.forEach(k=>{k.ok=false;k.g.children[2].material.color.set(0x2f6bff);}),2500);}}});return;}
+  if(id==='valvula'){alcanzar(VALVE,1.1,()=>{click(A.W,1500,.1,.04);SPOTS.valveG&&(SPOTS.valveG.rotation.y=.2);setTimeout(()=>SPOTS.valveG&&(SPOTS.valveG.rotation.y=0),300);},()=>revisado('valvula'));return;}
+  if(id==='enchufe'){alcanzar(plugG.position,1.0,()=>{click(A.W,900,.08,.03);plugG.position.y+=.02;setTimeout(()=>plugG.position.y-=.02,350);},()=>revisado('enchufe'));return;}
+  if(id==='salir'){if(at!=='puerta')return ir('puerta',1.3,()=>salir());return salir();}
+  if(id==='chapa'){if(!S.locked){alcanzar(lockOut,1.3,()=>{lockSnd();},()=>{S.locked=true;revisado('puerta');});}else alcanzar(lockOut,1.0,()=>{click(A.W,1600,.1,.04);setTimeout(()=>click(A.W,1600,.1,.04),300);},()=>revisado('puerta'));return;}
+  if(id==='manija'){alcanzar(handleOut,1.1,()=>rattle(6),()=>{if(S.locked)revisado('puerta');else think('No está con llave.',clock+.2);});return;}
+  if(id==='entrar'){if(S.locked){alcanzar(lockOut,1.0,()=>lockSnd(),()=>{S.locked=false;abrir(true);S.vueltas++;setTimeout(()=>ir('centro',1.6),500);});}else{abrir(true);S.vueltas++;setTimeout(()=>ir('centro',1.6),400);}
+    if(S.vueltas===0)think('Solo una mirada rápida.',clock+.8);return;}
+  if(id==='irse'){if(!S.locked){think('¿Te vas a ir sin echar llave?');return;}S.leaving=clock;ir('escalera',2.4);return;}}
+function salir(){abrir(true);setTimeout(()=>ir('afuera',1.5,()=>{abrir(false);thud(.35);}),350);}
+function abrir(v){S.doorT=v?1:0;if(v)click(A.W,700,.06,.12);}
+
+/* ---------- estado ---------- */
+let started=false,ready=false,t0=0,clock=0;const S={};
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{A:.32,at:'centro',walk:null,act:null,items:{perillas:{n:0,conf:0,at:-99},valvula:{n:0,conf:0,at:-99},enchufe:{n:0,conf:0,at:-99},puerta:{n:0,conf:0,at:-99}},
+    checks:0,marks:[],samples:[],round:0,locked:false,doorT:0,door:0,vueltas:0,leaving:0,said:{},thought:'',thoughtT:-99,endT:-1,lastDuda:-9,relief:-9,nextDuda:12,nextFire:30,fire:-9,min:7*60+42,nextMin:0,nextTick:0,nextBeat:0,lastSample:0,taxi:'espera'});
+  recs.innerHTML='';notis.innerHTML='';camPos.copy(P.centro.pos);baseYaw=P.centro.yaw;basePitch=P.centro.pitch;look.yaw=0;look.pitch=0;
+  KN.forEach(k=>{k.ok=false;k.g.rotation.z=0;});hinge.rotation.y=0;U.end(false);U.negro(0);U.think('');}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000*(XS||1);clock=t;G.uTime.value=t;look.step();
+  if(DBG){look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||0);if(Q.has('at')){const p=P[Q.get('at')];camPos.copy(p.pos);baseYaw=p.yaw;basePitch=p.pitch;S.at=Q.get('at');}
+    if(Q.has('reach')){const tg=[...KN.map(k=>k.pos),VALVE,lockOut][+Q.get('reach')];S.act={target:tg,t0:t-.5,dur:1,midDone:true};}if(Q.has('A'))S.A=+Q.get('A');if(Q.has('door'))S.doorT=S.door=+Q.get('door');}
+  const ac=A.ac;
+
+  // ---- guion: el mundo sigue sin ti ----
+  at('n1',t>3,()=>noti('Taxi','Tu conductor llegó. Toyota Yaris blanco · ABK-382'));
+  at('th0',t>6,()=>think('Ya. Llaves, celular… Me voy.'));
+  at('d1',t>13,()=>duda('o_d1'));
+  at('th1',t>15.5,()=>think('El gas. ¿Lo apagué?'));
+  at('h1',t>24,()=>honk());
+  at('tx1',t>42,()=>{noti('Llamada · Taxi','Conductor');A.say('o_tx1',au.spk,{gain:1.3});});
+  at('jefa',t>70,()=>{noti('Carla (trabajo)','Nota de voz · 0:06');A.say('o_jefa',au.spk,{gain:1.2,delay:.6});});
+  at('h2',t>82,()=>honk());
+  at('tx2',t>100,()=>{noti('Llamada · Taxi','Conductor');A.say('o_tx2',au.spk,{gain:1.3});});
+  at('h3',t>118,()=>honk());
+  at('tx3',t>140,()=>{if(S.leaving)return;noti('Llamada · Taxi','Conductor');A.say('o_tx3',au.spk,{gain:1.3});S.taxi='cancelado';setTimeout(()=>noti('Taxi','Viaje cancelado. Se cobró S/ 5,00 de penalidad.'),4200);});
+  at('forzado',t>235&&!S.leaving,()=>{S.endT=t;S.final='nunca';});
+  // al bajar la escalera: la ansiedad sube… y baja sola
+  if(S.leaving){const e=t-S.leaving;
+    at('l1',e>.6,()=>duda('o_d7',1.35));at('l2',e>4.2,()=>{S.lastDuda=-9;duda('o_d4',1.25);});at('l3',e>9,()=>think('No vuelvas. Aguanta la duda.'));at('l4',e>15,()=>{S.lastDuda=-9;duda('o_d1',.7);});
+    at('l5',e>20,()=>think('…Sigue ahí. Pero más bajito.'));at('fin',e>27,()=>{S.endT=t;S.final=S.taxi==='cancelado'?'tarde':'salio';});}
+
+  // ---- reloj: una hora de la mañana se va en cuatro minutos ----
+  if(t>S.nextMin){S.nextMin=t+4;S.min++;reloj.firstChild.nodeValue=`${Math.floor(S.min/60)}:${String(S.min%60).padStart(2,'0')}`;}
+
+  // ---- la duda crece sola; cada revisión alivia menos y vuelve más rápido ----
+  if(!S.leaving){const away=S.at==='afuera'?1.5:S.at==='camino'?1.1:1;S.A=clamp(S.A+dt*(.016+.006*S.checks)*away,0,1);}
+  else{const e=t-S.leaving;S.A=e<6?lerp(S._Al??(S._Al=S.A),.97,ss(0,6,e)):.97*Math.exp(-(e-6)/8)+.08;}
+  if(!S.leaving&&t>S.nextDuda&&S.A>.42&&!S.act){const pool=S.at==='afuera'?['o_d1','o_d2','o_d7','o_d4']:['o_d2','o_d3','o_d6','o_d7','o_d1'];if(S.A>.8)pool.push('o_d4','o_d4');
+    if(duda(pool[Math.floor(Math.random()*pool.length)],lerp(.9,1.4,S.A)))S.nextDuda=t+lerp(14,6,S.A)*rnd(.8,1.2);}
+  // la imagen que se mete: la cocina en llamas, medio segundo
+  if(!S.leaving&&S.A>.78&&t>S.nextFire&&S.at!=='cocina'){S.fire=t;S.nextFire=t+rnd(16,24);if(!S.said.fT){S.said.fT=t;think('¿Y si…?',t+.8);}}
+  const fk=t-S.fire<.55?Math.sin(Math.PI*(t-S.fire)/.55):0;fireL.intensity=fk*(8+4*Math.random());fires.forEach((f,i)=>{f.material.opacity=fk*rnd(.5,1);f.scale.set(.35,.6+Math.random()*.4,1);});
+  // muestras para la curva final
+  if(t-S.lastSample>.5){S.lastSample=t;S.samples.push([t,S.A]);}
+
+  // ---- caminar ----
+  if(S.walk){const w=S.walk,k=ss(w.t0,w.t0+w.dur,t);camPos.lerpVectors(w.from,w.to,k);
+    let dy=w.y1-w.y0;while(dy>Math.PI)dy-=2*Math.PI;while(dy<-Math.PI)dy+=2*Math.PI;baseYaw=w.y0+dy*k;basePitch=lerp(w.p0,w.p1,k);look.yaw=lerp(look.yaw,0,.2);look.pitch=lerp(look.pitch,0,.2);
+    if(t>S.nextStep&&k<.95){S.nextStep=t+.42;step();}
+    if(k>=1){S.at=w.dest;S.walk=null;look.yaw=0;look.pitch=0;w.then&&w.then();}}
+  const bob=S.walk?Math.abs(Math.sin((t-S.walk.t0)*7.5))*.025:0;
+  // puerta
+  S.door=lerp(S.door,S.doorT,1-Math.exp(-dt*5));hinge.rotation.y=-S.door*1.45;
+
+  // ---- la mano: va hasta lo que revisas ----
+  if(S.act){const a=S.act,e=(t-a.t0)/a.dur;if(!a.midDone&&e>.5){a.midDone=true;a.mid&&a.mid();}if(e>=1){S.act=null;a.fin&&a.fin();}}
+  if(HR){let k=0,off=V(0,0,0);if(S.act){const a=S.act,e=(t-a.t0)/a.dur;k=e<.45?ss(0,.45,e):e<.65?1:1-ss(.65,1,e);
+      const tl=cam.worldToLocal(a.target.clone());const tip=HAND_REST.clone().add(V(-.02,.03,-.17));off=tl.sub(tip).multiplyScalar(k);off.add(V(0,0,.015*Math.sin(t*40)*k*S.A));}
+    H.move(HR,off);H.pose(HR,agarre(.15+.35*k,0));HR.grp.visible=k>.02;}
+
+  // ---- cámara ----
+  cam.position.copy(camPos).add(V(0,bob+.003*Math.sin(t*1.7),0));
+  cam.quaternion.setFromEuler(new THREE.Euler(clamp(basePitch+look.pitch,-1.2,.8),baseYaw+look.yaw,0,'YXZ'));A.listener(cam);
+
+  // ---- cuerpo ----
+  const Aa=S.A;
+  if(ac){const bpm=lerp(74,118,Aa);if(t>S.nextBeat){S.nextBeat=t+60/bpm;if(Aa>.55)A.beat(clamp((Aa-.5)*1.3,0,.6));}if(t>S.nextTick){S.nextTick=t+1;click(au.clock,3200,.035,.02);}}
+  G.uTunnel.value=.3*ss(.55,1,Aa);G.uSat.value=lerp(1.02,.82,Aa);G.uVig.value=.3+.25*Aa;G.uAb.value=.25*ss(.6,1,Aa);G.uGrain.value=.03+.02*Aa;G.uCon.value=1+.06*Aa;G.uTint.value.setRGB(1,1-.03*Aa,1-.06*Aa);
+
+  // ---- interfaz ----
+  const ap=!S.walk&&!S.act&&!S.leaving?apuntado():null;mira.classList.toggle('sobre',!!ap);etiq.textContent=ap?ap.label:'';
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+2.8)S.thought='';}else if(!S.thought)U.think('');
+  U.hint(t>1&&t<6?'mueve el ratón para mirar':S.checks===0&&t>16&&t<40?'mira la cocina y haz clic para ir a revisar':
+    S.at==='cocina'&&S.checks===0?'clic en cada perilla · también en la llave del balón':S.at==='afuera'&&!S.locked&&!S.said.lk?'clic en la chapa para echar llave':
+    S.at==='afuera'&&S.locked&&S.vueltas===0&&S.checks<6?'bajar la escalera… o volver a revisar':'');
+  if(S.locked)S.said.lk=S.said.lk||t;
+  if(S.endT>0){U.negro(ss(S.endT,S.endT+2.5,t));if(t>S.endT+2.8&&!U.ended()){finalTxt();U.end(true);}}
+  composer.render();}
+requestAnimationFrame(frame);
+
+/* ---------- final: tu curva de la mañana ---------- */
+function finalTxt(){const n=S.checks,v=S.vueltas;const hh=`${Math.floor(S.min/60)}:${String(S.min%60).padStart(2,'0')}`;
+  document.getElementById('tu').textContent=S.final==='nunca'?`Son las ${hh}. Revisaste ${n} ${n===1?'vez':'veces'} y no llegaste a salir.`:
+    S.final==='tarde'?`Revisaste ${n} ${n===1?'vez':'veces'}${v?` y volviste a entrar ${v} ${v===1?'vez':'veces'}`:''}. El taxi se fue; llegaste tarde a la reunión.`:
+    `Revisaste ${n} ${n===1?'vez':'veces'}${v?` y volviste a entrar ${v} ${v===1?'vez':'veces'}`:''}. Bajaste la escalera con la duda encima, y la duda bajó sola.`;
+  const c=document.getElementById('curva'),g=c.getContext('2d'),Wc=c.width,Hc=c.height;g.clearRect(0,0,Wc,Hc);const T=Math.max(10,S.samples.at(-1)?.[0]||10);
+  g.strokeStyle='#e7e0d2';g.lineWidth=2;for(let i=1;i<4;i++){g.beginPath();g.moveTo(0,Hc*i/4);g.lineTo(Wc,Hc*i/4);g.stroke();}
+  g.font='500 24px "JetBrains Mono", monospace';g.fillStyle='#8a8d94';g.fillText('ansiedad',16,32);
+  for(const [tm,id] of S.marks){const x=tm/T*Wc;g.strokeStyle='rgba(47,107,255,.5)';g.lineWidth=3;g.setLineDash([6,8]);g.beginPath();g.moveTo(x,0);g.lineTo(x,Hc);g.stroke();g.setLineDash([]);g.fillStyle='#2f6bff';g.fillText('✓',x+6,Hc-14);}
+  if(S.leaving){const x=S.leaving/T*Wc;g.fillStyle='rgba(255,106,19,.08)';g.fillRect(x,0,Wc-x,Hc);g.fillStyle='#ff6a13';g.fillText('bajaste sin volver',x+10,64);}
+  g.strokeStyle='#14161b';g.lineWidth=5;g.lineJoin='round';g.beginPath();S.samples.forEach(([tm,a],i)=>{const x=tm/T*Wc,y=Hc-12-a*(Hc-40);i?g.lineTo(x,y):g.moveTo(x,y);});g.stroke();}
+
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Ponerse la mochila';document.getElementById('load').textContent='';
+  if(DBG||XS){document.getElementById('intro').classList.add('gone');if(XS){setupAudio();window._S=S;window._acc=accion;}started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

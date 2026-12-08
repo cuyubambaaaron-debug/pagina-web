@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Oye — Oigo cosas que los demás no oyen · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200;0,6..72,300;0,6..72,800;1,6..72,300&family=JetBrains+Mono:wght@300;500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--noche:#07090c;--foco:#ffc27a;--hueso:#ece6da;--nar:#ff7a1a;--gris:#8a8f9c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--hueso);
+  background:radial-gradient(38% 46% at 50% 0%,rgba(255,194,122,.28),transparent 70%),linear-gradient(90deg,var(--noche) 70%,#000 70% 71%,#0c0e12 71%),var(--noche);transition:opacity 1.4s}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:500 .78rem 'JetBrains Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1000px;display:grid;grid-template-columns:auto 1fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr;gap:2vh}}
+.ondas{width:clamp(150px,22vw,300px);overflow:visible}
+.ondas circle{fill:none;stroke:var(--hueso);stroke-width:2;opacity:0;transform-origin:150px 150px;animation:onda 4.5s ease-out infinite}
+.ondas circle:nth-child(2){animation-delay:1.5s}.ondas circle:nth-child(3){animation-delay:3s}
+.ondas text{font:300 64px 'Newsreader',serif;fill:var(--nar);font-style:italic}
+@keyframes onda{0%{opacity:.8;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
+.k{font:500 .72rem 'JetBrains Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.6rem)/1 'Newsreader',serif;letter-spacing:-.03em;margin:.35em 0 .45em}
+h1 i{font-style:italic;font-weight:300;color:var(--foco)}
+p{font:300 .88rem/1.75 'JetBrains Mono',monospace;max-width:58ch;color:#b9b6ae}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font-style:italic;color:#d8d3c8}
+button{margin-top:1.6rem;font:800 1.1rem 'Newsreader',serif;background:var(--hueso);color:#0b0e16;border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:300 .72rem 'JetBrains Mono',monospace;color:#6d7280;margin-top:.8rem;height:1em}
+#hint{position:fixed;left:50%;top:7vh;transform:translateX(-50%);z-index:8;font:500 .76rem 'JetBrains Mono',monospace;letter-spacing:.2em;text-transform:uppercase;
+  color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:34%;transform:translateX(-50%);z-index:7;font:300 italic clamp(1.3rem,2.6vw,2.2rem) 'Newsreader',serif;color:#fff;
+  text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.9}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+/* el celular en la mano */
+#cel{position:fixed;left:50%;bottom:-3vh;z-index:10;width:min(330px,80vw);height:min(640px,82vh);transform:translate(-50%,var(--y,88%)) rotate(-2deg);transition:transform .55s cubic-bezier(.2,.8,.2,1);
+  background:#0d0d0f;border-radius:44px;padding:11px;box-shadow:0 30px 80px rgba(0,0,0,.75),inset 0 0 0 2px #2a2a2e}
+#pant{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#0b1014;font-family:Figtree,sans-serif;color:#e8e8ea;display:flex;flex-direction:column}
+#pant .barra{display:flex;justify-content:space-between;padding:14px 26px 6px;font-size:13px;font-weight:600;background:#1c2329}
+#pant header{display:flex;align-items:center;gap:10px;padding:8px 14px 12px;background:#1c2329;font-weight:600}
+#pant header i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#c98a6a,#7a4a3a);display:grid;place-items:center;font-style:normal;font-size:14px}
+#pant header small{display:block;font-weight:400;font-size:11.5px;opacity:.6}
+#msgs{flex:1;padding:12px;display:flex;flex-direction:column;gap:7px;overflow:hidden;justify-content:flex-end;
+  background:radial-gradient(circle at 20% 30%,rgba(255,255,255,.025) 0 2px,transparent 3px) 0 0/22px 22px,#0b1014}
+.m{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14.5px;line-height:1.35;background:#1f2c34;animation:entra .35s ease}
+.m.yo{align-self:flex-end;background:#144d37}
+.m small{display:block;text-align:right;font-size:10.5px;opacity:.5;margin-top:2px}
+.m small b{color:#53bdeb;font-weight:400}
+@keyframes entra{from{opacity:0;transform:translateY(8px)}}
+.nota{display:flex;align-items:center;gap:9px;min-width:210px}
+.nota em{width:30px;height:30px;border-radius:50%;background:#2ea36c;display:grid;place-items:center;font-style:normal;font-size:12px}
+.nota span{flex:1;height:22px;background:repeating-linear-gradient(90deg,#6c8a96 0 2px,transparent 2px 5px);mask:linear-gradient(90deg,#000 var(--p,0%),rgba(0,0,0,.35) var(--p,0%))}
+.escr{font-size:12px;opacity:.6;padding:0 14px 4px;height:18px}
+.esc{display:flex;gap:8px;padding:8px 10px 14px}
+.esc div{flex:1;background:#1f2c34;border-radius:20px;padding:10px 14px;font-size:14.5px;min-height:40px}
+.esc div.trabado{animation:traba .5s}
+@keyframes traba{30%{opacity:.35}}
+.esc div:empty::before{content:'Mensaje';opacity:.4}
+.esc div::after{content:'';display:inline-block;width:1.5px;height:1em;background:#53bdeb;vertical-align:-2px;margin-left:1px;animation:cursor 1s steps(1) infinite}
+@keyframes cursor{50%{opacity:0}}
+.esc b{width:40px;height:40px;border-radius:50%;background:#2ea36c;display:grid;place-items:center;color:#fff;font-size:15px}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--hueso);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:900px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Newsreader',serif;letter-spacing:-.03em}
+#end h2 i{font-weight:300;color:var(--nar)}
+#end p{margin-top:1.3rem;color:#a7a399}
+#end p.ayuda{color:#e4dfd5;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Newsreader',serif;color:#0b0e16;background:var(--hueso);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:500 .7rem 'JetBrains Mono',monospace;letter-spacing:.3em;color:#5f636e}
+#end small.cr{letter-spacing:.06em;text-transform:none;opacity:.8;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f20">← Volver a Psyches AI</a><div class="box">
+  <svg class="ondas" viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="140"/><circle cx="150" cy="150" r="140"/><text x="150" y="170" text-anchor="middle">oye</text></svg>
+  <div>
+    <div class="k">Síntoma · Oigo o veo cosas</div>
+    <h1>Casi medianoche. Estás solo.<br><i>Pero hablan de ti.</i></h1>
+    <p>Ratón para mirar · mira abajo para ver tu celular y escribe con el teclado (ENTER para enviar). Dura unos tres minutos. Usa audífonos: las voces vienen de distintos lugares del cuarto.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas que oyen voces y de la simulación de Patricia Deegan, psicóloga que las oyó desde los 17 años. Cuentan que suenan como alguien real en la habitación, que comentan lo que haces y que hacer algo tan simple como contestar un mensaje se vuelve muy difícil.</p>
+    <button id="go" disabled>Cargando la cocina…</button>
+    <div id="load"></div>
+  </div>
+</div></section>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="cel"><div id="pant">
+  <div class="barra"><span id="celHora">23:47</span><span>72%</span></div>
+  <header><i>M</i><div>Mamá<small id="estado">en línea</small></div></header>
+  <div id="msgs"></div>
+  <div class="escr" id="escr"></div>
+  <div class="esc"><div id="escribe"></div><b>&#10148;</b></div>
+</div></div>
+<div id="negro"></div>
+<section id="end"><div>
+  <h2>Oigo o veo cosas<br><i>es un síntoma.</i></h2>
+  <p>Se llama alucinación auditiva: oír una voz que nadie más oye. No se parece a un pensamiento. Suena como alguien de verdad, desde un lugar del cuarto, del pasillo o pegado al oído. Muchas veces comenta lo que la persona hace, conversa sobre ella en tercera persona o la insulta. La tienen entre 6 y 8 de cada 10 personas con esquizofrenia.</p>
+  <p>En los estudios con resonancia, mientras alguien oye una voz se activan las zonas del cerebro que procesan el habla real. Una explicación muy estudiada es que el cerebro no reconoce como propia su voz interior y la vive como si viniera de afuera.</p>
+  <p>Las voces aparecen también en otros cuadros (trastorno bipolar, depresión grave, trauma, consumo de drogas, falta de sueño), e incluso en personas sin ningún trastorno. La esquizofrenia afecta a 1 de cada 300 personas en el mundo (OMS, 2022). Se trata con antipsicóticos, terapia cognitivo-conductual para psicosis y apoyo a la familia. Cuanto antes se empieza, mejor le va a la persona, y muchas se recuperan. Las personas con esquizofrenia no son peligrosas: es mucho más probable que sean víctimas de violencia que quienes la ejercen.</p>
+  <p class="ayuda">Pedir ayuda, como en el mensaje, es el primer paso. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/f20">Ver la ficha de la esquizofrenia →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Referencia: Deegan P., «Hearing Voices That Are Distressing» (simulación y currículo, 1996); OMS, ficha de esquizofrenia (2022).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t');
+const MODELS={"WoodenTable_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/WoodenTable_02/WoodenTable_02_1k.gltf","inc":{"textures/WoodenTable_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_02/WoodenTable_02_arm_1k.jpg","textures/WoodenTable_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_02/WoodenTable_02_nor_gl_1k.jpg","WoodenTable_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/WoodenTable_02/WoodenTable_02.bin","textures/WoodenTable_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/WoodenTable_02/WoodenTable_02_diff_1k.jpg"}},"dining_chair_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/dining_chair_02/dining_chair_02_1k.gltf","inc":{"dining_chair_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/dining_chair_02/dining_chair_02.bin","textures/dining_chair_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_nor_gl_1k.jpg","textures/dining_chair_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_diff_1k.jpg","textures/dining_chair_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/dining_chair_02/dining_chair_02_arm_1k.jpg"}},"vintage_electric_kettle":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_electric_kettle/vintage_electric_kettle_1k.gltf","inc":{"textures/vintage_electric_kettle_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_nor_gl_1k.jpg","textures/vintage_electric_kettle_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_diff_1k.jpg","textures/vintage_electric_kettle_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_arm_1k.jpg","vintage_electric_kettle.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_electric_kettle/vintage_electric_kettle.bin"}},"vintage_microwave":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_microwave/vintage_microwave_1k.gltf","inc":{"textures/vintage_microwave_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microwave/vintage_microwave_nor_gl_1k.jpg","textures/vintage_microwave_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microwave/vintage_microwave_diff_1k.jpg","textures/vintage_microwave_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_microwave/vintage_microwave_arm_1k.jpg","vintage_microwave.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_microwave/vintage_microwave.bin"}},"wall_clock":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/wall_clock/wall_clock_1k.gltf","inc":{"textures/wall_clock_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_nor_gl_1k.jpg","textures/wall_clock_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_diff_1k.jpg","textures/wall_clock_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_arm_1k.jpg","textures/wall_clock_glass_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/wall_clock/wall_clock_glass_arm_1k.jpg","wall_clock.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/wall_clock/wall_clock.bin"}},"drawer_cabinet":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/drawer_cabinet/drawer_cabinet_1k.gltf","inc":{"textures/drawer_cabinet_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_arm_1k.jpg","textures/drawer_cabinet_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_nor_gl_1k.jpg","textures/drawer_cabinet_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_diff_1k.jpg","drawer_cabinet.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/drawer_cabinet/drawer_cabinet.bin"}},"potted_plant_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf","inc":{"textures/potted_plant_01_pot_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg","textures/potted_plant_01_leaves_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg","textures/potted_plant_01_pot_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg","potted_plant_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin","textures/potted_plant_01_leaves_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg","textures/potted_plant_01_pot_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg","textures/potted_plant_01_leaves_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg"}},"tea_set_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/tea_set_01/tea_set_01_1k.gltf","inc":{"tea_set_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/tea_set_01/tea_set_01.bin","textures/tea_set_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_nor_gl_1k.jpg","textures/tea_set_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_diff_1k.jpg","textures/tea_set_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/tea_set_01/tea_set_01_arm_1k.jpg"}},"jug_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/jug_01/jug_01_1k.gltf","inc":{"jug_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/jug_01/jug_01.bin","textures/jug_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_diff_1k.jpg","textures/jug_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_nor_gl_1k.jpg","textures/jug_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/jug_01/jug_01_arm_1k.jpg"}},"hanging_industrial_lamp":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/hanging_industrial_lamp/hanging_industrial_lamp_1k.gltf","inc":{"textures/hanging_industrial_lamp_emissive_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_emissive_1k.jpg","textures/hanging_industrial_lamp_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_nor_gl_1k.jpg","textures/hanging_industrial_lamp_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_diff_1k.jpg","textures/hanging_industrial_lamp_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_arm_1k.jpg","textures/hanging_industrial_lamp_glass_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/hanging_industrial_lamp/hanging_industrial_lamp_glass_nor_gl_1k.jpg","hanging_industrial_lamp.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/hanging_industrial_lamp/hanging_industrial_lamp.bin"}},"television_02":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/television_02/television_02_1k.gltf","inc":{"textures/television_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_nor_gl_1k.jpg","textures/television_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_diff_1k.jpg","textures/television_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/television_02/television_02_arm_1k.jpg","television_02.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/television_02/television_02.bin"}},"plastic_crate_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/plastic_crate_01/plastic_crate_01_1k.gltf","inc":{"textures/plastic_crate_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_nor_gl_1k.jpg","textures/plastic_crate_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_diff_1k.jpg","textures/plastic_crate_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/plastic_crate_01/plastic_crate_01_arm_1k.jpg","plastic_crate_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/plastic_crate_01/plastic_crate_01.bin"}},"Sofa_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Sofa_01/Sofa_01_1k.gltf","inc":{"textures/Sofa_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_diff_1k.jpg","textures/Sofa_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_nor_gl_1k.jpg","Sofa_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Sofa_01/Sofa_01.bin","textures/Sofa_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_arm_1k.jpg"}}};
+const VOZ={"v_a1":[0.0,0.52],"v_a2":[0.92,0.842],"v_a3":[2.162,1.52],"v_b1":[4.082,0.95],"v_b2":[5.432,1.089],"v_b3":[6.921,0.635],"v_b4":[7.956,1.028],"v_c1":[9.384,0.922],"v_c10":[10.706,1.014],"v_c11":[12.12,1.665],"v_c12":[14.185,1.413],"v_c2":[15.998,2.182],"v_c3":[18.58,2.081],"v_c4":[21.061,1.406],"v_c5":[22.867,0.835],"v_c6":[24.103,0.671],"v_c7":[25.173,1.768],"v_c8":[27.341,0.629],"v_mama":[28.369,5.611],"v_oye1":[34.38,0.449],"v_oye2":[35.229,0.447],"v_tv1":[36.076,4.44],"v_tv2":[40.917,4.438],"v_tv3":[45.755,5.374]};
+
+const {scene,cam,composer,bloom,G,cv}=motor({exposure:1.25,fov:62,bg:0x020305,bloom:[.45,.6,.82]});
+const {manager,pbr,prep}=cargador(MODELS);
+const U=ui();
+
+/* ---------- la cocina-comedor (x -2..2, z -1.9..2, alto 2.45) y el pasillo a la derecha ---------- */
+const RX0=-2,RX1=2,RZ0=-1.9,RZ1=2,RH=2.45;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xd8d0bf,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('floor_tiles_06',3),color:0xbdb6aa,roughness:.55});
+const ceilM=new THREE.MeshStandardMaterial({color:0xe6e1d8,roughness:1});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+function box(w,h,d,mat,x,y,z){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;scene.add(m);return m;}
+const W=RX1-RX0,D=RZ1-RZ0,ZC=(RZ0+RZ1)/2;
+plane(W,D,floorM,V(0,0,ZC),[-Math.PI/2,0,0]);plane(W,D,ceilM,V(0,RH,ZC),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);
+plane(D,RH,wallM,V(RX0,RH/2,ZC),[0,Math.PI/2,0]);
+// pared de adelante con ventana (x -.3..0.9, y .95..2.05)
+const WX0=-.3,WX1=.9,WY0=.95,WY1=2.05;
+plane(WX0-RX0,RH,wallM,V((RX0+WX0)/2,RH/2,RZ0),[0,0,0]);plane(RX1-WX1,RH,wallM,V((RX1+WX1)/2,RH/2,RZ0),[0,0,0]);
+plane(WX1-WX0,WY0,wallM,V((WX0+WX1)/2,WY0/2,RZ0),[0,0,0]);plane(WX1-WX0,RH-WY1,wallM,V((WX0+WX1)/2,(RH+WY1)/2,RZ0),[0,0,0]);
+const frameM=new THREE.MeshStandardMaterial({color:0x8a8f96,roughness:.4,metalness:.7});
+box(WX1-WX0+.08,.05,.08,frameM,(WX0+WX1)/2,WY0,RZ0);box(WX1-WX0+.08,.05,.08,frameM,(WX0+WX1)/2,WY1,RZ0);box(.05,WY1-WY0,.08,frameM,WX0,(WY0+WY1)/2,RZ0);box(.05,WY1-WY0,.08,frameM,WX1,(WY0+WY1)/2,RZ0);box(.035,WY1-WY0,.06,frameM,(WX0+WX1)/2,(WY0+WY1)/2,RZ0);
+const glass=new THREE.Mesh(new THREE.PlaneGeometry(WX1-WX0,WY1-WY0),new THREE.MeshStandardMaterial({color:0x0a1018,roughness:.03,metalness:.95,transparent:true,opacity:.28}));glass.position.set((WX0+WX1)/2,(WY0+WY1)/2,RZ0-.005);scene.add(glass);
+// afuera: el edificio de enfrente, con algunas ventanas prendidas
+const fach=lienzo(512,512);{const g=fach.g;g.fillStyle='#0b0d12';g.fillRect(0,0,512,512);for(let j=0;j<9;j++)for(let i=0;i<7;i++){const on=Math.random()<.22;g.fillStyle=on?(Math.random()<.7?'#ffcf8a':'#9ec0ff'):'#06070a';g.fillRect(i*73+14,j*56+12,44,30);
+  if(on&&Math.random()<.5){g.fillStyle='rgba(0,0,0,.5)';g.fillRect(i*73+14,j*56+12,22,30);}}fach.t.needsUpdate=true;}
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(16,16),new THREE.MeshBasicMaterial({map:fach.t,color:0x9a9a9a}));outside.position.set(.3,1,-12);scene.add(outside);
+const skyb=new THREE.Mesh(new THREE.PlaneGeometry(40,20),new THREE.MeshBasicMaterial({color:0x0c1424}));skyb.position.set(0,12,-14);scene.add(skyb);
+// pared derecha con el vano al pasillo (z -.75..+.25, alto 2.1)
+const HZ0=-.75,HZ1=.25,HH=2.1;
+plane(HZ0-RZ0,RH,wallM,V(RX1,RH/2,(RZ0+HZ0)/2),[0,-Math.PI/2,0]);plane(RZ1-HZ1,RH,wallM,V(RX1,RH/2,(HZ1+RZ1)/2),[0,-Math.PI/2,0]);plane(HZ1-HZ0,RH-HH,wallM,V(RX1,(RH+HH)/2,(HZ0+HZ1)/2),[0,-Math.PI/2,0]);
+const jambM=new THREE.MeshStandardMaterial({color:0xece6da,roughness:.6});
+box(.12,HH,.05,jambM,RX1,HH/2,HZ0-.02);box(.12,HH,.05,jambM,RX1,HH/2,HZ1+.02);box(.12,.05,HZ1-HZ0+.1,jambM,RX1,HH+.02,(HZ0+HZ1)/2);
+// el pasillo: 4 m hacia la derecha, oscuro, con dos puertas
+const PX1=6.2,PW=HZ1-HZ0,PZ=(HZ0+HZ1)/2;
+plane(PX1-RX1,PW,floorM,V((RX1+PX1)/2,0,PZ),[-Math.PI/2,0,0]);plane(PX1-RX1,PW,ceilM,V((RX1+PX1)/2,HH+.15,PZ),[Math.PI/2,0,0]);
+plane(PX1-RX1,HH+.15,wallM,V((RX1+PX1)/2,(HH+.15)/2,HZ0),[0,0,0]);plane(PX1-RX1,HH+.15,wallM,V((RX1+PX1)/2,(HH+.15)/2,HZ1),[0,Math.PI,0]);
+plane(PW,HH+.15,wallM,V(PX1,(HH+.15)/2,PZ),[0,-Math.PI/2,0]);
+const doorM=new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0xe8e1d3,roughness:.6});
+// puerta del baño al fondo, con luz por debajo
+const doorEnd=box(.04,2.0,.82,doorM,PX1-.03,1.0,PZ);
+const gap=new THREE.Mesh(new THREE.PlaneGeometry(.78,.012),new THREE.MeshBasicMaterial({color:0xdfe8ff}));gap.position.set(PX1-.055,.007,PZ);gap.rotation.y=-Math.PI/2;scene.add(gap);
+const gapL=new THREE.PointLight(0xcfe0ff,.35,1.6,2);gapL.position.set(PX1-.25,.05,PZ);scene.add(gapL);
+// puerta del cuarto, entreabierta, a medio pasillo (la oscuridad de adentro)
+const dpiv=new THREE.Group();dpiv.position.set(3.7,0,HZ1);scene.add(dpiv);
+const dr=new THREE.Mesh(new THREE.BoxGeometry(.8,2.0,.04),doorM);dr.position.set(.4,1.0,0);dr.castShadow=true;dpiv.add(dr);dpiv.rotation.y=-.35;
+const darkIn=new THREE.Mesh(new THREE.PlaneGeometry(.82,2.0),new THREE.MeshBasicMaterial({color:0x000000}));darkIn.position.set(4.1,1.0,HZ1+.004);darkIn.rotation.y=Math.PI;scene.add(darkIn);
+// interruptor y un cuadro torcido en el pasillo
+box(.02,.12,.08,jambM,RX1+.03,1.15,HZ0+.12);
+
+/* ---------- cocina ---------- */
+const woodM=new THREE.MeshStandardMaterial({...pbr('kitchen_wood',1),roughness:.6});
+const topM=new THREE.MeshStandardMaterial({...pbr('granite_tile',1),color:0x6d6a66,roughness:.35});
+box(.62,.86,2.4,woodM,RX0+.31,.43,-.6);box(.65,.04,2.44,topM,RX0+.325,.88,-.6);
+box(.36,.7,2.4,woodM,RX0+.18,1.85,-.6);                                     // alacenas
+const tileM=new THREE.MeshStandardMaterial({...pbr('square_tiles_02',3),color:0xe8e4da,roughness:.25});plane(2.4,.65,tileM,V(RX0+.004,1.23,-.6),[0,Math.PI/2,0]);
+// refrigeradora (zumba)
+const frM=new THREE.MeshStandardMaterial({color:0xe9e7e2,roughness:.3,metalness:.15});
+const fridge=new THREE.Mesh(new RoundedBoxGeometry(.7,1.75,.68,3,.04),frM);fridge.position.set(RX0+.38,.875,1.0);fridge.castShadow=fridge.receiveShadow=true;scene.add(fridge);
+box(.03,.5,.03,frameM,RX0+.75,1.25,.75);box(.03,.3,.03,frameM,RX0+.75,.5,.75);
+// reloj del microondas
+const mw=lienzo(256,80);function drawMw(txt){const g=mw.g;g.fillStyle='#030805';g.fillRect(0,0,256,80);g.font='700 54px "JetBrains Mono", monospace';g.textAlign='center';g.textBaseline='middle';g.shadowColor='#2bff8a';g.shadowBlur=10;g.fillStyle='#46ff9e';g.fillText(txt,128,44);g.shadowBlur=0;mw.t.needsUpdate=true;}
+drawMw('23:47');
+// mesa y silla vacía enfrente
+const tableTop=.76;
+const tbM=new THREE.MeshStandardMaterial({...pbr('wood_table_001',1),roughness:.5});
+box(1.1,.04,.8,tbM,0,tableTop-.02,-.45);for(const [x,z] of[[-.5,-.8],[.5,-.8],[-.5,-.1],[.5,-.1]])box(.05,tableTop-.04,.05,tbM,x,(tableTop-.04)/2,z);
+// mantel individual, plato con comida a medio comer, vaso
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(.13,.1,.02,32),new THREE.MeshStandardMaterial({color:0xf2efe8,roughness:.2}));plate.position.set(-.18,tableTop+.01,-.25);plate.castShadow=true;scene.add(plate);
+const food=new THREE.Mesh(new THREE.SphereGeometry(.07,20,12),new THREE.MeshStandardMaterial({color:0xcaa35a,roughness:.8}));food.scale.set(1,.3,.8);food.position.set(-.2,tableTop+.03,-.27);scene.add(food);
+const rice=new THREE.Mesh(new THREE.SphereGeometry(.06,20,12),new THREE.MeshStandardMaterial({color:0xf4f0e6,roughness:.9}));rice.scale.set(1,.45,1);rice.position.set(-.12,tableTop+.03,-.22);scene.add(rice);
+const fork=box(.012,.004,.17,frameM,-.02,tableTop+.003,-.24);fork.rotation.y=.3;
+const glassC=new THREE.Mesh(new THREE.CylinderGeometry(.035,.03,.11,20,1,true),new THREE.MeshStandardMaterial({color:0xddeeff,roughness:.05,transparent:true,opacity:.35,side:THREE.DoubleSide}));glassC.position.set(.22,tableTop+.055,-.32);scene.add(glassC);
+
+/* ---------- luces ---------- */
+const bulb=new THREE.SpotLight(0xffc27a,14,6,.95,.55,1.4);bulb.position.set(0,2.0,-.45);bulb.target.position.set(0,0,-.45);bulb.castShadow=true;bulb.shadow.mapSize.set(1024,1024);bulb.shadow.bias=-.0004;bulb.shadow.radius=4;scene.add(bulb,bulb.target);
+const bulbFill=new THREE.PointLight(0xffb468,2.2,7,1.6);bulbFill.position.set(0,1.85,-.45);scene.add(bulbFill);
+const bulbM=new THREE.Mesh(new THREE.SphereGeometry(.05,16,12),new THREE.MeshBasicMaterial({color:0xfff0d8}));bulbM.position.set(0,1.93,-.45);scene.add(bulbM);
+const cityL=new THREE.RectAreaLight(0x6f8fbf,1.2,WX1-WX0,WY1-WY0);cityL.position.set((WX0+WX1)/2,(WY0+WY1)/2,RZ0+.02);cityL.lookAt((WX0+WX1)/2,1,0);scene.add(cityL);
+scene.add(new THREE.HemisphereLight(0x2a3346,0x120e0a,.25));
+const fridgeLed=new THREE.PointLight(0x9ec8ff,.06,.8,2);fridgeLed.position.set(RX0+.8,1.6,1.0);scene.add(fridgeLed);
+
+function placeProps(){
+  const lamp=prep('hanging_industrial_lamp',.42);if(lamp){const bb=new THREE.Box3().setFromObject(lamp);lamp.position.set(0,RH-(bb.max.y-bb.min.y),-.45);scene.add(lamp);
+    const h=new THREE.Box3().setFromObject(lamp).min.y;bulb.position.y=h+.02;bulbFill.position.y=h-.05;bulbM.position.y=h+.03;}
+  const ch=prep('dining_chair_02',.48);if(ch){ch.position.set(0,0,-1.12);scene.add(ch);}
+  const k=prep('vintage_electric_kettle',.24);if(k){k.position.set(RX0+.3,.9,-1.3);k.rotation.y=.6;scene.add(k);}
+  const m=prep('vintage_microwave',.52);if(m){m.position.set(RX0+.33,.9,-.2);m.rotation.y=Math.PI/2;scene.add(m);
+    const bb=new THREE.Box3().setFromObject(m);const sc=new THREE.Mesh(new THREE.PlaneGeometry(.09,.028),new THREE.MeshBasicMaterial({map:mw.t,toneMapped:false}));sc.position.set(bb.max.x+.002,bb.min.y+(bb.max.y-bb.min.y)*.72,bb.max.z-.07);sc.rotation.y=Math.PI/2;scene.add(sc);}
+  const ts=prep('tea_set_01',.3);if(ts){ts.position.set(RX0+.32,.9,-.9);scene.add(ts);}
+  const j=prep('jug_01',.14);if(j){j.position.set(.32,tableTop,-.62);scene.add(j);}
+  const c=prep('wall_clock',.32);if(c){c.position.set(-1.15,1.8,RZ0+.02);scene.add(c);
+    const bb=new THREE.Box3().setFromObject(c),sz=bb.getSize(V(0,0,0));if(sz.z>sz.x)c.rotation.y=Math.PI/2;}
+  const pl=prep('potted_plant_01',.35);if(pl){pl.position.set(1.55,0,-1.55);scene.add(pl);}
+  const dc=prep('drawer_cabinet',.7);if(dc){dc.position.set(1.62,0,1.35);dc.rotation.y=-Math.PI/2;scene.add(dc);}
+  const cr=prep('plastic_crate_01',.4);if(cr){cr.position.set(RX0+.4,0,1.75);scene.add(cr);}
+}
+
+/* ---------- controles ---------- */
+const look=mirar(cv,{yaw:[-1.75,1.75],pitch:[-.75,.7]});
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended()){restart();return;}
+  if(S.endT>0)return;
+  if(e.key==='Enter'){e.preventDefault();enviar();return;}
+  if(e.key==='Backspace'){e.preventDefault();return;}
+  if(e.key.length===1){e.preventDefault();teclea();}});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv)cv.requestPointerLock?.();});
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+// de dónde vienen: el pasillo, el fondo del pasillo, detrás de ti, la ventana, la pared del vecino
+const ANCH={pasillo:V(2.9,1.55,-.2),fondo:V(5.6,1.5,-.25),atras:V(-.4,1.3,1.6),ventana:V(.3,1.5,-2.6),rincon:V(-1.6,1.4,-1.5)};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.38;
+  // nevera, reloj, ciudad
+  au.fr=A.at(V(RX0+.4,1.0,1.0),{ref:.8});au.fr.connect(A.W);
+  for(const [f,g] of[[50,.018],[100,.012],[150,.004]]){const o=ac.createOscillator();o.frequency.value=f;const gg=ac.createGain();gg.gain.value=g;o.connect(gg).connect(au.fr);o.start();}
+  au.city=A.at(V(.3,1.4,-3),{ref:2});au.city.connect(A.W);A.loop(A.brown(6),{f:300,gain:.12,out:au.city});
+  au.clock=A.at(V(-1.15,1.8,RZ0),{ref:.8});au.clock.connect(A.W);
+  // la tele del vecino, a través de la pared
+  au.wall=A.at(V(0,1.3,RZ1+.6),{ref:1.5});au.wallLP=ac.createBiquadFilter();au.wallLP.type='lowpass';au.wallLP.frequency.value=650;au.wallIn=ac.createGain();au.wallIn.gain.value=.9;au.wallIn.connect(au.wallLP).connect(au.wall).connect(A.W);
+  // voces: cada una en su lugar, con el eco del cuarto
+  au.v={};for(const k in ANCH){const p=A.at(ANCH[k],{ref:1.2,roll:1});p.connect(A.W);const r=ac.createGain();r.gain.value=k==='fondo'||k==='pasillo'?.9:.4;p.connect(r).connect(A.rev);au.v[k]=p;}
+  // pegada al oído: casi sin eco
+  au.ear={};for(const [k,pn] of[['der',.85],['izq',-.85]]){const p=ac.createStereoPanner();p.pan.value=pn;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=220;hp.connect(p).connect(A.M);au.ear[k]=hp;}
+  // altavoz del celular
+  au.spk=ac.createGain();au.spk.gain.value=1.4;const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=380;const lp=ac.createBiquadFilter();lp.frequency.value=5000;au.spk.connect(hp).connect(lp).connect(A.M);
+  au.heart=0;
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function tick(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='highpass';f.frequency.value=3200;const g=ac.createGain();
+  g.gain.setValueAtTime(.06,t);g.gain.exponentialRampToValueAtTime(.0001,t+.02);s.connect(f).connect(g).connect(au.clock);s.start(t,Math.random()*2);s.stop(t+.03);}
+function blip(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const [f,d] of[[880,0],[1320,.09]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.06,t+d+.01);g.gain.exponentialRampToValueAtTime(.001,t+d+.15);o.connect(g).connect(au.spk);o.start(t+d);o.stop(t+d+.2);}}
+function keyClick(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,s=ac.createBufferSource();s.buffer=A.nb;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=2600;f.Q.value=2;const g=ac.createGain();g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.02);s.connect(f).connect(g).connect(A.M);s.start(t,Math.random()*2);s.stop(t+.03);}
+function siren(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime,p=A.at(V(-14,2,-20),{ref:6});p.connect(A.W);const o=ac.createOscillator(),g=ac.createGain();o.type='triangle';
+  for(let i=0;i<14;i++){o.frequency.setValueAtTime(i%2?960:720,t+i*.55);}g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+2);g.gain.setValueAtTime(.05,t+5);g.gain.linearRampToValueAtTime(0,t+7.6);
+  const lp=ac.createBiquadFilter();lp.frequency.value=1800;o.connect(lp).connect(g).connect(p);o.start(t);o.stop(t+7.8);
+  p.positionX.setValueAtTime(-14,t);p.positionX.linearRampToValueAtTime(14,t+7.6);}
+
+/* ---------- las voces ---------- */
+// cada voz sale del lugar al que NO estás mirando; si volteas hacia ella, se calla
+const playing=[];
+function fwd(){return V(0,0,-1).applyQuaternion(cam.quaternion);}
+function lejosDeLaVista(pref){const f=fwd();let best=null,bd=9;for(const k of(pref||Object.keys(ANCH))){const d=ANCH[k].clone().sub(cam.position).normalize().dot(f);if(d<bd){bd=d;best=k;}}return best;}
+function voz(id,{donde,gain=1.5,rate=1}={}){if(!A.ac||!A.voz||!A.vmap[id])return 0;const ac=A.ac,[s,d]=A.vmap[id];
+  const src=ac.createBufferSource();src.buffer=A.voz;src.playbackRate.value=rate;const g=ac.createGain();g.gain.value=gain;src.connect(g);
+  let k=donde||lejosDeLaVista();if(k==='der'||k==='izq'){g.gain.value=gain*.55;g.connect(au.ear[k]);}else g.connect(au.v[k]);
+  src.start(ac.currentTime,s,d);const item={id,k,g,end:clock+d/rate,stopped:false};playing.push(item);S.lastVoice=clock;S.voiceK=k;return d/rate;}
+// guion: líneas que se disparan por tiempo o por lo que haces
+const POOL=['v_c3','v_c4','v_c5','v_c6','v_c7','v_c8','v_c10','v_c11','v_c12','v_c2','v_oye2'];
+const LEJOS=['pasillo','fondo','atras','ventana','rincon'];
+
+/* ---------- el celular ---------- */
+const celEl=document.getElementById('cel'),msgs=document.getElementById('msgs'),esc=document.getElementById('escribe'),escr=document.getElementById('escr'),estado=document.getElementById('estado');
+const FRASES=['Sí ma, todo bien. Ya comí.','Ma, escucho voces y no me dejan en paz. ¿Puedes venir?'];
+function msg(txt,yo,h,html){const d=document.createElement('div');d.className='m'+(yo?' yo':'');if(html)d.innerHTML=html;else d.textContent=txt;const s=document.createElement('small');s.innerHTML=h+(yo?' <b>&#10003;&#10003;</b>':'');d.appendChild(s);msgs.appendChild(d);while(msgs.children.length>8)msgs.firstChild.remove();if(!yo)blip();return d;}
+function teclea(){if(S.frase>=FRASES.length||!S.canType)return;S.lastKey=clock;
+  // con las voces hablando cuesta concentrarse: a veces la tecla no entra
+  if(clock-S.lastVoice<.9&&S.I>.35&&Math.random()<.55){esc.classList.remove('trabado');void esc.offsetWidth;esc.classList.add('trabado');return;}
+  keyClick();const f=FRASES[S.frase];S.typed=Math.min(f.length,S.typed+(S.frase===0?2:3));esc.textContent=f.slice(0,S.typed);S.keys++;}
+function enviar(){if(S.frase>=FRASES.length||!S.canType)return;const f=FRASES[S.frase];if(S.typed<f.length)return;
+  msg(f,true,S.hhmm);esc.textContent='';S.typed=0;S.sent[S.frase]=clock;S.frase++;S.canType=false;S.lastKey=clock;}
+
+/* ---------- estado ---------- */
+let started=false,ready=false,t0=0,clock=0;const S={};
+function restart(){t0=performance.now();clock=0;for(const p of playing){try{p.g.gain.value=0;}catch(e){}}playing.length=0;
+  Object.assign(S,{I:0,frase:0,typed:0,keys:0,canType:false,sent:[],lastVoice:-99,voiceK:'',lastKey:0,said:{},nextPool:0,thought:'',thoughtT:-99,celUp:0,hhmm:'23:47',min:23*60+47,
+    reply:[],noteT:-1,noteStart:0,noteDur:6,endT:-1,looked:0,nextTick:0,nextTv:2,nextBeat:0});
+  msgs.innerHTML='';esc.textContent='';escr.textContent='';estado.textContent='en línea';look.yaw=0;look.pitch=-.32;U.end(false);U.negro(0);U.think('');}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();const camBase=V(0,1.18,.32);
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000;clock=t;G.uTime.value=t;look.step();
+  if(DBG){look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||0);}
+  const ac=A.ac;
+  // cámara sentada a la mesa, con la respiración
+  cam.position.copy(camBase).add(V(0,.004*Math.sin(t*1.6),0));
+  cam.quaternion.setFromEuler(new THREE.Euler(look.pitch,look.yaw,.004*Math.sin(t*.5),'YXZ'));A.listener(cam);
+
+  // el celular: lo ves cuando miras abajo
+  const down=look.pitch<-.16&&Math.abs(look.yaw)<.7;S.celUp=lerp(S.celUp,down?1:0,1-Math.exp(-dt*7));
+  celEl.style.setProperty('--y',lerp(88,0,S.celUp).toFixed(1)+'%');
+  if(t-(S._mt||0)>40){S._mt=t;S.min++;S.hhmm=`${Math.floor(S.min/60)%24}:${String(S.min%60).padStart(2,'0')}`;document.getElementById('celHora').textContent=S.hhmm;drawMw(S.hhmm);}
+
+  // ---- guion ----
+  at('m1',t>2.5,()=>{msg('Hijo, ¿cómo estás? ¿Ya comiste?','',  '23:46');setTimeout(()=>{msg('Llámame cuando puedas. Te quiero','','23:46');S.canType=true;},1400);});
+  at('oye',t>11,()=>voz('v_oye1',{donde:'pasillo',gain:1.7}));
+  at('oyeT',t>12.5,()=>think('¿…Ma?'));
+  at('a1',t>24,()=>voz('v_a1',{donde:'pasillo'}));
+  at('a2',t>26.5,()=>voz('v_a2',{donde:'fondo'}));
+  at('a3',t>29,()=>voz('v_a3',{donde:'pasillo'}));
+  at('aT',t>31.5,()=>think('¿Quién está ahí?'));
+  // comentan lo que haces
+  at('b1',S.keys>=3&&t>14,()=>voz('v_b1'));
+  at('b2',S.said.b1&&t>S.said.b1+2.2,()=>voz('v_b2'));
+  at('b3',S.said.b2&&t>S.said.b2+1.6,()=>voz('v_b3'));
+  at('b4',S.said.b3&&t>S.said.b3+1.4,()=>voz('v_b4'));
+  at('c1',S.sent[0]&&t>S.sent[0]+.8,()=>voz('v_c1',{donde:'der',gain:1.8}));
+  at('r1',S.sent[0]&&t>S.sent[0]+4,()=>{estado.textContent='escribiendo…';});
+  at('r1b',S.sent[0]&&t>S.sent[0]+7,()=>{estado.textContent='en línea';msg('¿Seguro? Te noto raro, hijo. ¿Estás durmiendo bien?','',S.hhmm);S.canType=true;});
+  at('r1c',S.said.r1b&&t>S.said.r1b+2,()=>think('Dile la verdad.'));
+  // la tele del vecino: de pronto se oye clarito
+  at('tv',S.I>.58,()=>{au.wallLP&&A.tg(au.wallLP.frequency,4200,.3);A.say('v_tv2',au.wallIn,{gain:1.3});setTimeout(()=>au.wallLP&&A.tg(au.wallLP.frequency,650,.5),5200);});
+  at('tvT',S.said.tv&&t>S.said.tv+5.4,()=>think('¿Me está hablando a mí?'));
+  at('sir',S.I>.78,()=>siren());
+  at('empuje',t>110&&S.frase<2&&S.canType,()=>think('Escríbele. Dile lo que pasa.'));
+  // pedir ayuda
+  at('r2',S.sent[1]&&t>S.sent[1]+3,()=>{estado.textContent='grabando audio…';});
+  at('r2b',S.sent[1]&&t>S.sent[1]+6.5,()=>{estado.textContent='en línea';S.noteEl=msg('','',S.hhmm,`<div class="nota"><em>&#9654;</em><span></span>0:06</div>`);S.noteT=t+1.2;});
+  if(S.noteT>0&&t>S.noteT&&!S.noteStart){S.noteStart=t;S.noteDur=A.say('v_mama',au.spk,{gain:1.5})||6;}
+  if(S.noteEl&&S.noteStart)S.noteEl.querySelector('span').style.setProperty('--p',(clamp((t-S.noteStart)/S.noteDur,0,1)*100)+'%');
+  at('r2c',S.noteStart&&t>S.noteStart+S.noteDur+.5,()=>{msg('Ya salí. Llamé también a la doctora del centro de salud. Mañana vamos juntos.','',S.hhmm);});
+  at('fin',S.said.r2c&&t>S.said.r2c+6,()=>{S.endT=t;});
+  // las demás voces: cada vez más seguido, a veces encimadas
+  const ayuda=S.sent[1]?ss(S.sent[1],S.sent[1]+14,t):0;
+  S.I=clamp(Math.max(S.I,ss(8,150,t)*.85+(S.sent[0]?.15:0)+(S.frase>=1&&S.keys>12?.1:0)),0,1);
+  const I=S.I*(1-.75*ayuda);
+  if(t>34&&S.said.a3&&t>S.nextPool&&!S.noteStart){const gapT=lerp(7,1.6,I)*rnd(.7,1.3);S.nextPool=t+gapT;
+    const id=POOL[Math.floor(Math.random()*POOL.length)];const ear=Math.random()<.18+.2*I;voz(id,{donde:ear?(Math.random()<.5?'der':'izq'):lejosDeLaVista(LEJOS),gain:lerp(1.2,1.7,I)*(1-.5*ayuda),rate:rnd(.96,1.04)});
+    if(I>.6&&Math.random()<I-.4)setTimeout(()=>voz(POOL[Math.floor(Math.random()*POOL.length)],{gain:1.1}),rnd(250,700));}
+  // si volteas hacia la voz, se calla
+  const f=fwd();for(let i=playing.length-1;i>=0;i--){const p=playing[i];if(t>p.end){playing.splice(i,1);continue;}
+    if(!p.stopped&&ANCH[p.k]&&ANCH[p.k].clone().sub(cam.position).normalize().dot(f)>.9){p.stopped=true;try{p.g.gain.setTargetAtTime(0,ac.currentTime,.06);}catch(e){}S.looked++;
+      if(S.looked===1)think('No hay nadie.',t+.4);else if(S.looked===3)think('Se callan cuando volteo.',t+.4);}}
+  // pensamientos
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+3.2)S.thought='';}else if(!S.thought)U.think('');
+
+  // ---- luz del fondo del pasillo: parpadea cuando hablan desde ahí ----
+  const hallTalk=playing.some(p=>!p.stopped&&(p.k==='fondo'||p.k==='pasillo'));
+  gapL.intensity=.35*(hallTalk&&Math.random()<.15?.2:1);
+  // ---- cuerpo: el corazón sube con las voces ----
+  if(ac){const bpm=lerp(72,118,I);if(t>S.nextBeat){S.nextBeat=t+60/bpm;if(I>.3)A.beat(clamp((I-.3)*1.1,0,.7));}
+    if(t>S.nextTick){S.nextTick=t+1;tick();}
+    // murmullo de la tele del vecino todo el rato
+    if(t>S.nextTv){S.nextTv=t+rnd(5.5,8);A.say(['v_tv1','v_tv3'][Math.floor(Math.random()*2)],au.wallIn,{gain:.75,rate:rnd(.95,1.03)});}}
+  G.uVig.value=.42+.25*I;G.uSat.value=.95;G.uCon.value=1+.05*I;G.uGrain.value=.045;G.uAb.value=.25*I;G.uPulse.value=0;
+
+  U.hint(t>1&&t<6?'mueve el ratón para mirar':S.canType&&S.frase===0&&S.keys===0&&t>4?'mira abajo y escribe con el teclado · ENTER para enviar':
+    S.said.aT&&S.looked===0&&t<46?'¿de dónde viene? mira al pasillo, a tu derecha':
+    S.canType&&S.typed>=FRASES[Math.min(S.frase,1)].length?'ENTER para enviar':'');
+  if(S.endT>0){U.negro(ss(S.endT,S.endT+3,t));if(t>S.endT+3.3)U.end(true);}
+  composer.render();}
+requestAnimationFrame(frame);
+
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Sentarse a la mesa';document.getElementById('load').textContent='';
+  if(DBG){document.getElementById('intro').classList.add('gone');started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>¿Qué hora es? — Lagunas · Psyches AI</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200;12..96,800&family=Crimson+Pro:ital,wght@0,300;1,300&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--hueso:#efe9de;--tinta:#16130f;--ocre:#d98b2b;--cian:#5fd3e0;--nar:#ff7a1a;--gris:#8b867c}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#000}
+canvas{display:block}
+#intro{position:fixed;inset:0;z-index:20;display:grid;align-items:center;padding:7vh 7vw;color:var(--tinta);transition:opacity 1.4s;
+  background:linear-gradient(90deg,var(--hueso) 0 58%,#0f1622 58% 100%)}
+@media (max-width:760px){#intro{background:var(--hueso)}}
+#intro.gone{opacity:0;pointer-events:none}
+.volver{position:absolute;top:4vh;left:7vw;font:400 .78rem 'IBM Plex Mono',monospace;color:var(--gris);text-decoration:none}
+.box{max-width:1180px;display:grid;grid-template-columns:1.25fr .75fr;gap:5vw;align-items:center}
+@media (max-width:760px){.box{grid-template-columns:1fr}.relojes{display:none}}
+.k{font:600 .72rem 'IBM Plex Mono',monospace;letter-spacing:.28em;text-transform:uppercase;color:var(--nar)}
+h1{font:200 clamp(2.4rem,5.4vw,4.8rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;margin:.35em 0 .45em}
+h1 b{font-weight:800}
+p{font:400 .86rem/1.75 'IBM Plex Mono',monospace;max-width:58ch;color:#4c463d}
+.origen{margin-top:1.1rem;padding-left:1rem;border-left:3px solid var(--nar);font:300 italic 1.08rem/1.6 'Crimson Pro',serif;color:#2c2721}
+button{margin-top:1.6rem;font:800 1.1rem 'Bricolage Grotesque',sans-serif;background:var(--tinta);color:var(--hueso);border:0;border-radius:2px;padding:1rem 1.7rem;cursor:pointer}
+button:disabled{opacity:.3;cursor:wait}
+#load{font:400 .72rem 'IBM Plex Mono',monospace;color:var(--gris);margin-top:.8rem;height:1em}
+.relojes{color:var(--hueso);font:200 clamp(3rem,6vw,5.6rem)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;text-align:right}
+.relojes span{display:block}
+.relojes .hueco{height:22vh;margin:2vh 0 2vh auto;width:2px;background:repeating-linear-gradient(transparent 0 8px,var(--cian) 8px 14px)}
+.relojes small{display:block;font:400 .7rem 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--cian);margin-top:.4rem}
+#hint{position:fixed;left:50%;top:7vh;transform:translateX(-50%);z-index:8;font:600 .74rem 'IBM Plex Mono',monospace;letter-spacing:.18em;text-transform:uppercase;color:#fff;text-shadow:0 0 14px rgba(0,0,0,.9);opacity:0;transition:opacity 1s;pointer-events:none;white-space:nowrap}
+#hint.on{opacity:.85}
+#piensa{position:fixed;left:50%;top:30%;transform:translateX(-50%);z-index:8;font:300 italic clamp(1.4rem,2.8vw,2.4rem) 'Crimson Pro',serif;color:#fff;text-shadow:0 0 22px rgba(0,0,0,.95);opacity:0;transition:opacity .6s;pointer-events:none;white-space:nowrap}
+#piensa.on{opacity:.95}
+#mira{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.5);z-index:6;opacity:.45;pointer-events:none;transition:all .2s}
+#mira.sobre{width:30px;height:30px;margin:-15px;background:transparent;border:2px solid var(--cian);opacity:.9}
+#etq{position:fixed;left:50%;top:calc(50% + 28px);transform:translateX(-50%);z-index:6;font:600 .7rem 'IBM Plex Mono',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--cian);text-shadow:0 0 8px #000;pointer-events:none;opacity:0;transition:opacity .2s}
+#etq.on{opacity:1}
+#pistas{position:fixed;left:3vw;bottom:4vh;z-index:7;color:#fff;font:400 .74rem/1.7 'IBM Plex Mono',monospace;text-shadow:0 0 10px #000;pointer-events:none;opacity:0;transition:opacity 1s;max-width:44vw}
+#pistas.on{opacity:1}
+#pistas b{display:block;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cian);margin-bottom:.3rem}
+#pistas i{display:block;font-style:normal;animation:entra .6s}
+@keyframes entra{from{opacity:0;transform:translateX(-10px)}}
+#negro{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:9}
+#cartel{position:fixed;inset:0;z-index:10;display:grid;place-items:center;font:200 clamp(2.2rem,6vw,5rem) 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em;color:#e8e2d6;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center}
+#cartel.on{opacity:1}
+#cartel small{display:block;font:400 .8rem 'IBM Plex Mono',monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--cian);margin-top:1rem}
+#end{position:fixed;inset:0;z-index:12;display:grid;place-items:center;color:var(--tinta);opacity:0;transition:opacity 1.6s;pointer-events:none;padding:0 7vw;overflow:auto;background:var(--hueso)}
+#end.on{opacity:1;pointer-events:auto}
+#end>div{max-width:920px;padding:8vh 0}
+#end h2{font:200 clamp(2.4rem,7vw,6rem)/.95 'Bricolage Grotesque',sans-serif;letter-spacing:-.04em}
+#end h2 b{font-weight:800}
+#end p{margin-top:1.3rem}
+#end p.tu{font:300 italic 1.5rem/1.4 'Crimson Pro',serif;color:var(--tinta);max-width:none}
+#end p.ayuda{color:#1f1b16;border-left:3px solid var(--nar);padding-left:1rem}
+#end a{display:inline-block;margin-top:1.6rem;font:800 1rem 'Bricolage Grotesque',sans-serif;color:var(--hueso);background:var(--tinta);padding:.8rem 1.3rem;border-radius:2px;text-decoration:none}
+#end small{display:block;margin-top:1.6rem;font:400 .7rem 'IBM Plex Mono',monospace;letter-spacing:.3em;color:var(--gris)}
+#end small.cr{letter-spacing:.06em;text-transform:none;margin-top:.8rem}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<section id="intro"><a class="volver" href="/trastornos/#/f44-0">← Volver a Psyches AI</a><div class="box">
+  <div>
+    <div class="k">Síntoma · Lagunas, horas que se borran</div>
+    <h1>Estabas en el sofá.<br><b>Ahora no.</b></h1>
+    <p>Ratón para mirar · clic en lo que te llame la atención · ESPACIO cuando te lo pida. Dura unos tres minutos. Mejor con audífonos.</p>
+    <p class="origen">Cómo nació: a partir de relatos de personas con amnesia disociativa y otros trastornos disociativos. Cuentan que en una discusión o un momento de mucha tensión «se van», que todo se pone lejos y como algodón, y que de pronto están en otro lugar, con horas que faltan y cosas hechas que no recuerdan haber hecho.</p>
+    <button id="go" disabled>Cargando la sala…</button>
+    <div id="load"></div>
+  </div>
+  <div class="relojes" aria-hidden="true"><span>4:10</span><div class="hueco"></div><span>7:42</span><small>¿y lo de en medio?</small></div>
+</div></section>
+<div id="piensa"></div>
+<div id="hint"></div>
+<div id="mira"></div><div id="etq"></div>
+<div id="pistas"><b>Lo que encuentras</b></div>
+<div id="negro"></div>
+<div id="cartel"></div>
+<section id="end"><div>
+  <h2>Perder horas<br><b>es un síntoma.</b></h2>
+  <p class="tu" id="tu"></p>
+  <p>La disociación es una desconexión entre cosas que normalmente van juntas: lo que pasa, lo que sientes, tu cuerpo, tu memoria. En pequeño le pasa a casi todos (llegar a casa sin recordar el camino). Cuando es intensa, aparece sobre todo después de traumas o con un estrés muy fuerte: el cerebro «se desconecta» para aguantar y el recuerdo de ese rato no se guarda bien. Así quedan lagunas de minutos u horas, cosas hechas que no se recuerdan, y momentos en que todo se siente lejano o irreal.</p>
+  <p>La amnesia disociativa afecta a alrededor de 1 a 2 de cada 100 personas en un año. Las lagunas también pueden venir del alcohol u otras sustancias, de la epilepsia o de otros problemas médicos, así que hay que revisarlas con un médico. El tratamiento es psicoterapia, muchas veces centrada en el trauma, y técnicas de anclaje para volver al presente: sentir los pies en el piso, apretar algo frío, nombrar lo que ves y oyes, y una persona de confianza que te ayude a volver.</p>
+  <p class="ayuda">Si te pasa, no estás loco ni lo inventas, y se puede tratar. En el Perú: Línea 113, opción 5 (salud mental, gratis, las 24 horas), o el centro de salud mental comunitario más cercano.</p>
+  <a href="/trastornos/#/f44-0">Ver la ficha de la amnesia disociativa →</a>
+  <small>R PARA VOLVER A EMPEZAR</small>
+  <small class="cr">Voces: síntesis de voz. Muebles y texturas: Poly Haven (CC0). Referencias: Spiegel D. et al., «Dissociative disorders in DSM-5», Depression and Anxiety (2011); American Psychiatric Association, DSM-5-TR, «Dissociative amnesia» (2022).</small>
+</div></section>
+
+<script type="module">
+import {THREE,V,lerp,clamp,ss,rnd,motor,cargador,manos,agarre,relajada,mirar,audio,ui,lienzo} from '../_comun/motor.js';
+import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+const Q=new URLSearchParams(location.search),DBG=Q.has('t'),XS=+(Q.get('x')||0);
+const MODELS={"Sofa_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/Sofa_01/Sofa_01_1k.gltf","inc":{"textures/Sofa_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_diff_1k.jpg","textures/Sofa_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_nor_gl_1k.jpg","Sofa_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/Sofa_01/Sofa_01.bin","textures/Sofa_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/Sofa_01/Sofa_01_arm_1k.jpg"}},"modern_coffee_table_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/modern_coffee_table_01/modern_coffee_table_01_1k.gltf","inc":{"modern_coffee_table_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/modern_coffee_table_01/modern_coffee_table_01.bin","textures/modern_coffee_table_01_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_rough_1k.jpg","textures/modern_coffee_table_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_diff_1k.jpg","textures/modern_coffee_table_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/modern_coffee_table_01/modern_coffee_table_01_nor_gl_1k.jpg"}},"ArmChair_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/ArmChair_01/ArmChair_01_1k.gltf","inc":{"textures/Armchair_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_diff_1k.jpg","ArmChair_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/ArmChair_01/ArmChair_01.bin","textures/Armchair_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_nor_gl_1k.jpg","textures/Armchair_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/ArmChair_01/Armchair_01_arm_1k.jpg"}},"potted_plant_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/potted_plant_01/potted_plant_01_1k.gltf","inc":{"textures/potted_plant_01_pot_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_rough_1k.jpg","textures/potted_plant_01_leaves_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_nor_gl_1k.jpg","textures/potted_plant_01_pot_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_diff_1k.jpg","potted_plant_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/potted_plant_01/potted_plant_01.bin","textures/potted_plant_01_leaves_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_rough_1k.jpg","textures/potted_plant_01_pot_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_pot_nor_gl_1k.jpg","textures/potted_plant_01_leaves_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/potted_plant_01/potted_plant_01_leaves_diff_1k.jpg"}},"throw_pillows_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/throw_pillows_01/throw_pillows_01_1k.gltf","inc":{"textures/throw_pillows_01_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_rough_1k.jpg","textures/throw_pillows_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_diff_1k.jpg","throw_pillows_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/throw_pillows_01/throw_pillows_01.bin","textures/throw_pillows_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/throw_pillows_01/throw_pillows_01_nor_gl_1k.jpg"}},"vintage_electric_kettle":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_electric_kettle/vintage_electric_kettle_1k.gltf","inc":{"textures/vintage_electric_kettle_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_nor_gl_1k.jpg","textures/vintage_electric_kettle_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_diff_1k.jpg","textures/vintage_electric_kettle_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_electric_kettle/vintage_electric_kettle_arm_1k.jpg","vintage_electric_kettle.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/vintage_electric_kettle/vintage_electric_kettle.bin"}},"vintage_suitcase":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/vintage_suitcase/vintage_suitcase_1k.gltf","inc":{"textures/vintage_suitcase_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_arm_1k.jpg","textures/vintage_suitcase_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_nor_gl_1k.jpg","textures/vintage_suitcase_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_01_diff_1k.jpg","textures/vintage_suitcase_02_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_arm_1k.jpg","textures/vintage_suitcase_02_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_nor_gl_1k.jpg","vintage_suitcase.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_suitcase/vintage_suitcase.bin","textures/vintage_suitcase_02_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/vintage_suitcase/vintage_suitcase_02_diff_1k.jpg"}},"standing_picture_frame_01":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/standing_picture_frame_01/standing_picture_frame_01_1k.gltf","inc":{"textures/standing_picture_frame_01_artwork_rough_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_rough_1k.jpg","textures/standing_picture_frame_01_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_nor_gl_1k.jpg","standing_picture_frame_01.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/standing_picture_frame_01/standing_picture_frame_01.bin","textures/standing_picture_frame_01_artwork_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_diff_1k.jpg","textures/standing_picture_frame_01_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_arm_1k.jpg","textures/standing_picture_frame_01_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_diff_1k.jpg","textures/standing_picture_frame_01_artwork_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/standing_picture_frame_01/standing_picture_frame_01_artwork_nor_gl_1k.jpg"}},"drawer_cabinet":{"url":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/drawer_cabinet/drawer_cabinet_1k.gltf","inc":{"textures/drawer_cabinet_arm_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_arm_1k.jpg","textures/drawer_cabinet_nor_gl_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_nor_gl_1k.jpg","textures/drawer_cabinet_diff_1k.jpg":"https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_diff_1k.jpg","drawer_cabinet.bin":"https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/drawer_cabinet/drawer_cabinet.bin"}}};
+const VOZ={"l_grito":[0.0,2.24],"l_her1":[2.64,2.78],"l_her2":[5.821,4.357],"l_her3":[10.577,2.853],"l_her4":[13.831,4.07]};
+const {scene,cam,composer,bloom,G,cv}=motor({exposure:1.2,fov:64,bg:0x05070c,bloom:[.4,.5,.86]});
+const {manager,pbr,prep,HANDS}=cargador(MODELS);
+const U=ui();
+
+/* ---------- la sala ---------- */
+const RX0=-2.5,RX1=2.5,RZ0=-2.5,RZ1=2.5,RH=2.5,W=RX1-RX0,D=RZ1-RZ0;
+const wallM=new THREE.MeshStandardMaterial({...pbr('painted_plaster_wall',2),color:0xd9cfbd,roughness:1});
+const floorM=new THREE.MeshStandardMaterial({...pbr('oak_wood_planks',2),roughness:.5});
+function plane(w,h,mat,pos,rot){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);m.position.copy(pos);m.rotation.set(...rot);m.receiveShadow=true;scene.add(m);return m;}
+function box(w,h,d,mat,x,y,z,p=scene){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+function rbox(w,h,d,r,mat,x,y,z,p=scene){const m=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,3,r),mat);m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;p.add(m);return m;}
+plane(W,D,floorM,V(0,0,0),[-Math.PI/2,0,0]);plane(W,D,new THREE.MeshStandardMaterial({color:0xece6dc,roughness:1}),V(0,RH,0),[Math.PI/2,0,0]);
+plane(W,RH,wallM,V(0,RH/2,RZ1),[0,Math.PI,0]);plane(D,RH,wallM,V(RX1,RH/2,0),[0,-Math.PI/2,0]);
+// pared de la puerta (z=-2.5), hueco x 1.0..1.9
+const DX0=1.0,DX1=1.9,DH=2.05;
+plane(DX0-RX0,RH,wallM,V((RX0+DX0)/2,RH/2,RZ0),[0,0,0]);plane(RX1-DX1,RH,wallM,V((DX1+RX1)/2,RH/2,RZ0),[0,0,0]);plane(DX1-DX0,RH-DH,wallM,V((DX0+DX1)/2,(RH+DH)/2,RZ0),[0,0,0]);
+const doorPiv=new THREE.Group();doorPiv.position.set(DX0,0,RZ0);scene.add(doorPiv);
+box(DX1-DX0-.02,DH-.01,.045,new THREE.MeshStandardMaterial({...pbr('wood_cabinet_worn_long',1,{rough:false}),color:0x9c7656,roughness:.55}),(DX1-DX0)/2,DH/2,0,doorPiv);
+{const k=new THREE.Mesh(new THREE.SphereGeometry(.03,12,8),new THREE.MeshStandardMaterial({color:0xc9b27a,metalness:.9,roughness:.3}));k.position.set(DX1-DX0-.1,1.0,.05);doorPiv.add(k);}
+const pasillo=new THREE.PointLight(0xffe2b0,0,4,1.4);pasillo.position.set((DX0+DX1)/2,2,RZ0-1);scene.add(pasillo);
+plane(1.4,RH,new THREE.MeshStandardMaterial({color:0x6a5e50,roughness:1}),V((DX0+DX1)/2,RH/2,RZ0-1.2),[0,0,0]);
+// ventana grande a la izquierda (x=-2.5), z -1.6..0.6
+const WZ0=-1.6,WZ1=.6,WY0=.8,WY1=2.2;
+plane(WZ0-RZ0,RH,wallM,V(RX0,RH/2,(RZ0+WZ0)/2),[0,Math.PI/2,0]);plane(RZ1-WZ1,RH,wallM,V(RX0,RH/2,(WZ1+RZ1)/2),[0,Math.PI/2,0]);
+plane(WZ1-WZ0,WY0,wallM,V(RX0,WY0/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);plane(WZ1-WZ0,RH-WY1,wallM,V(RX0,(RH+WY1)/2,(WZ0+WZ1)/2),[0,Math.PI/2,0]);
+const frM=new THREE.MeshStandardMaterial({color:0xf3efe6,roughness:.4});
+box(.1,.05,WZ1-WZ0+.1,frM,RX0,WY0,(WZ0+WZ1)/2);box(.1,.05,WZ1-WZ0+.1,frM,RX0,WY1,(WZ0+WZ1)/2);box(.1,WY1-WY0,.05,frM,RX0,(WY0+WY1)/2,(WZ0+WZ1)/2);
+// afuera: la ciudad de tarde o de noche (un lienzo que se repinta)
+const city=lienzo(1024,512);
+function drawCity(night){const g=city.g;const sk=g.createLinearGradient(0,0,0,512);
+  if(night){sk.addColorStop(0,'#05081a');sk.addColorStop(.7,'#16204a');sk.addColorStop(1,'#3a2a3a');}else{sk.addColorStop(0,'#7fa6d6');sk.addColorStop(.65,'#f2c38a');sk.addColorStop(1,'#f5a25e');}
+  g.fillStyle=sk;g.fillRect(0,0,1024,512);let x=0;const R=(()=>{let s=7;return()=>(s=(s*16807)%2147483647)/2147483647;})();
+  while(x<1024){const w=60+R()*110,h=140+R()*260;g.fillStyle=night?'#090b12':'#8b8278';g.fillRect(x,512-h,w-6,h);
+    for(let yy=512-h+14;yy<500;yy+=26)for(let xx=x+8;xx<x+w-16;xx+=20){const on=R();g.fillStyle=night?(on<.35?(on<.2?'#ffd08a':'#a9c8ff'):'#10131c'):(on<.5?'#b9c4cf':'#6f6a64');g.fillRect(xx,yy,10,14);}x+=w;}
+  city.t.needsUpdate=true;}
+drawCity(false);
+const outside=new THREE.Mesh(new THREE.PlaneGeometry(22,11),new THREE.MeshBasicMaterial({map:city.t}));outside.position.set(-9,2.4,-.5);outside.rotation.y=Math.PI/2;scene.add(outside);
+// luces: sol de tarde / lámpara de noche
+const sun=new THREE.DirectionalLight(0xffc98a,3.2);sun.position.set(-6,4,-1.5);sun.target.position.set(1,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-4,right:4,top:4,bottom:-4});sun.shadow.bias=-.0004;scene.add(sun,sun.target);
+const hemi=new THREE.HemisphereLight(0xdfe6f2,0x4a3a2a,.8);scene.add(hemi);const fill=new THREE.PointLight(0xffd9b0,2.2,8,1.2);fill.position.set(0,2.1,0);scene.add(fill);
+const floorLamp=new THREE.PointLight(0xffd6a0,0,6,1.3);floorLamp.position.set(2.0,1.55,1.9);floorLamp.castShadow=true;scene.add(floorLamp);
+{const pm=new THREE.MeshStandardMaterial({color:0x222,roughness:.4,metalness:.6});box(.025,1.5,.025,pm,2.0,.75,1.9);
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(.14,.2,.25,24,1,true),new THREE.MeshStandardMaterial({color:0xf3e6cc,roughness:.9,side:THREE.DoubleSide,emissive:0xffc070,emissiveIntensity:0}));sh.position.set(2.0,1.6,1.9);scene.add(sh);floorLamp.userData.shade=sh;}
+// cocina abierta a la derecha (x=2.5): mesón
+const cntM=new THREE.MeshStandardMaterial({color:0xe8e4dc,roughness:.35});box(.62,.9,2.2,new THREE.MeshStandardMaterial({color:0x6b7d74,roughness:.6}),RX1-.31,.45,-1.0);box(.66,.04,2.24,cntM,RX1-.33,.92,-1.0);
+// el reloj de pared: lienzo con agujas
+const clk=lienzo(256,256);
+function drawClk(h,m){const g=clk.g;g.clearRect(0,0,256,256);g.fillStyle='#f7f3ea';g.beginPath();g.arc(128,128,120,0,7);g.fill();g.lineWidth=10;g.strokeStyle='#1d1a16';g.stroke();
+  for(let i=0;i<12;i++){const a=i/12*Math.PI*2;g.lineWidth=i%3?3:7;g.beginPath();g.moveTo(128+Math.sin(a)*98,128-Math.cos(a)*98);g.lineTo(128+Math.sin(a)*110,128-Math.cos(a)*110);g.stroke();}
+  const hand=(a,l,w)=>{g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(128,128);g.lineTo(128+Math.sin(a)*l,128-Math.cos(a)*l);g.stroke();};
+  hand(((h%12)+m/60)/12*Math.PI*2,58,9);hand(m/60*Math.PI*2,88,5);g.fillStyle='#c33';g.beginPath();g.arc(128,128,7,0,7);g.fill();clk.t.needsUpdate=true;}
+drawClk(4,10);
+const CLK=V(-.7,1.85,RZ0+.02);const clkM=new THREE.Mesh(new THREE.CircleGeometry(.17,40),new THREE.MeshStandardMaterial({map:clk.t,roughness:.5}));clkM.position.copy(CLK);scene.add(clkM);
+// mesa de centro y lo que hay encima (algunas cosas solo existen después)
+const TBL=V(0,0,.75);let TOP=.42;
+const phoneG=new THREE.Group();scene.add(phoneG);rbox(.075,.008,.155,.01,new THREE.MeshStandardMaterial({color:0x111,roughness:.3,metalness:.5}),0,0,0,phoneG);
+const phS=lienzo(160,320);const phScr=new THREE.Mesh(new THREE.PlaneGeometry(.068,.145),new THREE.MeshBasicMaterial({map:phS.t,toneMapped:false}));phScr.rotation.x=-Math.PI/2;phScr.position.y=.0045;phoneG.add(phScr);
+const phL=new THREE.PointLight(0xa9c6ff,0,1.6,1.6);phL.position.y=.15;phoneG.add(phL);
+function drawPh(on){const g=phS.g;g.fillStyle=on?'#0e1320':'#000';g.fillRect(0,0,160,320);if(!on){phS.t.needsUpdate=true;return;}g.fillStyle='#fff';g.textAlign='center';g.font='700 36px Figtree, sans-serif';g.fillText('7:42',80,70);
+  g.fillStyle='rgba(255,255,255,.14)';g.fillRect(8,100,144,70);g.fillRect(8,178,144,70);g.fillStyle='#fff';g.font='700 13px sans-serif';g.fillText('6 llamadas perdidas',80,128);g.font='400 12px sans-serif';g.fillText('Ana (hermana)',80,150);
+  g.font='700 13px sans-serif';g.fillText('Ana',80,204);g.font='400 11px sans-serif';g.fillText('Voy para allá. No te muevas.',80,226);phS.t.needsUpdate=true;}
+drawPh(false);
+const note=lienzo(256,256);{const g=note.g;g.fillStyle='#fbf1a6';g.fillRect(0,0,256,256);g.fillStyle='#22283f';g.font='italic 30px "Crimson Pro", serif';
+  ['no quiero','pelear más.','perdón por','lo de hoy'].forEach((s,i)=>{g.save();g.translate(22,62+i*44);g.rotate(-.03+i*.015);g.fillText(s,0,0);g.restore();});note.t.needsUpdate=true;}
+const noteM=new THREE.Mesh(new THREE.PlaneGeometry(.12,.12),new THREE.MeshStandardMaterial({map:note.t,roughness:.95}));noteM.rotation.x=-Math.PI/2;noteM.rotation.z=.4;scene.add(noteM);
+// taza rota en el piso de la cocina
+const cupM=new THREE.MeshStandardMaterial({color:0xf2f2ee,roughness:.25});const broken=new THREE.Group();broken.position.set(1.55,0,-.6);scene.add(broken);
+for(let i=0;i<7;i++){const a=rnd(0,6.28),s=rnd(.015,.04);const sh=new THREE.Mesh(new THREE.CylinderGeometry(s,s*.8,.012,5,1,true,0,rnd(1,2.5)),new THREE.MeshStandardMaterial({color:0xf2f2ee,roughness:.25,side:THREE.DoubleSide}));sh.position.set(Math.cos(a)*rnd(.05,.3),.008,Math.sin(a)*rnd(.05,.3));sh.rotation.set(rnd(-1.4,1.4),rnd(0,6),rnd(-.4,.4));broken.add(sh);}
+{const pool=new THREE.Mesh(new THREE.CircleGeometry(.22,24),new THREE.MeshStandardMaterial({color:0x3a2412,roughness:.05,transparent:true,opacity:.75}));pool.rotation.x=-Math.PI/2;pool.position.y=.002;pool.scale.set(1.3,.8,1);broken.add(pool);}
+// vaso de agua (lo trae la hermana)
+const glass=new THREE.Mesh(new THREE.CylinderGeometry(.033,.028,.1,20,1,true),new THREE.MeshPhysicalMaterial({color:0xffffff,roughness:.05,transmission:.9,thickness:.01,transparent:true,opacity:.5,side:THREE.DoubleSide}));scene.add(glass);
+// las llaves en tu mano (fase 1)
+const keys=new THREE.Group();{const km=new THREE.MeshStandardMaterial({color:0xc8c0a6,metalness:1,roughness:.3});const ring=new THREE.Mesh(new THREE.TorusGeometry(.016,.0025,8,20),km);keys.add(ring);
+  for(let i=0;i<3;i++){const k=box(.009,.055,.002,km,0,-.04,0,keys);k.position.x=(i-1)*.008;k.rotation.z=(i-1)*.25;}}
+scene.add(keys);
+let suitcase=null,sofa=null;
+function placeProps(){
+  const ct=prep('modern_coffee_table_01',1.0);if(ct){ct.position.copy(TBL);scene.add(ct);TOP=new THREE.Box3().setFromObject(ct).max.y;}
+  phoneG.position.set(.22,TOP+.005,.72);phoneG.rotation.y=.5;noteM.position.set(-.18,TOP+.003,.8);glass.position.set(-.3,TOP+.05,.62);
+  sofa=prep('Sofa_01',2.0);if(sofa){sofa.rotation.y=Math.PI;sofa.position.set(0,0,RZ1-.5);scene.add(sofa);const bb=new THREE.Box3().setFromObject(sofa);if(bb.max.z>RZ1-.05)sofa.position.z-=bb.max.z-(RZ1-.05);}
+  const tp=prep('throw_pillows_01',.5);if(tp){tp.position.set(-.7,.45,RZ1-.55);tp.rotation.y=Math.PI+.2;scene.add(tp);}
+  const ac=prep('ArmChair_01',.85);if(ac){ac.position.set(-1.7,0,1.6);ac.rotation.y=Math.PI*.75;scene.add(ac);}
+  const pl=prep('potted_plant_01',.9,{by:'y'});if(pl){pl.position.set(RX0+.35,0,RZ1-.35);scene.add(pl);}
+  const k=prep('vintage_electric_kettle',.22);if(k){k.position.set(RX1-.33,.94,-1.5);scene.add(k);}
+  const dc=prep('drawer_cabinet',.8);if(dc){dc.position.set(-1.6,0,RZ0+.3);scene.add(dc);const pf=prep('standing_picture_frame_01',.22);if(pf){pf.position.set(-1.6,new THREE.Box3().setFromObject(dc).max.y,RZ0+.28);scene.add(pf);}}
+  suitcase=prep('vintage_suitcase',.6);if(suitcase){suitcase.position.set(.55,0,RZ0+.55);suitcase.rotation.y=.4;scene.add(suitcase);}
+  setupHands();}
+
+/* ---------- manos: las tuyas en el sofá, la tuya con llaves de pie, y la de tu hermana ---------- */
+const sleeveM=new THREE.MeshStandardMaterial({...pbr('jogging_melange',3),color:0x7a6a8c,roughness:1});
+const sisM=new THREE.MeshStandardMaterial({...pbr('cotton_jersey',3),color:0xc98f7a,roughness:1});
+const HR={};let Hs=null,Hw=null,Hh=null;
+const SOFA_EYE=V(0,1.08,1.82),WIN_EYE=V(-1.6,1.62,-.1);
+function setupHands(){
+  const cr=HANDS.right?SkeletonUtils.clone(HANDS.right):null,cl=HANDS.left?SkeletonUtils.clone(HANDS.left):null;
+  Hs=manos(scene,HANDS,sleeveM);
+  HR.left=Hs.setup('left',V(-.17,.64,1.45),V(.08,-.3,-1),V(0,1,.15),V(-.28,.72,1.68),{sleeve:.045});
+  HR.right=Hs.setup('right',V(.17,.64,1.45),V(-.08,-.3,-1),V(0,1,.15),V(.28,.72,1.68),{sleeve:.045});
+  if(cr){Hw=manos(scene,{right:cr},sleeveM);HR.win=Hw.setup('right',V(-1.84,1.27,-.24),V(-1,-.45,-.1),V(0,1,-.3),V(-1.6,1.22,-.3),{sleeve:.045});
+    keys.position.copy(HR.win.W).add(V(.02,-.04,-.09));}
+  // la mano de la hermana entra desde la derecha y toma tu mano
+  if(cl){Hh=manos(scene,{left:cl},sisM);HR.sis=Hh.setup('left',V(.3,.71,1.39),V(-1,-.35,.05),V(0,1,.1),V(.98,.8,1.62),{sleeve:.04});}}
+
+/* ---------- mirar y señalar ---------- */
+const look=mirar(cv,{yaw:[-3.1,3.1],pitch:[-1.1,.7]});
+const PISTAS=[];function pista(id,nom,pos,r,txt){PISTAS.push({id,nom,pos,r,txt,ok:false});}
+pista('reloj','el reloj',CLK,.25,'Eran las 4:10. Son las 7:42.');
+pista('cel','el celular',V(0,0,0),.14,'Seis llamadas de Ana. No escuché ninguna.');
+pista('nota','la nota',V(0,0,0),.12,'Es mi letra. No me acuerdo de escribirla.');
+pista('taza','la taza rota',broken.position,.32,'¿Yo rompí esto?');
+pista('maleta','la maleta',V(.55,.3,RZ0+.55),.4,'Hice una maleta. ¿Para ir a dónde?');
+pista('llaves','tu mano',V(0,0,0),.12,'Tengo las llaves en la mano. ¿Iba a salir?');
+function pistaPos(p){if(p.id==='cel')return phoneG.position;if(p.id==='nota')return noteM.position;if(p.id==='llaves')return keys.position;return p.pos;}
+function apuntado(){const f=V(0,0,-1).applyQuaternion(cam.quaternion);let best=null,bd=0;
+  for(const p of PISTAS){if(p.ok)continue;const to=pistaPos(p).clone().sub(cam.position),d=to.length();to.normalize();const c=f.dot(to);const need=Math.cos(Math.atan(p.r/d));if(c>need&&c>bd){bd=c;best=p;}}return best;}
+let spaceDown=false;
+addEventListener('keydown',e=>{if(!started)return;if(e.code==='KeyR'&&U.ended()){restart();return;}if(e.code==='Space'){e.preventDefault();spaceDown=true;}});
+addEventListener('keyup',e=>{if(e.code==='Space')spaceDown=false;});
+cv.addEventListener('mousedown',()=>{if(!started)return;if(document.pointerLockElement!==cv){cv.requestPointerLock?.();return;}const p=S.fase===1&&apuntado();if(p)encontrar(p);});
+
+/* ---------- sonido ---------- */
+const A=audio();const au={};
+function setupAudio(){A.init();const ac=A.ac;A.revG.gain.value=.25;
+  au.fr=A.at(V(2.3,.8,-1.6),{ref:.8});au.fr.connect(A.W);A.loop(A.brown(6),{f:95,gain:.035,out:au.fr});
+  au.calle=A.at(V(-4,1.5,-.5),{ref:2});au.calle.connect(A.W);A.loop(A.brown(6),{f:300,gain:.05,out:au.calle});
+  au.coc=A.at(V(1.8,1.6,-1.4),{ref:1.4});au.coc.connect(A.W);
+  au.door=A.at(V(1.45,1.4,RZ0-.3),{ref:1.2});au.door.connect(A.W);
+  au.ph=A.at(V(.22,.45,.72),{ref:.6});au.ph.connect(A.W);
+  au.clock=A.at(CLK,{ref:.6});au.clock.connect(A.W);
+  au.sis=A.at(V(.6,1.15,1.5),{ref:.9});au.sis.connect(A.W);
+  // el pitido de cuando te vas
+  {const o=ac.createOscillator();o.frequency.value=5400;au.tin=ac.createGain();au.tin.gain.value=0;o.connect(au.tin).connect(A.M);o.start();}
+  A.bank('voz.mp3',VOZ).catch(e=>console.warn('voz',e));}
+function noiseHit(out,{f=800,q=1,type='bandpass',v=.2,d=.3,at=0}={}){if(!A.ac)return;const ac=A.ac,t=ac.currentTime+at,s=ac.createBufferSource();s.buffer=A.nb;const fl=ac.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q;const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.001,t+d);s.connect(fl).connect(g).connect(out);s.start(t,Math.random()*2);s.stop(t+d+.05);}
+function golpes(n=3){for(let i=0;i<n;i++)noiseHit(au.door,{f:160,type:'lowpass',v:.7,d:.18,at:i*.32});}
+function buzz(){if(!A.ac)return;const ac=A.ac,t=ac.currentTime;for(const d of[0,.4]){const o=ac.createOscillator(),g=ac.createGain();o.type='square';o.frequency.value=150;g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(.09,t+d+.02);g.gain.setValueAtTime(.09,t+d+.25);g.gain.linearRampToValueAtTime(0,t+d+.28);const lp=ac.createBiquadFilter();lp.frequency.value=450;o.connect(lp).connect(g).connect(au.ph);o.start(t+d);o.stop(t+d+.3);}}
+function rotura(){noiseHit(au.coc,{f:3200,q:.7,v:.6,d:.5});noiseHit(au.coc,{f:5200,q:3,v:.3,d:.9,at:.05});}
+function portazo(){noiseHit(au.door,{f:120,type:'lowpass',v:1,d:.5});}
+
+/* ---------- estado ---------- */
+const pistasEl=document.getElementById('pistas'),mira=document.getElementById('mira'),etq=document.getElementById('etq'),cartel=document.getElementById('cartel');
+let started=false,ready=false,t0=0,clock=0;const S={};
+const T_GRITO=5,T_LAGUNA=15.5,T_VUELVE=19,T_TOC=78;
+function restart(){t0=performance.now();clock=0;
+  Object.assign(S,{fase:0,said:{},thought:'',thoughtT:-99,endT:-1,dis:0,found:0,tTocT:T_TOC,lag2:-1,anc:0,ancDone:-1,grip:0,dbg:0});
+  PISTAS.forEach(p=>p.ok=false);pistasEl.innerHTML='<b>Lo que encuentras</b>';pistasEl.classList.remove('on');setFase(0);
+  look.yaw=0;look.pitch=-.12;U.end(false);U.negro(0);U.think('');cartel.classList.remove('on');}
+function think(s,t){S.thought=s;S.thoughtT=t??clock;}
+function at(key,cond,fn){if(!S.said[key]&&cond){S.said[key]=clock;fn();}}
+function setFase(f){S.fase=f;const night=f>0;drawCity(night);
+  sun.intensity=night?0:3.2;hemi.intensity=night?.45:.8;fill.intensity=night?0:2.2;hemi.color.set(night?0x5b6aa0:0xdfe6f2);floorLamp.intensity=night?11:0;floorLamp.userData.shade&&(floorLamp.userData.shade.material.emissiveIntensity=night?1.2:0);
+  drawClk(night?7:4,night?42:10);drawPh(night);phL.intensity=0;
+  noteM.visible=broken.visible=night;if(suitcase)suitcase.visible=night;glass.visible=f===2;keys.visible=f===1;
+  doorPiv.rotation.y=f===2?-1.2:0;pasillo.intensity=f===2?3:0;
+  for(const k of['left','right'])if(HR[k]){HR[k].grp.visible=f!==1;HR[k].sleeve&&(HR[k].sleeve.visible=f!==1);}
+  if(HR.win){HR.win.grp.visible=f===1;}if(HR.sis){HR.sis.grp.visible=f===2;}}
+function encontrar(p){p.ok=true;S.found++;think(p.txt);const i=document.createElement('i');i.textContent='· '+p.nom;pistasEl.appendChild(i);noiseHit(A.M||A.W,{f:2500,v:.03,d:.08});
+  if(p.id==='cel')phL.intensity=0;}
+
+/* ---------- bucle ---------- */
+let prev=performance.now();const qL=new THREE.Quaternion();
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-prev)/1000)*(XS||1);prev=now;if(!started||!ready)return;
+  const t=DBG?+Q.get('t'):(now-t0)/1000*(XS||1);clock=t;G.uTime.value=t;look.step();
+  if(DBG){const f=+(Q.get('f')||0);if(S.fase!==f)setFase(f);if(f===2){S.f2=t-+(Q.get('e')||5);S.said.f2=1;}look.yaw=+(Q.get('yaw')||0);look.pitch=+(Q.get('pitch')||-.12);}
+  const ac=A.ac;let eye=SOFA_EYE,dis=0;
+  // ===== fase 0: la discusión y la ida =====
+  if(S.fase===0){
+    at('p0',t>1.2,()=>think('Otra vez lo mismo.'));
+    at('gr',t>T_GRITO,()=>{A.say('l_grito',au.coc,{gain:1.6});});
+    at('rot',t>T_GRITO+2.6,()=>{rotura();});
+    at('p1',t>T_GRITO+4.5,()=>think('Esto no me está pasando a mí.'));
+    dis=ss(T_GRITO+1.5,T_LAGUNA,t);
+    U.negro(ss(T_LAGUNA-1.2,T_LAGUNA,t));
+    if(t>T_LAGUNA&&!DBG)setFase(1);}
+  // ===== fase 1: volver en otro lado =====
+  else if(S.fase===1){eye=WIN_EYE;const e=t-T_VUELVE;
+    at('f1',true,()=>{U.negro(1);if(!DBG){look.yaw=Math.PI/2;look.pitch=-.05;}});
+    if(t<T_VUELVE)U.negro(1);else U.negro(1-ss(0,.25,e));
+    at('cl',e>.2,()=>{cartel.innerHTML='';});
+    at('w1',e>.6,()=>think('¿Qué hora es?'));
+    at('bz',e>4,()=>{buzz();phL.intensity=1.2;});
+    if(e>4&&!PISTAS[1].ok&&Math.floor(e/6)!==Math.floor((e-dt)/6)){buzz();phL.intensity=1.2;}
+    at('pv',e>1.5,()=>pistasEl.classList.add('on'));
+    dis=.35*(1-ss(0,6,e));
+    // tu hermana toca la puerta
+    const tt=S.found>=4?Math.min(S.tTocT,t+3):S.tTocT;S.tTocT=tt;
+    at('toc',t>tt,()=>{golpes(4);A.say('l_her1',au.door,{gain:1.5,delay:1.4});});
+    at('toc2',S.said.toc&&t>S.said.toc+5.5,()=>{golpes(3);think('Tengo que abrirle.');});
+    // segunda laguna: no recuerdas haberle abierto
+    at('lg2',S.said.toc&&t>S.said.toc+9,()=>{S.lag2=t;});
+    if(S.lag2>0){const l=t-S.lag2;U.negro(ss(0,.12,l));dis=Math.max(dis,ss(0,.12,l));if(l>1.8){setFase(2);S.f2=t;}}}
+  // ===== fase 2: el sofá, la hermana, el anclaje =====
+  else{const e=t-S.f2;
+    at('f2',true,()=>{look.yaw=-.35;look.pitch=-.35;});
+    U.negro(1-ss(.2,.5,e));
+    at('p2',e>.8,()=>think('No me acuerdo de haberle abierto.'));
+    at('h2',e>3.4,()=>A.say('l_her2',au.sis,{gain:1.5}));
+    // te vas otra vez
+    const going=ss(8.5,16,e);
+    at('h3',e>15,()=>A.say('l_her3',au.sis,{gain:1.7}));
+    at('anc',e>17.5,()=>{S.anc=t;});
+    if(S.anc&&S.ancDone<0){const a=t-S.anc;S.grip=clamp(S.grip+(spaceDown?.5:-.2)*dt,0,1);if(a>26)S.grip=Math.min(1,S.grip+dt*.3);if(S.grip>=1)S.ancDone=t;}
+    const back=S.ancDone>0?ss(0,3,t-S.ancDone):S.grip*.7;
+    dis=Math.max(0,going*.85-back*.85);
+    at('h4',S.ancDone>0&&t>S.ancDone+2.2,()=>A.say('l_her4',au.sis,{gain:1.5}));
+    at('p4',S.ancDone>0&&t>S.ancDone+.6,()=>think('Sus manos están frías. Estoy aquí.'));
+    at('fin',S.ancDone>0&&t>S.ancDone+8.5,()=>{S.endT=t;});}
+  S.dis=dis;
+  // ===== la disociación: lejos, en algodón, como mirando desde atrás =====
+  if(ac){A.tg(A.WLP.frequency,lerp(20000,420,Math.pow(dis,.7)),.12);A.tg(au.tin.gain,.018*ss(.3,1,dis),.2);A.tg(A.revG.gain,.25+.5*dis,.3);}
+  if(ac&&S.fase===2&&Math.floor(t)!==Math.floor(t-dt))noiseHit(au.clock,{f:4000,type:'highpass',v:.02,d:.03});
+  const back=V(0,.06,.55).multiplyScalar(dis);
+  cam.fov=64-14*dis;cam.updateProjectionMatrix();
+  qL.setFromEuler(new THREE.Euler(look.pitch,look.yaw+.02*dis*Math.sin(t*.7),.03*dis*Math.sin(t*.43),'YXZ'));cam.quaternion.copy(qL);
+  const fwd=V(0,0,-1).applyQuaternion(qL);fwd.y=0;fwd.normalize();
+  cam.position.copy(eye).add(fwd.multiplyScalar(-back.z)).add(V(0,back.y+.002*Math.sin(t*1.3),0));A.listener(cam);
+  // manos
+  if(S.fase!==1&&HR.left){const g=S.fase===2?S.grip:0;Hs.pose(HR.left,relajada(.35));Hs.pose(HR.right,S.fase===2?agarre(.25+.6*g):relajada(.35));
+    if(S.fase===0){const tr=.004*ss(T_GRITO,T_GRITO+3,t)*(1-dis);Hs.move(HR.left,V(tr*Math.sin(t*31),0,0));Hs.move(HR.right,V(tr*Math.sin(t*27+1),0,0));}}
+  if(HR.sis&&S.fase===2){Hh.pose(HR.sis,agarre(.3+.55*S.grip));Hh.move(HR.sis,V(0,-.01*S.grip,0));}
+  if(HR.win&&S.fase===1){Hw.pose(HR.win,agarre(.75));}
+  // grade
+  G.uSat.value=1-.85*dis;G.uVig.value=.3+.6*dis;G.uTunnel.value=.55*dis;G.uAb.value=.5*dis;G.uGrain.value=.035+.05*dis;G.uBright.value=1-.25*dis;
+  G.uTint.value.setRGB(1,1,1).lerp(new THREE.Color(.85,.95,1.08),dis);
+  // pistas bajo la mira
+  const p=S.fase===1&&t>T_VUELVE+1?apuntado():null;mira.classList.toggle('sobre',!!p);etq.classList.toggle('on',!!p);if(p)etq.textContent=p.nom;
+  if(S.thought&&t>=S.thoughtT){U.think(S.thought);if(t>S.thoughtT+2.8)S.thought='';}else if(!S.thought)U.think('');
+  U.hint(S.fase===1&&t>T_VUELVE+2&&t<T_VUELVE+10?'mira alrededor · clic en lo que te llame la atención':S.anc&&S.ancDone<0&&t>S.anc+1.5?'mantén ESPACIO: aprieta su mano':S.fase===0&&t<4?'mueve el ratón para mirar':'');
+  if(S.endT>0){const e=t-S.endT;U.negro(ss(0,1.5,e));if(e>2&&!U.ended()){finalTxt();U.end(true);}}
+  composer.render();}
+requestAnimationFrame(frame);
+function finalTxt(){document.getElementById('tu').textContent=`Te faltan 3 horas y 32 minutos, y el rato en que le abriste la puerta. Encontraste ${S.found} de ${PISTAS.length} pistas de lo que hiciste. Nadie te puede contar qué sentías.`;}
+/* ---------- arranque ---------- */
+const go=document.getElementById('go');
+manager.onLoad=()=>{if(ready)return;placeProps();ready=true;go.disabled=false;go.textContent='Sentarse en el sofá';document.getElementById('load').textContent='';
+  if(DBG||XS){document.getElementById('intro').classList.add('gone');if(XS){setupAudio();window._S=S;window._sp=v=>spaceDown=v;window._find=()=>PISTAS.forEach(p=>!p.ok&&encontrar(p));}started=true;restart();}};
+go.addEventListener('click',()=>{document.getElementById('intro').classList.add('gone');setupAudio();A.ac.resume();cv.requestPointerLock?.();started=true;restart();});
+</script>
+</body>
+</html>
