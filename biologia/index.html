@@ -1,14 +1,551 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Biología · Psyches AI</title><meta name="description" content="El cerebro, los neurotransmisores y el cuerpo detrás de cada trastorno."><link rel="icon" href="/favicon.svg">
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El cerebro en acción · Biología · Psyches AI</title>
+<meta name="description" content="Un cerebro en 3D que muestra qué partes se activan cuando reaccionas por instinto, piensas, hablas, te enamoras, recuerdas o sientes dolor.">
+<link rel="icon" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet">
-<style>*{box-sizing:border-box;margin:0}body{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8vw;font-family:Figtree,sans-serif;color:#0f1f3d;
-background:radial-gradient(900px 600px at 85% 10%,#dceafe,transparent 70%),radial-gradient(700px 500px at 0% 100%,#fff4d6,transparent 70%),#f2f6fd}
-.k{font:700 15px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#0073ea}
-h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(64px,12vw,170px);letter-spacing:-.05em;line-height:.95;margin:18px 0 24px}
-h1 span{background:#ffc94a;padding:0 .1em;border-radius:.1em}p{font-size:clamp(19px,2vw,24px);max-width:620px;color:#33415c}
-.b{display:flex;gap:14px;flex-wrap:wrap;margin-top:40px}a{font-weight:700;text-decoration:none;padding:14px 24px;border-radius:14px;font-size:18px}
-.p{background:#0073ea;color:#fff}.s{background:#fff;color:#0f1f3d;box-shadow:0 6px 20px rgba(15,31,61,.08)}</style><script src="/volver.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f6fd;--tinta:#0f1f3d;--mut:#55627a;--txt:#33415c;--azul:#0073ea;--sol:#ffc94a;--linea:#d6e1f1;--glow:#ff9f1a;--frio:#2f8cff;
+--disp:'Bricolage Grotesque',Figtree,sans-serif;--mono:'JetBrains Mono',monospace}
+*{box-sizing:border-box}
+body{margin:0;font-family:Figtree,sans-serif;color:var(--tinta);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+.shell{width:min(1720px,100% - 56px);margin:0 auto}
+.top{position:sticky;top:0;z-index:50;background:rgba(242,246,253,.92);backdrop-filter:blur(14px);box-shadow:0 1px 0 rgba(15,31,61,.06)}
+.top .shell{display:flex;align-items:center;gap:36px;height:68px}
+.top img{height:30px;display:block}
+.top nav{display:flex;gap:28px;font-size:15px;font-weight:500}
+.top nav a.act{color:var(--azul);font-weight:700}
+.top .der{margin-left:auto}
+.btn{display:inline-flex;border-radius:99px;padding:11px 18px;font-weight:700;font-size:15px;background:var(--azul);color:#fff}
+
+.cab{padding:26px 0 18px;display:flex;align-items:flex-end;gap:40px;flex-wrap:wrap}
+.cab h1{font-family:var(--disp);font-weight:800;font-size:clamp(40px,5vw,84px);letter-spacing:-.045em;line-height:.95;margin:0}
+.cab h1 span{background:var(--sol);padding:0 .12em;border-radius:.14em;display:inline-block;rotate:-1.5deg}
+.cab p{margin:0 0 6px;font-size:18px;line-height:1.55;color:var(--txt);max-width:640px}
+
+/* laboratorio */
+.lab{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(360px,.75fr);gap:22px;align-items:start;padding-bottom:60px}
+.escena{position:sticky;top:84px;height:calc(100vh - 100px);min-height:560px;border-radius:30px;overflow:hidden;
+ background:radial-gradient(900px 700px at 50% 38%,#ffffff,#e4ecf9 75%)}
+.escena canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.carga{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--mono);font-size:13px;color:var(--mut);letter-spacing:.06em}
+.barra{position:absolute;left:16px;bottom:16px;right:16px;display:flex;gap:6px;flex-wrap:wrap;pointer-events:none}
+.barra button{pointer-events:auto;border:0;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px;background:#fff;box-shadow:0 6px 18px rgba(15,31,61,.1)}
+.barra button.on{background:var(--tinta);color:#fff}
+.barra .sep{flex:1}
+.chips{position:absolute;left:16px;top:16px;right:16px;display:flex;gap:8px;flex-wrap:wrap;pointer-events:none}
+.chip{background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:13.5px;box-shadow:0 6px 18px rgba(15,31,61,.1);display:none}
+.chip.ms{font-family:var(--mono);font-size:12.5px;color:var(--azul)}
+.chip.cx.off{display:inline-flex;background:#eaf0fa;color:#3b4b69}
+.chip.cx.on{display:inline-flex;background:#fff3d6;color:#7a5200}
+.etis{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.eti{position:absolute;left:0;top:0;transform:translate(-50%,-100%);white-space:nowrap;font-weight:700;font-size:13px;background:rgba(255,255,255,.94);border-radius:10px;padding:5px 9px;box-shadow:0 6px 16px rgba(15,31,61,.14);transition:opacity .3s}
+.eti::after{content:"";position:absolute;left:50%;bottom:-7px;width:2px;height:7px;background:rgba(15,31,61,.35)}
+.eti.neg{color:#1d5fc4}
+.tip{position:absolute;pointer-events:none;background:var(--tinta);color:#fff;border-radius:12px;padding:8px 11px;font-size:13px;line-height:1.4;max-width:260px;display:none;z-index:3}
+.tip b{display:block;font-size:14px}
+
+.panel{background:#fff;border-radius:30px;padding:26px 26px 22px;min-height:calc(100vh - 100px)}
+.panel h2{font-family:var(--disp);font-size:28px;letter-spacing:-.02em;margin:0 0 6px}
+.panel>p{margin:0 0 18px;color:var(--mut);font-size:15.5px;line-height:1.5}
+.acciones{display:grid;gap:0}
+.acc{display:grid;grid-template-columns:1fr auto;gap:4px 14px;align-items:center;text-align:left;border:0;background:none;border-top:1.5px solid var(--linea);padding:16px 2px}
+.acc:hover b{color:var(--azul)}
+.acc b{font-family:var(--disp);font-size:20px;letter-spacing:-.01em}
+.acc span{grid-column:1;font-size:14.5px;color:var(--mut);line-height:1.4}
+.acc i{grid-row:1/3;grid-column:2;font-style:normal;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--azul);background:#eaf2ff;border-radius:8px;padding:5px 8px}
+.gacc{font-family:var(--mono);font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--azul);margin:22px 0 2px}
+.volver{border:0;background:none;font-weight:700;color:var(--mut);padding:0;margin-bottom:14px;font-size:14.5px}
+.det h2{font-size:30px}
+.det .sub{color:var(--mut);margin:0 0 16px;font-size:15.5px}
+.ctrl{display:flex;gap:8px;margin:0 0 16px}
+.ctrl button{border:0;border-radius:99px;padding:9px 15px;font-weight:700;font-size:14px;background:#eef3fb}
+.ctrl button.pr{background:var(--azul);color:#fff}
+.pasos{list-style:none;margin:0;padding:0;counter-reset:p}
+.paso{border-top:1.5px solid var(--linea);padding:12px 0;cursor:pointer}
+.paso h3{display:flex;gap:12px;align-items:baseline;margin:0;font-family:var(--disp);font-size:17.5px;letter-spacing:-.01em;color:#7b879c;transition:color .3s}
+.paso h3::before{counter-increment:p;content:counter(p);font-family:var(--mono);font-size:12px;font-weight:700;color:#9aa6bb;min-width:16px}
+.paso .tx{display:none;margin:8px 0 2px 28px;font-size:16px;line-height:1.62;color:var(--txt)}
+.paso .bar{display:none;height:3px;background:#e8eef7;border-radius:3px;margin:10px 0 0 28px;overflow:hidden}
+.paso .bar i{display:block;height:100%;width:0;background:var(--azul)}
+.paso.on h3{color:var(--tinta)}
+.paso.on h3::before{color:var(--azul)}
+.paso.on .tx,.paso.on .bar{display:block}
+.paso.hecho h3{color:#4a5872}
+
+/* partes */
+.partes{padding:70px 0 40px;border-top:1.5px solid var(--linea)}
+.partes h2{font-family:var(--disp);font-weight:800;font-size:clamp(34px,4vw,64px);letter-spacing:-.04em;margin:0 0 10px}
+.partes>p{margin:0 0 40px;color:var(--txt);font-size:18px;max-width:900px;line-height:1.6}
+.grupos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 48px}
+.grupo h3{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--azul);margin:0 0 8px;text-transform:uppercase}
+.parte{display:block;width:100%;text-align:left;border:0;background:none;border-top:1px solid var(--linea);padding:11px 0}
+.parte b{display:block;font-size:16px}
+.parte span{display:block;font-size:14px;color:var(--mut);line-height:1.45;margin-top:2px}
+.parte:hover b{color:var(--azul)}
+footer{padding:30px 0 60px;color:var(--mut);font-size:13px;line-height:1.6;border-top:1px solid #e2eaf6}
+.aviso{font-size:14px;color:var(--mut);border-left:4px solid var(--sol);padding:4px 0 4px 16px;line-height:1.55;margin:40px 0 0}
+
+@media(max-width:1100px){.lab{grid-template-columns:1fr}.escena{top:68px;height:56vh;min-height:360px;z-index:5;border-radius:22px}.panel{min-height:0}.grupos{grid-template-columns:1fr 1fr}.top nav{display:none}}
+@media(max-width:700px){.shell{width:calc(100% - 20px)}.cab{padding:18px 4px 12px}.cab p{font-size:16px}.escena{height:50vh}.panel{padding:20px 18px}.barra button{padding:8px 11px;font-size:12.5px}.chip{font-size:12px;padding:6px 10px}.grupos{grid-template-columns:1fr}.eti{font-size:11.5px;padding:4px 7px}.acc b{font-size:18px}}
+</style>
+<script src="/volver.js" defer></script>
 </head>
-<body><div class="k">PSYCHES AI · EN CONSTRUCCIÓN</div><h1><span>Biología</span></h1><p>El cerebro, los neurotransmisores y el cuerpo detrás de cada trastorno. Esta sección llega pronto.</p>
-<div class="b"><a class="p" href="/trastornos/">Ver los 50 trastornos</a><a class="s" href="/">Volver al inicio</a></div></body></html>
+<body>
+<header class="top"><div class="shell"><a href="/"><img src="/logo.png" alt="Psyches AI"></a>
+  <nav><a href="/trastornos/">Trastornos</a><a href="/sintomas/">Síntomas</a><a href="/terapias/">Terapias</a><a class="act" href="/biologia/">Biología</a></nav>
+  <div class="der"><a class="btn" href="https://consultorio.psychesai.com">Soy psicólogo</a></div></div></header>
+
+<div class="shell">
+  <div class="cab"><h1>El cerebro <span>en acción</span></h1><p>Pánico, trauma, depresión, adicción, apego, empatía: elige una situación y mira, paso a paso, qué partes se encienden, cuáles se apagan y por dónde viaja la señal.</p></div>
+
+  <section class="lab">
+    <div class="escena" id="escena">
+      <div class="carga" id="carga">CARGANDO EL CEREBRO…</div>
+      <div class="etis" id="etis"></div>
+      <div class="chips"><span class="chip cx" id="chipCx"></span><span class="chip ms" id="chipMs"></span></div>
+      <div class="tip" id="tip"></div>
+      <div class="barra" id="barra">
+        <button data-m="entero" class="on">Entero</button><button data-m="dentro">Por dentro</button><button data-m="mitad">Cortar a la mitad</button><button data-m="separar">Separar</button>
+        <span class="sep"></span><button id="bNom" class="on">Nombres</button>
+      </div>
+    </div>
+    <aside class="panel" id="panel"></aside>
+  </section>
+
+  <section class="partes">
+    <h2>Las partes que aparecen</h2>
+    <p>Toca cualquiera para encenderla en el cerebro. La corteza está dividida según el atlas de Desikan-Killiany, el que usan los estudios de resonancia magnética.</p>
+    <div class="grupos" id="grupos"></div>
+    <p class="aviso">Contenido educativo. Las activaciones son simplificaciones de lo que muestran los estudios de neuroimagen: en el cerebro real casi todo trabaja a la vez y en red. Psyches AI no diagnostica. En crisis, en Perú: Línea 113, opción 5.</p>
+  </section>
+</div>
+<footer><div class="shell">Modelo cerebral: superficie cortical y estructuras subcorticales de FreeSurfer, por Anderson M. Winkler (brainder.org), licencia CC BY-SA 3.0. Parcelación cortical de Desikan et al. (2006). Hipotálamo, hipófisis, núcleos del tronco y pares craneales dibujados aparte en su posición aproximada. Visor: three.js (MIT).</div></footer>
+
+<script type="module">
+import * as THREE from '/assets/vendor3d/three.module.js';
+import {OrbitControls} from '/assets/vendor3d/OrbitControls.js';
+const $=s=>document.querySelector(s);
+
+/* ---------- nombres ---------- */
+const RN={bankssts:['Surco temporal superior','Voz, gestos y lenguaje de los demás'],caudalanteriorcingulate:['Cíngulo anterior dorsal','Detecta errores y conflictos; parte del dolor'],caudalmiddlefrontal:['Corteza premotora','Planifica los movimientos'],cuneus:['Cuña','Visión'],entorhinal:['Corteza entorrinal','Puerta de entrada al hipocampo'],frontalpole:['Polo frontal','Planes a largo plazo'],fusiform:['Giro fusiforme','Reconoce caras y objetos'],inferiorparietal:['Parietal inferior (giro angular)','Significado de palabras y números'],inferiortemporal:['Temporal inferior','Reconoce qué es lo que ves'],insula:['Ínsula','Siente el cuerpo por dentro: latido, asco, hambre'],isthmuscingulate:['Istmo del cíngulo','Recuerdos propios'],lateraloccipital:['Occipital lateral','Formas y objetos'],lateralorbitofrontal:['Orbitofrontal lateral','Valor de las cosas, olores'],lingual:['Giro lingual','Visión y colores'],medialorbitofrontal:['Prefrontal ventromedial','Valor, emociones y freno del miedo'],middletemporal:['Temporal medio','Significado de las palabras'],paracentral:['Lóbulo paracentral','Movimiento y tacto de las piernas'],parahippocampal:['Parahipocampal','Lugares y escenas'],parsopercularis:['Área de Broca (parte opercular)','Producir el habla'],parsorbitalis:['Frontal inferior orbital','Significado en el lenguaje'],parstriangularis:['Área de Broca (parte triangular)','Elegir palabras y frenar impulsos'],pericalcarine:['Corteza visual primaria (V1)','Primera parada de la visión en la corteza'],postcentral:['Corteza somatosensorial (S1)','Tacto, dolor y posición del cuerpo'],posteriorcingulate:['Cíngulo posterior','Pensar en uno mismo y recordar'],precentral:['Corteza motora primaria (M1)','Manda los movimientos voluntarios'],precuneus:['Precuña','Imágenes mentales, uno mismo'],rostralanteriorcingulate:['Cíngulo anterior ventral','Regula las emociones'],rostralmiddlefrontal:['Prefrontal dorsolateral','Memoria de trabajo y razonamiento'],superiorfrontal:['Frontal superior','Iniciar acciones; área motora suplementaria'],superiorparietal:['Parietal superior','Dónde están las cosas; guiar la mano'],superiortemporal:['Temporal superior','Oír; atrás está el área de Wernicke'],supramarginal:['Supramarginal','Sonidos del lenguaje; parte de Wernicke'],temporalpole:['Polo temporal','Conocimiento sobre las personas'],transversetemporal:['Giro de Heschl (corteza auditiva)','Primera parada del sonido en la corteza'],unknown:['Pared medial','Donde se unen los hemisferios']};
+const SUB={tal:['Thalamus-Proper','Tálamo','Estación de relevo de los sentidos, salvo el olfato'],amig:['Amygdala','Amígdala','Detecta peligro y da carga emocional'],hipo:['Hippocampus','Hipocampo','Forma y recupera recuerdos'],cau:['Caudate','Núcleo caudado','Hábitos, recompensa y aprendizaje'],put:['Putamen','Putamen','Movimientos aprendidos'],pal:['Pallidum','Globo pálido','Suelta o frena movimientos'],acc:['Accumbens-area','Núcleo accumbens','Recompensa y ganas'],cereb:['Cerebellum-Cortex','Cerebelo','Coordina y afina los movimientos']};
+const LB={tronco:['Tronco encefálico','Respirar, latido y alerta; de aquí salen casi todos los pares craneales'],cc:['Cuerpo calloso','Une los dos hemisferios'],hipot:['Hipotálamo','Hambre, temperatura, hormonas y alarma'],hipof:['Hipófisis','Glándula maestra de las hormonas'],vta:['Área tegmental ventral','Fábrica de dopamina'],pag:['Sustancia gris periacueductal','Huir, congelarse y bajar el dolor'],lc:['Locus coeruleus','Noradrenalina: alerta'],bulbo:['Bulbo olfatorio','Primera parada del olfato'],medula:['Médula espinal','Reflejos y vía hacia el cuerpo'],ojos:['Ojos','La retina convierte la luz en señales'],oidos:['Oído interno','La cóclea convierte el sonido en señales'],n1:['Par I · nervio olfatorio','Olfato'],n2:['Par II · nervio óptico','Visión'],n5:['Par V · trigémino','Tacto de la cara y masticar'],n7:['Par VII · facial','Mueve la cara'],n8:['Par VIII · vestibulococlear','Oído y equilibrio'],n10:['Par X · vago','Corazón, voz y vísceras'],n12:['Par XII · hipogloso','Mueve la lengua']};
+for(const k in SUB)LB[k]=[SUB[k][1],SUB[k][2]];
+
+/* ---------- coordenadas RAS (mm) de lo que no trae el modelo ---------- */
+const CUST={hipot:[0,-6,-22],hipof:[0,3,-36],vta:[0,-22,-20],pag:[0,-32,-13],lc:[0,-38,-28],bulboL:[-8,40,-34],bulboR:[8,40,-34],ojoL:[-32,54,-50],ojoR:[32,54,-50],oidoL:[-56,-26,-48],oidoR:[56,-26,-48],
+ lgnL:[-22,-26,-14],lgnR:[22,-26,-14],mgnL:[-16,-28,-14],mgnR:[16,-28,-14],vplL:[-16,-20,-6],vplR:[16,-20,-6],coclL:[-12,-40,-42],coclR:[12,-40,-42],colL:[-6,-38,-12],colR:[6,-38,-12],quiasma:[0,6,-28],medula:[0,-48,-100]};
+const NERV={n1:[[[-8,33,-33],[-12,20,-31],[-17,10,-30]],[[8,33,-33],[12,20,-31],[17,10,-30]]],
+ n2:[[[-32,54,-50],[-16,26,-36],[0,6,-28],[-12,-8,-22],[-22,-26,-14]],[[32,54,-50],[16,26,-36],[0,6,-28],[12,-8,-22],[22,-26,-14]]],
+ n5:[[[-15,-30,-34],[-30,-10,-46],[-46,30,-58]],[[15,-30,-34],[30,-10,-46],[46,30,-58]]],
+ n7:[[[-13,-35,-44],[-32,-28,-52],[-50,10,-66]],[[13,-35,-44],[32,-28,-52],[50,10,-66]]],
+ n8:[[[-15,-37,-45],[-40,-30,-48],[-56,-26,-48]],[[15,-37,-45],[40,-30,-48],[56,-26,-48]]],
+ n10:[[[-9,-41,-54],[-16,-40,-80],[-22,-34,-122]],[[9,-41,-54],[16,-40,-80],[22,-34,-122]]],
+ n12:[[[-6,-34,-58],[-10,-10,-72],[0,40,-84]],[[6,-34,-58],[10,-10,-72],[0,40,-84]]],
+ medula:[[[0,-44,-58],[0,-47,-95],[0,-50,-125]]]};
+const ESP=(a)=>a.map(p=>typeof p==='string'?p:[-p[0],p[1],p[2]]);
+const PATH={
+ o1:['ojoL',[-16,26,-36],'quiasma',[-12,-8,-22],'lgnL'],o2:['ojoR',[16,26,-36],'quiasma',[12,-8,-22],'lgnR'],
+ ta1:['lgnL',[-27,-18,-22],'amigL'],ta2:['lgnR',[27,-18,-22],'amigR'],
+ ah1:['amigL',[-12,-6,-27],'hipot'],ah2:['amigR',[12,-6,-27],'hipot'],
+ alarma:['hipot','pag','lc',[0,-42,-52],[0,-47,-95],[0,-50,-125]],
+ vagoL:[[-5,-40,-50],[-9,-41,-56],[-16,-40,-80],[-22,-34,-122]],vagoR:[[5,-40,-50],[9,-41,-56],[16,-40,-80],[22,-34,-122]],
+ radL:['lgnL',[-30,-48,-4],'L:pericalcarine'],radR:['lgnR',[30,-48,-4],'R:pericalcarine'],
+ vitL:['L:pericalcarine','L:lateraloccipital','L:inferiortemporal','L:fusiform'],vitR:['R:pericalcarine','R:lateraloccipital','R:inferiortemporal','R:fusiform'],
+ pfa1:['L:medialorbitofrontal',[-16,10,-30],'amigL'],pfa2:['R:medialorbitofrontal',[16,10,-30],'amigR'],
+ fpL:['L:rostralmiddlefrontal','L:caudalmiddlefrontal','L:superiorparietal'],fpR:['R:rostralmiddlefrontal','R:caudalmiddlefrontal','R:superiorparietal'],
+ hpL:['hipoL',[-22,0,-18],'L:rostralmiddlefrontal'],hpR:['hipoR',[22,0,-18],'R:rostralmiddlefrontal'],
+ arq:['L:bankssts','L:supramarginal',[-44,-8,20,'L'],'L:parsopercularis'],
+ cbL:['L:precentral',[-14,-10,-4],[-6,-30,-34],'cerebR'],cbR:['R:precentral',[14,-10,-4],[6,-30,-34],'cerebL'],
+ n7p:[[-4,-34,-44],[-13,-35,-44],[-32,-28,-52],[-50,10,-66]],n12p:[[-3,-36,-56],[-6,-34,-58],[-10,-10,-72],[0,40,-84]],
+ audL:['oidoL',[-40,-30,-48],'coclL','colL','mgnL',[-30,-22,-8],'L:transversetemporal'],audR:['oidoR',[40,-30,-48],'coclR','colR','mgnR',[30,-22,-8],'R:transversetemporal'],
+ n8pL:['oidoL',[-40,-30,-48],'coclL'],n8pR:['oidoR',[40,-30,-48],'coclR'],a1L:['coclL','colL'],a1R:['coclR','colR'],a2L:['colL','mgnL'],a2R:['colR','mgnR'],
+ a3L:['mgnL',[-30,-22,-8],'L:transversetemporal'],a3R:['mgnR',[30,-22,-8],'R:transversetemporal'],
+ gbL:['L:caudalmiddlefrontal','putL','palL','talL','L:precentral'],
+ cortesp:['L:precentral',[-20,-10,0],[-8,-28,-30],[-4,-40,-55],[0,-47,-95],[0,-50,-125]],
+ espiL:[[0,-50,-125],[0,-47,-95],[-6,-36,-40],'vplL','L:postcentral'],
+ daL:['vta',[-6,-8,-22],'accL'],daR:['vta',[6,-8,-22],'accR'],daC:['vta',[-8,-6,-12],'cauL'],
+ hpf:['hipot','hipof'],hpa:['hipof',[0,0,-60],[18,-20,-125]],
+ olfL:['bulboL',[-12,20,-31],[-20,0,-32],'amigL'],olfR:['bulboR',[12,20,-31],[20,0,-32],'amigR'],
+ olfoL:[[-12,20,-31],'L:lateralorbitofrontal'],olfoR:[[12,20,-31],'R:lateralorbitofrontal'],
+ toc:['L:lateralorbitofrontal',[-14,18,-6],'cauL','talL',[-12,8,-12],'L:medialorbitofrontal'],
+ vozint:['L:parsopercularis',[-44,-6,14,'L'],'L:superiortemporal'],
+ reflejo:[[40,-40,-125],[2,-50,-110],[40,-30,-125]],bajadolor:['pag','lc',[0,-47,-95],[0,-50,-125]]};
+
+/* ---------- acciones ---------- */
+const ACC=[
+{id:'instinto',t:'Reaccionar por instinto',s:'Ves una rama y saltas creyendo que es una serpiente',g:'Pensamiento rápido',p:[
+ {h:'Los ojos captan algo alargado',ms:'0 ms',cx:'off',m:'dentro',v:'lat',on:{ojos:1,n2:1},p:['o1','o2'],x:'La retina convierte la luz en impulsos eléctricos que viajan por el nervio óptico, el par craneal II. Todavía nadie sabe qué es: solo hay una forma oscura y alargada en el suelo.'},
+ {h:'Primera parada: el tálamo',ms:'~10 ms',cx:'off',m:'dentro',v:'lat',on:{tal:1,n2:.4},p:['o1','o2'],x:'Casi todo lo que entra por los sentidos pasa primero por el tálamo, que funciona como una central de reparto. Aquí la señal se divide en dos caminos: uno corto y rápido, y otro largo y preciso.'},
+ {h:'Atajo directo a la amígdala',ms:'~12 ms',cx:'off',m:'dentro',v:'lat',on:{tal:.5,amig:1},p:['ta1','ta2'],x:'Por el camino corto, el tálamo manda una copia borrosa, sin detalles, directo a la amígdala. Es la «vía baja» que describió Joseph LeDoux. La corteza todavía no ha procesado la imagen: estás reaccionando sin pensar.'},
+ {h:'Alarma en todo el cuerpo',ms:'~50-100 ms',cx:'off',m:'dentro',v:'lat',on:{amig:1,hipot:1,pag:1,lc:1,tronco:.7,medula:.8,n10:.8},p:['ah1','ah2','alarma','vagoL','vagoR'],x:'La amígdala dispara el hipotálamo y el tronco encefálico. El locus coeruleus suelta noradrenalina, la sustancia gris periacueductal prepara el salto, el corazón se acelera porque el nervio vago (par X) deja de frenarlo y la médula manda a las piernas saltar hacia atrás. Todo antes de saber qué era.'},
+ {h:'Por qué el cerebro prefiere equivocarse',ms:'',cx:'off',m:'dentro',v:'lat',on:{amig:.9,hipot:.8,pag:.7,lc:.7,tronco:.5},x:'Confundir una rama con una serpiente cuesta un susto. Confundir una serpiente con una rama puede costar la vida. Por eso este sistema está hecho para dar falsas alarmas: los antepasados que saltaban «de más» sobrevivieron y nos dejaron este cableado.'},
+ {h:'Mientras tanto, la vía lenta',ms:'~150-300 ms',cx:'on',m:'entero',v:'atras',on:{'B:pericalcarine':1,'B:cuneus':.6,'B:lingual':.6,'B:lateraloccipital':.7,amig:.6},p:['radL','radR'],x:'Por el camino largo, el tálamo envía la imagen completa a la corteza visual, en el lóbulo occipital. Tarda más, pero ve bordes, textura y detalle.'},
+ {h:'La corteza reconoce: es una rama',ms:'~300-500 ms',cx:'on',m:'entero',v:'abajo',on:{'B:inferiortemporal':1,'B:fusiform':.9,'B:lateraloccipital':.5},p:['vitL','vitR'],x:'La corteza temporal inferior y el giro fusiforme comparan la forma con todo lo que conoces. Veredicto: es una rama, no una serpiente.'},
+ {h:'El freno: la corteza calma a la amígdala',ms:'~1 s',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,'B:rostralanteriorcingulate':1,amig:.25,hipot:.2},p:['pfa1'],x:'La corteza prefrontal ventromedial y el cíngulo anterior envían una señal de freno a la amígdala. La alarma se apaga, aunque la adrenalina tarda unos minutos en irse: por eso el corazón sigue latiendo fuerte un rato después del susto.'}]},
+{id:'lento',t:'Pensar con calma',s:'Resolver un problema paso a paso',g:'Pensamiento lento',p:[
+ {h:'Enfocar la atención',ms:'segundos',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:superiorparietal':.9,'B:caudalmiddlefrontal':.5},p:['fpL'],x:'La red frontoparietal, que une el prefrontal dorsolateral con el parietal superior, dirige la atención hacia el problema e ignora lo demás.'},
+ {h:'La pizarra mental',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'L:parstriangularis':.5,'L:supramarginal':.5},x:'El prefrontal dorsolateral sostiene los datos unos segundos mientras los combinas: es la memoria de trabajo. Si son palabras, te las repites por dentro con circuitos del lenguaje.'},
+ {h:'Buscar lo que ya sabes',cx:'on',m:'mitad',v:'medial',on:{hipo:1,'B:parahippocampal':.7,'B:entorhinal':.6,'B:rostralmiddlefrontal':.6},p:['hpL'],x:'El hipocampo y el lóbulo temporal recuperan recuerdos y conocimientos parecidos. El prefrontal los trae a la pizarra para compararlos.'},
+ {h:'Algo no cuadra',cx:'on',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':1,'B:superiorfrontal':.4},x:'El cíngulo anterior detecta conflicto entre opciones o un error, y pide más control al prefrontal.'},
+ {h:'Pesar las opciones',cx:'on',m:'entero',v:'abajo',on:{'B:medialorbitofrontal':1,'B:lateralorbitofrontal':.9,'B:insula':.5},x:'La corteza orbitofrontal calcula cuánto vale cada opción, con datos de la ínsula sobre cómo se siente el cuerpo. Es la base de las corazonadas razonables.'},
+ {h:'Frenar el impulso',cx:'on',m:'entero',v:'der',on:{'R:parsopercularis':1,'R:parstriangularis':.8,'B:rostralmiddlefrontal':.6},x:'El giro frontal inferior derecho frena las respuestas automáticas mientras decides. Mantener ese freno gasta energía: por eso pensar despacio cansa, y con estrés o sueño el cerebro vuelve al modo rápido.'}]},
+{id:'panico',t:'Ataque de pánico',s:'El corazón se acelera y crees que te vas a morir',g:'Ansiedad',p:[
+ {h:'Una sensación en el cuerpo',m:'dentro',v:'lat',on:{n10:1,tronco:.8,'B:insula':1},p:['vagoL','vagoR'],x:'Todo empieza a menudo con algo pequeño: un latido fuerte, un mareo, falta de aire. El nervio vago (par X) y otras vías suben esa información desde el cuerpo hasta la ínsula, la zona que «siente» el interior del cuerpo. En personas con trastorno de pánico la ínsula está especialmente atenta a estas señales.'},
+ {h:'La interpretación catastrófica',m:'dentro',v:'lat',on:{'B:insula':.9,amig:1,'B:caudalanteriorcingulate':.8},x:'La amígdala y el cíngulo anterior leen esa sensación como peligro: «me está dando un infarto», «me voy a volver loco». No es el síntoma lo que dispara el pánico, es lo que el cerebro concluye sobre él. Es el núcleo del modelo cognitivo del pánico de David Clark.'},
+ {h:'Se dispara la alarma',m:'dentro',v:'lat',on:{amig:1,hipot:1,lc:1,pag:.9,tronco:.7,medula:.7},p:['ah1','ah2','alarma'],x:'La amígdala activa el hipotálamo y el tronco encefálico. El locus coeruleus inunda el cerebro de noradrenalina, sube la adrenalina, el corazón late más rápido, la respiración se acelera y aparecen temblor, sudor y hormigueo.'},
+ {h:'El círculo vicioso',m:'dentro',v:'lat',on:{amig:1,'B:insula':1,n10:.6,tronco:.6,lc:.8},p:['vagoL','alarma'],x:'Los nuevos síntomas suben otra vez a la ínsula, la amígdala los toma como prueba de que el peligro es real y la alarma sube un escalón más. Así una sensación inofensiva escala en pocos minutos hasta el pico del ataque, que suele llegar hacia los 10 minutos y luego baja solo.'},
+ {h:'El freno no llega',cx:'off',m:'mitad',v:'medial',on:{amig:1,'B:medialorbitofrontal':-.8,'B:rostralanteriorcingulate':-.6},x:'En azul, zonas que trabajan menos: la corteza prefrontal ventromedial y el cíngulo anterior ventral, que normalmente le dicen a la amígdala «tranquila, no pasa nada». Durante el ataque su freno pierde fuerza frente a la alarma.'},
+ {h:'Por qué funciona la terapia',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,'B:rostralanteriorcingulate':.8,'B:rostralmiddlefrontal':.6,amig:.3},p:['pfa1','pfa2'],x:'En la terapia cognitivo-conductual la persona provoca a propósito las sensaciones temidas (exposición interoceptiva) y comprueba que la catástrofe no llega. El prefrontal aprende un nuevo recuerdo de seguridad y vuelve a frenar a la amígdala. Los estudios muestran menos reactividad de la amígdala después del tratamiento.'}]},
+{id:'rumiar',t:'Rumiar en la depresión',s:'Darle vueltas una y otra vez a lo que salió mal',g:'Depresión',p:[
+ {h:'La mente en piloto automático',m:'mitad',v:'medial',on:{'B:posteriorcingulate':1,'B:precuneus':1,'B:medialorbitofrontal':.8,'B:superiorfrontal':.6,'B:inferiorparietal':.6},x:'Cuando no estamos concentrados en una tarea se enciende la red neuronal por defecto: cíngulo posterior, precuña, prefrontal medial y giro angular. Es la red de pensar en uno mismo, en el pasado y en el futuro. En la depresión esta red está más activa y conectada de lo normal.'},
+ {h:'Se queda pegada a lo negativo',m:'mitad',v:'medial',on:{'B:rostralanteriorcingulate':1,amig:.8,'B:posteriorcingulate':.8,'B:precuneus':.7},x:'El cíngulo anterior subgenual, justo debajo de la parte delantera del cuerpo calloso, aparece hiperactivo en la depresión. Une la red por defecto con la emoción: los pensamientos sobre uno mismo salen teñidos de culpa, fracaso y desesperanza.'},
+ {h:'El prefrontal no logra soltar',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':-.8,'B:caudalmiddlefrontal':-.5,'B:rostralanteriorcingulate':.7},x:'El prefrontal dorsolateral, el que permite cambiar de tema y dirigir la atención, trabaja menos (en azul). Por eso cuesta tanto «dejar de pensar en eso» aunque la persona quiera: el freno que permitiría soltar está débil.'},
+ {h:'La recompensa se apaga',m:'dentro',v:'lat',on:{acc:-.9,vta:-.7,cau:-.5},x:'El núcleo accumbens y la dopamina responden menos a lo que antes daba placer. Es la anhedonia: no apetece nada, nada ilusiona. Y como nada motiva, la persona hace menos cosas, lo que deja aún más espacio para rumiar.'},
+ {h:'El estrés lo alimenta',m:'dentro',v:'lat',on:{hipot:1,hipof:.8,hipo:-.6,amig:.7},p:['hpf'],x:'En muchas depresiones el eje del estrés está sobreactivado y el cortisol se mantiene alto. Con el tiempo el hipocampo trabaja peor: se nota en la memoria, en la concentración y en una tendencia a recordar sobre todo lo malo.'},
+ {h:'Qué ayuda',cx:'on',m:'entero',v:'lat',on:{'L:rostralmiddlefrontal':1,acc:.7,vta:.5,'B:rostralanteriorcingulate':.3},p:['daL'],x:'La activación conductual vuelve a poner en marcha la recompensa haciendo cosas antes de tener ganas. La terapia cognitiva y el mindfulness entrenan al prefrontal para salir del bucle. La estimulación magnética transcraneal apunta justamente al prefrontal dorsolateral izquierdo. Los antidepresivos actúan sobre la serotonina, que modula todo este circuito.'}]},
+{id:'trauma',t:'Revivir un trauma',s:'Un ruido fuerte y vuelves a estar allí',g:'Trauma',p:[
+ {h:'Un disparador',ms:'~10 ms',cx:'off',m:'dentro',v:'lat',on:{oidos:1,n8:1,tal:1},p:['n8pL','a1L','a2L'],x:'Un ruido, un olor o una imagen parecidos a los del trauma entran por los sentidos. En el estrés postraumático (TEPT) basta con un parecido lejano: un portazo, un tubo de escape, el perfume de alguien.'},
+ {h:'La amígdala reacciona como si fuera ahora',cx:'off',m:'dentro',v:'lat',on:{amig:1,tal:.6},p:['ta1','ta2'],x:'Por la vía rápida, la amígdala reconoce el patrón del peligro y dispara antes de que la corteza analice nada. En el TEPT la amígdala está hiperreactiva: responde con fuerza a señales que para otra persona serían neutras.'},
+ {h:'El hipocampo no pone la fecha',m:'mitad',v:'medial',on:{hipo:-.8,amig:1,'B:parahippocampal':-.5},x:'El hipocampo guarda el contexto de un recuerdo: dónde y cuándo pasó. En el TEPT trabaja peor y suele ser más pequeño. Por eso el recuerdo no llega como «esto pasó hace años», sino como algo que está pasando ahora.'},
+ {h:'Se revive con imágenes y sensaciones',m:'entero',v:'atras',on:{'B:pericalcarine':.8,'B:lateraloccipital':.8,'B:precuneus':.8,'B:insula':.7,amig:.8},x:'Las zonas visuales y la ínsula se activan como si la escena estuviera delante: imágenes, sonidos, y el cuerpo vuelve a sentir lo que sintió. Es el flashback.'},
+ {h:'Sin palabras',m:'entero',v:'lat',on:{'L:parsopercularis':-.9,'L:parstriangularis':-.9,amig:.8},x:'En un estudio clásico de Scott Rauch y Bessel van der Kolk (1996), al revivir el trauma el área de Broca se apagaba. Es el «terror sin palabras»: la persona lo siente todo, pero no puede ponerlo en un relato.'},
+ {h:'El cuerpo en guerra',m:'dentro',v:'lat',on:{hipot:1,lc:1,pag:1,tronco:.7,medula:.6},p:['ah1','alarma'],x:'Hipotálamo, locus coeruleus y sustancia gris periacueductal ponen al cuerpo en lucha, huida o congelación: sudor, taquicardia, sobresaltos o quedarse paralizado.'},
+ {h:'La terapia recoloca el recuerdo',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,hipo:.9,'L:parsopercularis':.6,amig:.3},p:['pfa1','hpL'],x:'Las terapias para el trauma (exposición prolongada, TCC centrada en el trauma, EMDR) hacen que la persona recorra el recuerdo en un lugar seguro. Así el hipocampo le pone fecha y contexto, el prefrontal vuelve a frenar a la amígdala y el recuerdo pasa a ser algo que se puede contar.'}]},
+{id:'adiccion',t:'Las ganas de consumir',s:'Ves el bar de siempre y aparece el deseo',g:'Adicción',p:[
+ {h:'Una señal del entorno',m:'dentro',v:'lat',on:{amig:.9,hipo:.9,'B:lateraloccipital':.6},x:'No hace falta tener la sustancia delante. El bar, la hora, ciertas personas o un mal día funcionan como señales: el hipocampo reconoce el contexto y la amígdala le pone carga emocional.'},
+ {h:'La dopamina anticipa',m:'dentro',v:'lat',on:{vta:1,acc:1},p:['daL','daR'],x:'El área tegmental ventral libera dopamina en el núcleo accumbens. La dopamina no es «placer», es «quiero»: se dispara ante la señal, antes de consumir, y empuja a buscar.'},
+ {h:'El hábito toma el mando',m:'dentro',v:'lat',on:{put:1,cau:.9,pal:.6},p:['daC'],x:'Con el consumo repetido, el control pasa del estriado ventral (accumbens) al dorsal (caudado y putamen): de «lo hago porque me gusta» a «lo hago casi sin decidirlo». Por eso la persona puede consumir aunque ya no lo disfrute.'},
+ {h:'Las ganas se sienten en el cuerpo',m:'entero',v:'lat',on:{'B:insula':1,acc:.6},x:'La ínsula convierte el deseo en una sensación física urgente. Naqvi y Bechara (2007) encontraron que fumadores con lesiones en la ínsula dejaban el tabaco de golpe y sin ganas.'},
+ {h:'El freno se debilita',cx:'on',m:'entero',v:'abajo',on:{'B:lateralorbitofrontal':-.8,'B:medialorbitofrontal':-.7,'B:rostralmiddlefrontal':-.6,acc:.8},x:'La corteza orbitofrontal y el prefrontal dorsolateral, que pesan las consecuencias y frenan el impulso, trabajan menos (en azul). La balanza entre «lo quiero ya» y «no me conviene» queda inclinada.'},
+ {h:'Lo demás deja de motivar',m:'dentro',v:'lat',on:{acc:-.6,vta:-.4,'B:medialorbitofrontal':-.5},x:'Con el tiempo bajan los receptores de dopamina (los trabajos de Nora Volkow): comer, estar con amigos o trabajar motivan cada vez menos. La sustancia se vuelve lo único que enciende el sistema.'},
+ {h:'La recuperación',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:medialorbitofrontal':.8,'B:caudalanteriorcingulate':.6,acc:.4},x:'Con abstinencia y terapia (entrevista motivacional, TCC, prevención de recaídas, manejo de contingencias) el prefrontal recupera fuerza y los receptores de dopamina se recuperan en meses. Reconocer las señales y tener un plan para ellas reduce las recaídas.'}]},
+{id:'rechazo',t:'Sentir rechazo',s:'Te dejan fuera del grupo',g:'Dolor social',p:[
+ {h:'Darte cuenta de que te excluyen',m:'entero',v:'lat',on:{'B:bankssts':1,'B:superiortemporal':.7,'B:fusiform':.6},x:'El surco temporal superior lee las miradas, los gestos y hacia dónde va la atención de los demás. Detecta muy rápido cuando ya no te miran o no te incluyen.'},
+ {h:'Duele de verdad',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':1,'B:insula':1},x:'En el experimento de la pelota virtual de Naomi Eisenberger (2003), ser excluido activaba el cíngulo anterior dorsal y la ínsula anterior: las mismas zonas que dan lo desagradable del dolor físico. Por eso hablamos de «heridas» y de que algo «nos dolió».'},
+ {h:'Por qué el cerebro lo trata como peligro',m:'dentro',v:'lat',on:{amig:.9,hipot:.7,'B:caudalanteriorcingulate':.7},p:['ah1'],x:'Para un animal social, quedarse fuera del grupo significaba no sobrevivir. El cerebro reaprovechó el sistema de alarma del dolor para que el rechazo duela y nos empuje a reparar el vínculo.'},
+ {h:'Darle vueltas a qué piensan de ti',m:'mitad',v:'medial',on:{'B:superiorfrontal':.9,'B:medialorbitofrontal':.7,'B:precuneus':.7},x:'El prefrontal medial y la precuña se activan cuando pensamos en lo que los demás piensan de nosotros. En la ansiedad social o con mucha sensibilidad al rechazo, esta red trabaja de más.'},
+ {h:'La regulación',cx:'on',m:'entero',v:'der',on:{'R:parsorbitalis':1,'R:parstriangularis':1,'B:caudalanteriorcingulate':.4},x:'En el mismo estudio, quienes más activaban el prefrontal ventrolateral derecho sentían menos malestar: esta zona baja el volumen del cíngulo anterior. Es lo que se entrena al reinterpretar («quizá no me vieron») en lugar de concluir «nadie me quiere».'},
+ {h:'Lo que alivia',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':.9,acc:.6,'B:caudalanteriorcingulate':.3},x:'Ver la foto de una persona querida o recibir apoyo reduce la respuesta de dolor, social y físico, y activa el prefrontal ventromedial y la recompensa. Por eso el apoyo social es uno de los mayores protectores de la salud mental.'}]},
+{id:'empatia',t:'Ponerte en el lugar del otro',s:'Ver sufrir a alguien y entender qué le pasa',g:'Empatía',p:[
+ {h:'Leer la cara y el cuerpo',m:'entero',v:'abajo',on:{'B:fusiform':1,'B:bankssts':.8,amig:.6},x:'El giro fusiforme reconoce la cara, el surco temporal superior lee la mirada y los gestos, y la amígdala detecta las expresiones de miedo o dolor.'},
+ {h:'Imitar por dentro',m:'entero',v:'lat',on:{'B:caudalmiddlefrontal':.9,'B:parsopercularis':.9,'B:supramarginal':.8},x:'Zonas premotoras y parietales se activan como si tú hicieras el mismo gesto. Es la simulación, el sistema que a veces se llama de «neuronas espejo»: entendemos al otro en parte reproduciéndolo en nosotros.'},
+ {h:'Sentir lo que siente',m:'entero',v:'lat',on:{'B:insula':1,'B:caudalanteriorcingulate':1},x:'Al ver a alguien sufrir se activan la ínsula anterior y el cíngulo anterior, parte de tu propio circuito del dolor (Tania Singer, 2004). Es la empatía emocional: sientes un eco de lo que el otro siente.'},
+ {h:'Entender lo que piensa',m:'entero',v:'der',on:{'R:supramarginal':1,'R:inferiorparietal':.9,'B:temporalpole':.8,'B:superiorfrontal':.7},x:'Para entender sus intenciones y creencias trabaja la red de la «teoría de la mente»: la unión temporoparietal (sobre todo la derecha), el polo temporal y el prefrontal medial. Es la empatía cognitiva: saber qué le pasa, no solo sentirlo.'},
+ {h:'No confundirte con el otro',m:'entero',v:'der',on:{'R:supramarginal':1,'B:rostralmiddlefrontal':.6},x:'La unión temporoparietal derecha también separa «lo que siento yo» de «lo que siente él». Sin esa distinción la empatía se vuelve contagio y desgaste, lo que les pasa a muchos cuidadores y profesionales de la salud.'},
+ {h:'De la empatía a la compasión',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,acc:.8,pal:.6,'B:insula':.3},x:'El equipo de Singer entrenó a personas en compasión: desear ayudar en lugar de solo sentir el dolor ajeno. Su cerebro pasó de activar la ínsula a activar el prefrontal ventromedial y la recompensa: menos agotamiento y más ganas de actuar.'}]},
+{id:'enojo',t:'Enojarte y contenerte',s:'Alguien te provoca y no explotas',g:'Regulación emocional',p:[
+ {h:'La provocación',cx:'off',m:'dentro',v:'lat',on:{amig:1,'B:insula':.8},x:'Un insulto, una injusticia o algo que te bloquea activan la amígdala y la ínsula. El calor y la tensión aparecen antes de pensar.'},
+ {h:'El impulso de atacar',cx:'off',m:'dentro',v:'lat',on:{hipot:1,pag:1,lc:.8,amig:.9},p:['ah1','ah2','alarma'],x:'El hipotálamo y la sustancia gris periacueductal preparan la agresión: sube la presión, se tensan los músculos, la voz se endurece. Es el mismo sistema de defensa del instinto, en modo ataque.'},
+ {h:'Algo avisa: cuidado',cx:'on',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':1,amig:.8},x:'El cíngulo anterior detecta el choque entre lo que pide el impulso y lo que te conviene, y pide refuerzos al prefrontal.'},
+ {h:'Reinterpretar',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:parstriangularis':.8,'B:medialorbitofrontal':.7,amig:.4},p:['pfa1'],x:'Pensar «quizá tuvo un mal día» o «esto no merece la pena» es la reevaluación. En los estudios de Kevin Ochsner activa el prefrontal lateral, que a través del ventromedial baja la actividad de la amígdala. Es la base de la reestructuración cognitiva de la TCC.'},
+ {h:'Frenar la acción',cx:'on',m:'entero',v:'der',on:{'R:parsopercularis':1,'R:parstriangularis':.8,'B:superiorfrontal':.7},x:'Si el impulso ya está en marcha, el giro frontal inferior derecho y el área motora presuplementaria lo frenan: es lo que te hace callar la frase o bajar el puño en el último momento.'},
+ {h:'Por qué con sueño o estrés cuesta más',cx:'on',m:'mitad',v:'medial',on:{amig:1,'B:medialorbitofrontal':-.7,'B:rostralmiddlefrontal':-.5},x:'Tras una noche sin dormir, la amígdala reacciona cerca de un 60 % más ante imágenes negativas y pierde conexión con el prefrontal (Yoo y Walker, 2007). Dormir y manejar el estrés no son un lujo: mantienen el freno funcionando.'}]},
+{id:'amor',t:'Enamorarte',s:'Ver a esa persona',g:'Emoción',p:[
+ {h:'Ver su cara',m:'entero',v:'abajo',on:{'B:fusiform':1,'B:pericalcarine':.5},x:'El giro fusiforme, sobre todo el derecho, reconoce caras. Una cara amada se procesa más rápido y capta más atención.'},
+ {h:'Dopamina: recompensa',m:'dentro',v:'lat',on:{vta:1,acc:1,cau:1},p:['daL','daR','daC'],x:'El área tegmental ventral, en el tronco, libera dopamina hacia el núcleo accumbens y el caudado. Es el mismo circuito de recompensa que activan la comida o las drogas: energía, deseo y pensamientos que vuelven una y otra vez a esa persona.'},
+ {h:'Mariposas en el estómago',m:'entero',v:'lat',on:{'B:insula':1,'B:caudalanteriorcingulate':.8},x:'La ínsula y el cíngulo anterior registran lo que pasa en el cuerpo: el corazón acelerado, el nudo en el estómago.'},
+ {h:'Hormonas del apego',m:'dentro',v:'lat',on:{hipot:1,hipof:1},p:['hpf'],x:'El hipotálamo fabrica oxitocina y vasopresina, y la hipófisis las libera. Refuerzan el vínculo y la confianza.'},
+ {h:'El juicio se apaga',m:'mitad',v:'medial',on:{amig:-1,'B:superiorfrontal':-.7,'B:temporalpole':-.8,'B:inferiorparietal':-.7,'B:medialorbitofrontal':-.5,acc:.7,vta:.7},x:'En azul, zonas que se apagan: la amígdala (menos miedo) y regiones de la corteza que usamos para juzgar a los demás. Por eso «el amor es ciego»: lo mostraron con resonancia Andreas Bartels y Semir Zeki.'},
+ {h:'Con el tiempo: apego',m:'dentro',v:'lat',on:{pal:.9,cau:.5,hipot:.6},x:'En parejas de muchos años la euforia baja, pero siguen activas zonas de recompensa y calma, como el globo pálido ventral, sin la obsesión del principio.'}]},
+{id:'preocupar',t:'Preocuparse sin parar',s:'«¿Y si pasa algo malo?» todo el día',g:'Ansiedad generalizada',p:[
+ {h:'Imaginar el futuro',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':.8,'B:superiorfrontal':.7,hipo:.8,'B:precuneus':.6},x:'Para imaginar lo que puede pasar, el cerebro usa el prefrontal medial y el hipocampo, que arma escenas futuras con piezas de recuerdos. Es una capacidad muy útil para planificar; en la ansiedad generalizada se usa casi solo para imaginar desastres.'},
+ {h:'Una cadena de «¿y si...?»',m:'entero',v:'lat',on:{'L:rostralmiddlefrontal':1,'L:parstriangularis':.9,'L:parsopercularis':.6},x:'La preocupación es sobre todo pensamiento en palabras: te hablas por dentro. Por eso se activan el prefrontal dorsolateral y las zonas del lenguaje del hemisferio izquierdo, incluida el área de Broca.'},
+ {h:'Preocuparse evita sentir',m:'dentro',v:'lat',on:{'L:rostralmiddlefrontal':.9,amig:.4,'B:insula':.3},x:'Según la teoría de Thomas Borkovec, pensar en palabras baja un poco la activación del cuerpo frente a imaginar la escena con imágenes. La preocupación funciona como una evitación: alivia un momento y por eso se repite, pero impide procesar el miedo de verdad.'},
+ {h:'No soportar la incertidumbre',m:'entero',v:'lat',on:{'B:insula':1,amig:.9,'B:caudalanteriorcingulate':.7},x:'La ínsula anterior y la amígdala se activan al anticipar algo malo que no se sabe si pasará. En la ansiedad generalizada esta anticipación es más fuerte: no saber se vive como peligro.'},
+ {h:'El cuerpo siempre tenso',m:'dentro',v:'lat',on:{hipot:.8,lc:.7,tronco:.5,amig:.6},x:'Una alarma baja pero constante mantiene tensión muscular, cansancio, mal sueño e irritabilidad. No es un ataque de pánico: es estar en guardia todo el tiempo.'},
+ {h:'Qué ayuda',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,'B:rostralanteriorcingulate':.8,amig:.3},p:['pfa1','pfa2'],x:'La TCC enseña a tolerar la incertidumbre, a posponer la preocupación y a resolver problemas reales en vez de darles vueltas. El mindfulness entrena a ver los «¿y si...?» como pensamientos y no como hechos. Con el tratamiento mejora el control prefrontal sobre la amígdala.'}]},
+{id:'toc',t:'Obsesión y compulsión',s:'Lavarte las manos aunque ya estén limpias',g:'TOC',p:[
+ {h:'Un pensamiento intrusivo',m:'entero',v:'abajo',on:{'B:lateralorbitofrontal':1,'B:medialorbitofrontal':.7},x:'Casi todo el mundo tiene pensamientos raros como «¿y si me contaminé?» o «¿y si dejé el gas abierto?». En el TOC la corteza orbitofrontal, que evalúa si algo es peligroso o está mal, les da una importancia enorme.'},
+ {h:'Una alarma de error que no se apaga',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':1,'B:lateralorbitofrontal':.8,'B:insula':.6},x:'El cíngulo anterior manda una señal de «algo está mal» mucho más fuerte de lo normal. La persona sabe que probablemente no pasa nada, pero la sensación de error persiste.'},
+ {h:'El bucle',m:'dentro',v:'lat',on:{'L:lateralorbitofrontal':1,cau:1,tal:1},p:['toc'],x:'Hay un circuito que va de la orbitofrontal al núcleo caudado, de ahí al tálamo y de vuelta a la corteza. Normalmente el caudado filtra la alarma y la deja pasar una vez. En el TOC el circuito está hiperactivo y la señal da vueltas sin cerrarse: por eso se habla de cerebro «atascado».'},
+ {h:'La compulsión alivia',m:'dentro',v:'lat',on:{put:.9,cau:.8,acc:.8},x:'Lavarse, revisar o contar baja la ansiedad durante un momento. El estriado aprende que ese acto «funciona» y lo convierte en hábito.'},
+ {h:'Por qué el alivio lo empeora',m:'dentro',v:'lat',on:{'B:lateralorbitofrontal':1,cau:1,tal:.8,'B:caudalanteriorcingulate':.8},p:['toc'],x:'Cada compulsión confirma al cerebro que el peligro era real y que había que hacer algo. La próxima obsesión llega con más fuerza y pide más compulsión.'},
+ {h:'El tratamiento cambia el circuito',cx:'on',m:'dentro',v:'lat',on:{cau:-.6,'B:lateralorbitofrontal':-.5,'B:rostralmiddlefrontal':.8},x:'La exposición con prevención de respuesta consiste en enfrentar la obsesión sin hacer la compulsión hasta que la ansiedad baja sola. Jeffrey Schwartz y Lewis Baxter mostraron en los años 90 que tras la terapia (o los antidepresivos ISRS) la actividad del núcleo caudado se normalizaba.'}]},
+{id:'tdah',t:'Atención en el TDAH',s:'Intentar concentrarte en algo aburrido',g:'TDAH',p:[
+ {h:'Sostener la atención cuesta más',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':-.6,'B:superiorparietal':-.6,'B:caudalmiddlefrontal':-.4},x:'La red frontoparietal, la que mantiene la atención en una tarea, muestra menos activación en muchos estudios de personas con TDAH. No es falta de inteligencia ni de ganas: es más difícil mantener el foco cuando la tarea no engancha sola.'},
+ {h:'Menos señal de recompensa',m:'dentro',v:'lat',on:{vta:-.5,acc:-.7,cau:-.6},x:'El circuito de la dopamina responde menos a recompensas lejanas o pequeñas. Por eso la persona necesita estímulos más intensos o inmediatos, y por eso sí puede concentrarse horas en algo que le apasiona.'},
+ {h:'La mente se escapa',m:'mitad',v:'medial',on:{'B:posteriorcingulate':1,'B:precuneus':.9,'B:medialorbitofrontal':.6},x:'Al hacer una tarea, la red por defecto (la de soñar despierto) debería apagarse. En el TDAH le cuesta más apagarse y se cuela una y otra vez: la persona «se va» sin darse cuenta.'},
+ {h:'El freno de impulsos',m:'entero',v:'der',on:{'R:parsopercularis':-.7,'R:parstriangularis':-.6,'B:superiorfrontal':-.5},x:'El giro frontal inferior derecho y el área motora presuplementaria, que frenan las respuestas, se activan menos en las pruebas de inhibición. Se nota en interrumpir, responder antes de tiempo o decidir sin pensar.'},
+ {h:'Una corteza que madura más tarde',m:'entero',v:'arriba',on:{'B:rostralmiddlefrontal':.6,'B:superiorfrontal':.6,'B:precentral':.3},x:'Philip Shaw (2007) siguió a cientos de niños con resonancia: en el TDAH la corteza alcanzaba su grosor máximo unos 3 años más tarde, sobre todo en el prefrontal. Por eso muchos síntomas bajan con la edad, aunque en muchas personas continúan en la adultez.'},
+ {h:'Qué hace el tratamiento',cx:'on',m:'dentro',v:'lat',on:{vta:.8,acc:.7,cau:.7,'B:rostralmiddlefrontal':.8},p:['daL','daC'],x:'Los estimulantes como el metilfenidato aumentan la dopamina y la noradrenalina en el estriado y el prefrontal y mejoran la atención. La psicoeducación, la organización del entorno y la terapia conductual (o la formación a padres en niños) enseñan a compensar lo que el cerebro hace con más esfuerzo.'}]},
+{id:'duelo',t:'Perder a alguien',s:'El duelo tras una muerte',g:'Duelo',p:[
+ {h:'Un recuerdo de la persona',m:'mitad',v:'medial',on:{hipo:1,'B:posteriorcingulate':.9,'B:precuneus':.8},x:'Una foto, una canción o un lugar activan el hipocampo, el cíngulo posterior y la precuña: el cerebro trae a la persona a la mente con todo detalle.'},
+ {h:'El dolor de la ausencia',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':1,'B:insula':1,amig:.6},x:'El cíngulo anterior y la ínsula responden como ante un dolor. El duelo duele en el cuerpo: opresión en el pecho, vacío en el estómago.'},
+ {h:'El cerebro sigue esperando',m:'dentro',v:'lat',on:{acc:1,vta:.6,hipo:.7},p:['daL'],x:'El cerebro tiene un «mapa» donde esa persona siempre estaba. Mary-Frances O\'Connor (2008) encontró que en el duelo complicado los recuerdos del fallecido activaban el núcleo accumbens, el centro del deseo: el cerebro sigue buscando y anhelando a alguien que ya no va a volver.'},
+ {h:'El cuerpo en estrés',m:'dentro',v:'lat',on:{hipot:1,hipof:.8,n10:.6,tronco:.5},p:['hpf','hpa'],x:'En las primeras semanas sube el cortisol, se altera el sueño y el apetito y aumenta incluso el riesgo cardíaco. Es el eje del estrés funcionando a tope.'},
+ {h:'Aprender que ya no está',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,hipo:.8,'B:rostralanteriorcingulate':.7,acc:.3},x:'Hacer el duelo es, en parte, que el cerebro actualice su mapa: aprender que la persona no está y a la vez mantener el vínculo de otra forma. Para eso trabajan el prefrontal y el hipocampo. Por eso duele más en fechas y lugares: cada uno es una predicción que falla.'},
+ {h:'Cuando el duelo se atasca',cx:'on',m:'dentro',v:'lat',on:{acc:.8,amig:.7,'B:medialorbitofrontal':.6},x:'En el trastorno por duelo prolongado, más de un año después el anhelo y el dolor siguen igual de intensos e impiden vivir. Hay terapias específicas que trabajan el recuerdo de la muerte y la reconstrucción de la vida sin la persona.'}]},
+{id:'voces',t:'Escuchar voces',s:'Oír a alguien que no está en la habitación',g:'Psicosis',p:[
+ {h:'Todos hablamos por dentro',m:'entero',v:'lat',on:{'L:parsopercularis':1,'L:parstriangularis':.8,'L:superiortemporal':.6},p:['vozint'],x:'Cuando pensamos en palabras se activan el área de Broca y las zonas auditivas, como si nos habláramos en voz baja. Normalmente el cerebro marca esa voz interior como propia.'},
+ {h:'La etiqueta «esto es mío» falla',m:'entero',v:'lat',on:{'L:parsopercularis':.8,'L:superiortemporal':.8,'L:supramarginal':.6},p:['vozint'],x:'Cuando vamos a hablar, el lóbulo frontal manda una copia al temporal para avisar: «esto lo digo yo». Una teoría muy estudiada propone que en la esquizofrenia esa copia falla y la voz interior se vive como de otro.'},
+ {h:'La corteza auditiva se enciende',m:'entero',v:'lat',on:{'B:transversetemporal':1,'B:superiortemporal':.9},x:'Thomas Dierks (1999) registró a pacientes mientras oían voces: se activaba el giro de Heschl, la corteza auditiva primaria, igual que con una voz real. Para quien la oye, la voz suena de verdad.'},
+ {h:'Todo parece tener significado',m:'dentro',v:'lat',on:{vta:1,cau:1,acc:.7},p:['daC','daL'],x:'En la psicosis hay un exceso de dopamina en el estriado, sobre todo en el caudado. Según Shitij Kapur, la dopamina marca lo que es importante; en exceso, detalles sin importancia (una mirada, una matrícula) se vuelven muy significativos, y la mente construye explicaciones: es el terreno de los delirios.'},
+ {h:'Por qué las voces suelen asustar',m:'dentro',v:'lat',on:{amig:1,'B:superiortemporal':.6,hipot:.5},x:'La amígdala reacciona ante una voz que no se controla y a menudo es crítica u hostil. El miedo aumenta el estrés, y el estrés aumenta la dopamina y las voces.'},
+ {h:'Tratamiento',cx:'on',m:'dentro',v:'lat',on:{cau:-.5,vta:-.4,'B:rostralmiddlefrontal':.7},x:'Los antipsicóticos bloquean los receptores de dopamina en el estriado y reducen las voces y los delirios. La TCC para la psicosis ayuda a cambiar la relación con las voces: quitarles poder, ponerlas a prueba y bajar el miedo. La intervención temprana mejora mucho el pronóstico.'}]},
+{id:'atracon',t:'Comer por emociones',s:'Un mal día termina en un atracón',g:'Conducta alimentaria',p:[
+ {h:'Una emoción difícil',m:'dentro',v:'lat',on:{amig:1,'B:insula':.8},x:'Tristeza, ansiedad, soledad o aburrimiento activan la amígdala y la ínsula. El cuerpo pide alivio.'},
+ {h:'No es hambre del estómago',m:'dentro',v:'lat',on:{hipot:.6,'B:insula':.8,amig:.6},x:'El hipotálamo regula el hambre real con señales del cuerpo. En el hambre emocional esas señales no son las que mandan: la ínsula confunde malestar con ganas de comer.'},
+ {h:'La comida como recompensa',m:'dentro',v:'lat',on:{vta:1,acc:1,'B:medialorbitofrontal':.6},p:['daL','daR'],x:'La comida muy sabrosa libera dopamina en el núcleo accumbens. Alivia rápido, y el cerebro aprende que comer es la forma de calmar la emoción.'},
+ {h:'El freno se afloja',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':-.7,'R:parsopercularis':-.6,acc:.8},x:'Con estrés y cansancio el prefrontal frena menos. En el trastorno por atracón se describe una sensación de pérdida de control: comer rápido, sin hambre y sin poder parar.'},
+ {h:'La culpa cierra el círculo',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':.9,'B:medialorbitofrontal':.6,amig:.8},x:'Después llegan la culpa y la autocrítica, que son a su vez emociones difíciles: el ciclo vuelve a empezar. Las dietas muy estrictas lo empeoran, porque el hambre acumulada facilita el siguiente atracón.'},
+ {h:'Qué ayuda',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':.9,'B:insula':.6,'B:medialorbitofrontal':.7},x:'La TCC para trastornos alimentarios establece comidas regulares para quitar el hambre acumulada e identifica los disparadores. La terapia dialéctica conductual enseña otras formas de regular las emociones. La ínsula aprende a distinguir de nuevo hambre de malestar.'}]},
+{id:'procrastinar',t:'Procrastinar',s:'Dejar para mañana lo que te pesa',g:'Motivación',p:[
+ {h:'La tarea se siente como amenaza',m:'dentro',v:'lat',on:{amig:1,'B:insula':.8},x:'Una tarea aburrida, difícil o que puede salir mal se registra en la amígdala y la ínsula como malestar. Caroline Schlüter (2018) encontró amígdalas más grandes en las personas que más procrastinan.'},
+ {h:'Ahora contra después',m:'dentro',v:'lat',on:{acc:1,vta:.7,'B:rostralmiddlefrontal':.5},x:'Samuel McClure (2004) vio que las recompensas inmediatas activan el sistema de recompensa (accumbens) y las lejanas el prefrontal lateral. El vídeo de ahora gana casi siempre al aprobado de dentro de un mes.'},
+ {h:'Escapar alivia',m:'dentro',v:'lat',on:{acc:.9,amig:.3},x:'Al cambiar a otra cosa el malestar baja enseguida. El cerebro aprende que posponer funciona y lo repite. Procrastinar no es pereza: es una forma de regular una emoción.'},
+ {h:'El yo futuro es un extraño',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':-.6,'B:rostralanteriorcingulate':-.5},x:'Hal Hershfield observó que pensar en uno mismo dentro de diez años activa el prefrontal medial menos que pensar en el yo de hoy, casi como pensar en otra persona. Dejarle el problema al «yo de mañana» se siente como dárselo a otro.'},
+ {h:'El freno no conecta',m:'mitad',v:'medial',on:{'B:caudalanteriorcingulate':-.6,amig:.9},x:'En el mismo estudio de Schlüter, la amígdala y el cíngulo anterior dorsal, que debería convertir la intención en acción, estaban peor conectados.'},
+ {h:'Qué ayuda',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:caudalanteriorcingulate':.7,acc:.6},x:'Partir la tarea en pasos tan pequeños que no asusten, empezar solo cinco minutos, ponerse recompensas cercanas y tratarse con amabilidad en vez de culparse. La autocompasión reduce la procrastinación porque baja el malestar que la provoca.'}]},
+{id:'apego',t:'El apego en la infancia',s:'Un bebé llora y alguien lo calma',g:'Desarrollo',p:[
+ {h:'El bebé no puede calmarse solo',m:'dentro',v:'lat',on:{amig:1,hipot:.9,hipof:.6},p:['ah1','hpf'],x:'Al nacer, la amígdala y el eje del estrés funcionan, pero el prefrontal, que los frena, tardará más de 20 años en madurar. El bebé depende de otro para bajar su alarma.'},
+ {h:'El cuidador hace de prefrontal',m:'mitad',v:'medial',on:{amig:.4,hipot:.3,'B:medialorbitofrontal':.6},x:'Cuando alguien lo coge, le habla y lo calma, la alarma del bebé baja. Nim Tottenham ha mostrado que en los niños la presencia de la madre o el padre reduce la reactividad de la amígdala: el adulto presta su cerebro hasta que el del niño aprende.'},
+ {h:'Oxitocina y recompensa',m:'dentro',v:'lat',on:{hipot:1,hipof:.8,vta:.7,acc:.8},p:['hpf','daL'],x:'En el adulto que cuida, ver la cara de su bebé activa la recompensa (Lane Strathearn) y libera oxitocina. En el bebé, el contacto también libera oxitocina y baja el cortisol. El vínculo se refuerza por los dos lados.'},
+ {h:'Se construye el circuito de calma',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':1,'B:rostralanteriorcingulate':.8,amig:.4},p:['pfa1'],x:'Miles de repeticiones de «me alarmo y alguien me calma» van formando la conexión entre el prefrontal medial y la amígdala. Es la base biológica del apego seguro: más adelante el niño podrá calmarse solo.'},
+ {h:'Cuando nadie calma',m:'dentro',v:'lat',on:{amig:1,hipot:.9,'B:medialorbitofrontal':-.6,hipo:-.5},x:'Con abandono, maltrato o cuidados muy impredecibles, la amígdala se vuelve más grande y reactiva, el eje del estrés queda alterado y la conexión con el prefrontal madura antes de tiempo o de forma más frágil. Es una de las bases de muchas dificultades emocionales adultas.'},
+ {h:'El cerebro sigue pudiendo cambiar',cx:'on',m:'mitad',v:'medial',on:{'B:medialorbitofrontal':.9,hipo:.7,amig:.4},x:'Una relación segura posterior (otro cuidador, una pareja, un terapeuta) puede reforzar esos circuitos. Por eso la relación terapéutica es en sí misma una herramienta de cambio.'}]},
+{id:'meditar',t:'Meditar',s:'Atención plena en la respiración',g:'Mindfulness',p:[
+ {h:'Fijar la atención',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':.9,'B:insula':.9,'B:superiorparietal':.6},x:'Prestar atención a la respiración activa el prefrontal dorsolateral (mantener el foco) y la ínsula (sentir el cuerpo por dentro).'},
+ {h:'La mente se va',m:'mitad',v:'medial',on:{'B:posteriorcingulate':1,'B:precuneus':.9,'B:medialorbitofrontal':.7},x:'A los pocos segundos aparece un pensamiento y te vas: se enciende la red por defecto. Le pasa a todo el mundo, también a meditadores con años de práctica.'},
+ {h:'Darte cuenta',m:'entero',v:'lat',on:{'B:insula':1,'B:caudalanteriorcingulate':1},x:'El momento de notar «me fui» activa la ínsula anterior y el cíngulo anterior: la red de saliencia (Wendy Hasenkamp, 2012). Ese instante es el verdadero ejercicio.'},
+ {h:'Volver sin juzgar',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:superiorparietal':.8,'B:posteriorcingulate':-.4},x:'Llevar de nuevo la atención a la respiración activa la red frontoparietal y apaga la red por defecto. Cada vuelta es como una repetición en el gimnasio.'},
+ {h:'Lo que cambia con la práctica',cx:'on',m:'mitad',v:'medial',on:{amig:-.6,'B:posteriorcingulate':-.6,'B:insula':.8,'B:rostralanteriorcingulate':.7},x:'Tras ocho semanas de mindfulness, Britta Hölzel midió menos densidad en la amígdala de quienes reducían su estrés. Judson Brewer vio menos actividad del cíngulo posterior en meditadores con experiencia: menos rumiación y más capacidad de observar los pensamientos sin engancharse. Por eso se usa para prevenir recaídas en depresión.'}]},
+{id:'placebo',t:'El efecto placebo',s:'Una pastilla de azúcar que alivia',g:'Mente y cuerpo',p:[
+ {h:'La expectativa',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':1,'B:medialorbitofrontal':.8},x:'Creer que algo te va a aliviar activa el prefrontal dorsolateral y el orbitofrontal. Tor Wager (2004) vio esta activación justo antes del estímulo doloroso en quienes esperaban alivio.'},
+ {h:'El cerebro libera sus analgésicos',m:'dentro',v:'lat',on:{pag:1,'B:rostralanteriorcingulate':.9,tronco:.6},p:['bajadolor'],x:'La expectativa activa el cíngulo anterior ventral y la sustancia gris periacueductal, que liberan opioides propios (endorfinas). Si se bloquean con naloxona, el placebo deja de funcionar: el alivio es químico, no imaginado.'},
+ {h:'Llega menos dolor',m:'mitad',v:'medial',on:{'B:insula':-.7,'B:caudalanteriorcingulate':-.7,tal:-.6},x:'En el mismo estudio, con placebo bajaba la actividad del tálamo, la ínsula y el cíngulo anterior: las zonas que procesan el dolor. La persona no solo dice que le duele menos: su cerebro procesa menos dolor.'},
+ {h:'También con dopamina',m:'dentro',v:'lat',on:{vta:.9,cau:1,put:1},p:['daC'],x:'En personas con párkinson, un placebo presentado como medicación libera dopamina en el estriado (Raúl de la Fuente-Fernández, 2001) y puede mejorar el movimiento un tiempo.'},
+ {h:'Qué significa para la terapia',cx:'on',m:'entero',v:'lat',on:{'B:rostralmiddlefrontal':.8,'B:medialorbitofrontal':.8,acc:.6},x:'La confianza, la esperanza y la relación con quien te atiende producen cambios cerebrales reales. No sustituyen al tratamiento, pero lo potencian: por eso importa tanto la alianza terapéutica.'}]},
+{id:'estres',t:'Vivir con estrés',s:'Semanas de presión',g:'Estrés',p:[
+ {h:'Amenaza percibida',m:'dentro',v:'lat',on:{amig:1},x:'No hace falta una serpiente: un jefe, una deuda o un examen activan la amígdala de la misma forma.'},
+ {h:'Hipotálamo: CRH',m:'dentro',v:'lat',on:{hipot:1,amig:.7},p:['ah1','ah2'],x:'La amígdala avisa al hipotálamo, que libera la hormona liberadora de corticotropina (CRH).'},
+ {h:'Hipófisis: ACTH',m:'dentro',v:'lat',on:{hipof:1,hipot:.7},p:['hpf'],x:'La hipófisis responde liberando ACTH a la sangre.'},
+ {h:'Suprarrenales: cortisol',m:'dentro',v:'lat',on:{hipof:.6},p:['hpa'],x:'La ACTH llega a las glándulas suprarrenales, sobre los riñones, que liberan cortisol: más azúcar en sangre y más alerta, menos digestión y defensas.'},
+ {h:'El freno del sistema',m:'mitad',v:'medial',on:{hipo:1,'B:medialorbitofrontal':.8,hipot:.5},x:'El cortisol vuelve al cerebro, y el hipocampo y el prefrontal le dicen al hipotálamo que pare. Así el estrés agudo se apaga solo.'},
+ {h:'Cuando no para',m:'dentro',v:'lat',on:{amig:1,hipo:-.7,'B:rostralmiddlefrontal':-.6,hipot:.8},x:'Con estrés de semanas o meses, el cortisol alto desgasta el hipocampo y el prefrontal (en azul), justo los que frenan el sistema, mientras la amígdala se vuelve más reactiva. Es un círculo que se puede romper con descanso, ejercicio, apoyo y, si hace falta, terapia.'}]}
+];
+
+/* ---------- escena ---------- */
+const esc=$('#escena');
+const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ren.toneMapping=THREE.ACESFilmicToneMapping;ren.outputColorSpace=THREE.SRGBColorSpace;ren.localClippingEnabled=true;esc.prepend(ren.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,4000);
+const T=new THREE.Vector3(0,-14,20);
+const VIS={lat:[-250,60,-110],der:[250,60,-110],abajo:[-110,-250,-100],arriba:[-70,290,30],atras:[-150,80,250],medial:[290,30,-20],sep:[0,150,-310],frente:[-60,40,-300]};
+const oc=new OrbitControls(cam,ren.domElement);oc.target.copy(T);oc.enableDamping=true;oc.enablePan=false;oc.minDistance=120;oc.maxDistance=600;oc.autoRotate=true;oc.autoRotateSpeed=.5;
+cam.position.set(...VIS.lat).multiplyScalar(1.3).add(T);
+sc.add(new THREE.HemisphereLight(0xfff1ea,0x5a3a42,1.0));
+[[0xffffff,2.4,[-200,300,-220]],[0xffe0d4,1.1,[260,90,200]],[0xdfe9ff,.6,[0,-300,0]],[0xffffff,1.1,[300,60,-60]]].forEach(([c,i,p])=>{const d=new THREE.DirectionalLight(c,i);d.position.set(...p);sc.add(d)});
+function tam(){const w=esc.clientWidth,h=esc.clientHeight;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(tam).observe(esc);tam();
+const P=a=>new THREE.Vector3(a[0],a[2],-a[1]);
+const L=new THREE.Group(),R=new THREE.Group(),C=new THREE.Group();sc.add(L,R,C);
+const GLOW=new THREE.Color('#ff8a00'),FRIO=new THREE.Color('#2f7dff'),PUL={value:1};
+
+function parche(m,porVertice){
+  m.userData.u={uA:{value:1},uG:{value:0},uGc:{value:GLOW},uFc:{value:FRIO},uP:PUL};m.customProgramCacheKey=()=>porVertice?'cv':'cu';
+  m.onBeforeCompile=s=>{Object.assign(s.uniforms,m.userData.u);
+    s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nattribute float aG;varying float vG;').replace('#include <begin_vertex>','#include <begin_vertex>\n'+(porVertice?'vG=aG;':'vG=0.;'));
+    s.fragmentShader=s.fragmentShader.replace('#include <common>','#include <common>\nuniform float uA;uniform float uG;uniform float uP;uniform vec3 uGc;uniform vec3 uFc;varying float vG;')
+     .replace('#include <color_fragment>','#include <color_fragment>\nfloat gg='+(porVertice?'vG':'uG')+';gg=gg>0.?gg*uP:gg;if(!gl_FrontFacing){diffuseColor.rgb=vec3(0.80,0.62,0.58);}\ndiffuseColor.rgb=mix(diffuseColor.rgb,uGc,clamp(gg,0.,1.)*0.85);diffuseColor.rgb=mix(diffuseColor.rgb,uFc,clamp(-gg,0.,1.)*0.8);\ndiffuseColor.a*=mix(uA,1.,clamp(abs(gg)*1.3,0.,1.));')
+     .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uGc*clamp(gg,0.,1.)*0.75+uFc*clamp(-gg,0.,1.)*0.35;')};
+  return m}
+function material(op={},porV=false){return parche(new THREE.MeshPhysicalMaterial({vertexColors:!!op.vc,color:op.color||0xffffff,roughness:.5,metalness:0,clearcoat:.35,clearcoatRoughness:.45,side:op.side||THREE.FrontSide,clippingPlanes:op.clip||null}),porV)}
+
+const OBJ={};   // clave -> lista de {mat, side}
+const reg=(k,m,side)=>{(OBJ[k]=OBJ[k]||[]).push({m,side})};
+const CORT={};  // lh/rh -> {aG, lab, cur, tgt, mats, geo}
+let J,anc={};
+const planoL=[new THREE.Plane(new THREE.Vector3(-1,0,0),0.05)],planoR=[new THREE.Plane(new THREE.Vector3(1,0,0),0.05)];
+const nombreMalla=new Map();
+
+async function cargar(){
+  J=await (await fetch('cerebro.json')).json();anc=J.anc;const B=await (await fetch('cerebro.bin')).arrayBuffer();
+  const LIGHT=new THREE.Color('#f3d3c6'),MID=new THREE.Color('#d9a596'),DARK=new THREE.Color('#7a3f3d');
+  const COLS={'Thalamus-Proper':'#d7a2a6','Amygdala':'#e6a079','Hippocampus':'#dcb07c','Caudate':'#cda4b8','Putamen':'#c79ab4','Pallidum':'#b9a6c8','Accumbens-area':'#e09898','Brain-Stem':'#e4c0b2','CC':'#f4ece4'};
+  const unk=J.reg.indexOf('unknown');
+  for(const m of J.m){
+    if(/VentralDC|Ventricle/.test(m.n))continue;
+    const p=new Int16Array(B,m.p,m.nv*3),pos=new Float32Array(m.nv*3);
+    for(let i=0;i<m.nv;i++){pos[i*3]=p[i*3]/100;pos[i*3+1]=p[i*3+2]/100;pos[i*3+2]=-p[i*3+1]/100}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+    let idx=m.i32?new Uint32Array(B,m.i,m.nf*3):new Uint16Array(B,m.i,m.nf*3);
+    const lab=new Uint8Array(B,m.l,m.nv),s=new Uint8Array(B,m.s,m.nv);
+    const corteza=m.n==='lh'||m.n==='rh';
+    if(corteza){const a=[],b=[];for(let f=0;f<m.nf;f++){const i0=idx[f*3],i1=idx[f*3+1],i2=idx[f*3+2];(lab[i0]===unk||lab[i1]===unk||lab[i2]===unk?b:a).push(i0,i1,i2)}
+      idx=new Uint32Array(a.concat(b));g.addGroup(0,a.length,0);g.addGroup(a.length,b.length,1)}
+    g.setIndex(new THREE.BufferAttribute(idx,1));g.computeVertexNormals();
+    const ck=Object.keys(COLS).find(k=>m.n.includes(k));const base=ck?new THREE.Color(COLS[ck]):null;
+    const col=new Float32Array(m.nv*3),c=new THREE.Color();
+    for(let i=0;i<m.nv;i++){const t=s[i]/255;if(base)c.copy(base);else{if(t<.5)c.copy(DARK).lerp(MID,Math.pow(t*2,.9));else c.copy(MID).lerp(LIGHT,Math.pow((t-.5)*2,.7))}col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b}
+    g.setAttribute('color',new THREE.BufferAttribute(col,3));
+    const aG=new Float32Array(m.nv);g.setAttribute('aG',new THREE.BufferAttribute(aG,1));
+    const izq=m.n==='lh'||m.n.startsWith('Left'),der=m.n==='rh'||m.n.startsWith('Right');const lado=izq?'L':der?'R':'';
+    if(corteza){const mats=[material({vc:1},true),material({vc:1},true)];const me=new THREE.Mesh(g,mats);(izq?L:R).add(me);me.userData={cort:m.n,lab};
+      CORT[m.n]={aG,lab,cur:new Float32Array(J.reg.length),tgt:new Float32Array(J.reg.length),mats,g,me};continue}
+    const sk=Object.keys(SUB).find(k=>m.n.endsWith(SUB[k][0]));
+    let clave=sk||(m.n==='Brain-Stem'?'tronco':m.n.startsWith('CC')?'cc':null);
+    if(lado){const mt=material({vc:1,side:THREE.DoubleSide});const me=new THREE.Mesh(g,mt);(izq?L:R).add(me);me.userData.k=clave;if(clave)reg(clave,mt,lado)}
+    else{for(const [grp,cl,ld] of [[L,planoL,'L'],[R,planoR,'R']]){const mt=material({vc:1,side:THREE.DoubleSide,clip:cl});const me=new THREE.Mesh(g,mt);grp.add(me);me.userData.k=clave;reg(clave,mt,ld)}}
+  }
+  // estructuras dibujadas aparte
+  const esfera=(k,pos,r,col,esc=[1,1,1],siempre=false,grp=C)=>{const mt=material({color:new THREE.Color(col)});mt.transparent=true;const me=new THREE.Mesh(new THREE.SphereGeometry(r,32,24),mt);me.position.copy(P(pos));me.scale.set(...esc);grp.add(me);me.userData.k=k;reg(k,mt,'C');mt.userData.siempre=siempre;mt.opacity=siempre?1:0;mt.visible=siempre;return me};
+  esfera('hipot',CUST.hipot,5,'#e3a3a8',[1,.8,1.4],true);esfera('hipof',CUST.hipof,4.3,'#d48a8a',[1,1,1],true);
+  const tallo=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,9,12),material({color:new THREE.Color('#d48a8a')}));tallo.position.copy(P([0,0,-30]));C.add(tallo);
+  esfera('vta',CUST.vta,3,'#ffb347');esfera('pag',CUST.pag,3,'#ffb347');esfera('lc',CUST.lc,2.6,'#ffb347');
+  esfera('bulbo',CUST.bulboL,3,'#efe1c4',[1,.8,2.4],true);esfera('bulbo',CUST.bulboR,3,'#efe1c4',[1,.8,2.4],true);
+  for(const k of ['ojoL','ojoR']){const o=esfera('ojos',CUST[k],11,'#f5f2ee');}
+  esfera('oidos',CUST.oidoL,5,'#efe1c4');esfera('oidos',CUST.oidoR,5,'#efe1c4');
+  for(const [k,ls] of Object.entries(NERV)){for(const pts of ls){const cv=new THREE.CatmullRomCurve3(pts.map(P));const mt=material({color:new THREE.Color('#f1e4c6')});mt.transparent=true;mt.opacity=0;
+    const me=new THREE.Mesh(new THREE.TubeGeometry(cv,48,k==='medula'?5:1.3,10,false),mt);mt.visible=false;C.add(me);me.userData.k=k;reg(k,mt,'C')}}
+  $('#carga').remove();
+}
+
+/* ---------- activaciones ---------- */
+let tgt={},cur={};
+function claveA(k){ // devuelve lista de [tipo, ...]
+  const m=k.match(/^([LRB]):(.+)$/);
+  if(m){const r=J.reg.indexOf(m[2]);return (m[1]==='B'?['lh','rh']:[m[1]==='L'?'lh':'rh']).map(h=>['c',h,r])}
+  const s=k.match(/^(\w+?)(L|R)?$/);const base=OBJ[k]?k:s[1];const lado=OBJ[k]?null:s[2];
+  return [['o',base,lado]]}
+function activar(on){tgt=on||{};
+  for(const h of ['lh','rh'])CORT[h]&&CORT[h].tgt.fill(0);
+  for(const k in OBJ)OBJ[k].forEach(o=>o.t=0);
+  for(const [k,v] of Object.entries(tgt))for(const a of claveA(k)){
+    if(a[0]==='c'){if(CORT[a[1]])CORT[a[1]].tgt[a[2]]=v}
+    else (OBJ[a[1]]||[]).forEach(o=>{if(!a[2]||o.side===a[2])o.t=v})}
+}
+let modo='entero',kM=0,kS=0,kD=0;
+function animarActiv(t){
+  const pul=.82+.18*Math.sin(t*4);PUL.value=pul;
+  for(const h of ['lh','rh']){const c=CORT[h];if(!c)continue;let cambio=false,activo=false;
+    for(let r=0;r<c.cur.length;r++){const d=c.tgt[r]-c.cur[r];if(Math.abs(d)>.002){c.cur[r]+=d*.1;cambio=true}else c.cur[r]=c.tgt[r]}
+    if(cambio||c.sucio){c.sucio=cambio;const a=c.aG,lab=c.lab,cu=c.cur;for(let i=0;i<a.length;i++)a[i]=cu[lab[i]];c.g.attributes.aG.needsUpdate=true}
+    const alfa=1-.9*kD;c.mats.forEach(m=>{m.userData.u.uA.value=alfa;const tr=kD>.02;if(m.transparent!==tr){m.transparent=tr;m.depthWrite=!tr;m.needsUpdate=true}})}
+  for(const k in OBJ)for(const o of OBJ[k]){o.c=(o.c||0)+((o.t||0)-(o.c||0))*.08;o.m.userData.u.uG.value=o.c;
+    if(!o.m.userData.siempre&&o.m.transparent&&!/^(tal|amig|hipo|cau|put|pal|acc|cereb|tronco|cc)$/.test(k)){o.m.opacity=Math.min(1,Math.abs(o.c)*1.6);o.m.visible=o.m.opacity>.02}
+    if(k==='cereb'){const al=1-.75*kD;o.m.userData.u.uA.value=al;const tr=kD>.02;if(o.m.transparent!==tr){o.m.transparent=tr;o.m.depthWrite=!tr;o.m.needsUpdate=true}}}
+}
+
+/* ---------- vías con pulsos ---------- */
+const tex=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,190,60,1)');g.addColorStop(.6,'rgba(255,140,0,.45)');g.addColorStop(1,'rgba(255,140,0,0)');x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
+const vias=[];
+for(let i=0;i<8;i++){const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.BufferAttribute(new Float32Array(80*3),3));
+  const ln=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xff8a00,transparent:true,opacity:0,depthTest:false}));ln.renderOrder=10;sc.add(ln);
+  const sp=[];for(let j=0;j<4;j++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,depthTest:false,transparent:true,opacity:0}));s.scale.set(9,9,1);s.renderOrder=11;sc.add(s);sp.push(s)}
+  vias.push({ln,sp,id:null,op:0})}
+const SIDEK={amig:'Amygdala',hipo:'Hippocampus',tal:'Thalamus-Proper',cau:'Caudate',put:'Putamen',pal:'Pallidum',acc:'Accumbens-area',cereb:'Cerebellum-Cortex'};
+function punto(p){
+  if(Array.isArray(p)){const v=P(p);return (p[3]==='L'?L:p[3]==='R'?R:C).localToWorld(v)}
+  let m=p.match(/^([LR]):(.+)$/);if(m)return (m[1]==='L'?L:R).localToWorld(P(anc[(m[1]==='L'?'lh:':'rh:')+m[2]]));
+  m=p.match(/^(amig|hipo|tal|cau|put|pal|acc|cereb)(L|R)$/);if(m)return (m[2]==='L'?L:R).localToWorld(P(anc[(m[2]==='L'?'Left-':'Right-')+SIDEK[m[1]]]));
+  return C.localToWorld(P(CUST[p]))}
+function ponerVias(ids){ids=ids||[];vias.forEach((v,i)=>{v.id=ids[i]||null})}
+function animarVias(t){for(const v of vias){v.op+=((v.id?1:0)-v.op)*.08;v.ln.material.opacity=v.op*.7;v.sp.forEach(s=>s.material.opacity=v.op);
+  if(v.op<.01){v.ln.visible=false;v.sp.forEach(s=>s.visible=false);continue}v.ln.visible=true;v.sp.forEach(s=>s.visible=true);
+  const key=v.id&&(v.id+L.position.x.toFixed(1)+R.position.x.toFixed(1)+L.rotation.y.toFixed(3));
+  if(v.id&&key!==v.key){v.key=key;v.cv=new THREE.CatmullRomCurve3(PATH[v.id].map(punto));const arr=v.ln.geometry.attributes.position.array;
+  for(let i=0;i<80;i++){const q=v.cv.getPoint(i/79);arr[i*3]=q.x;arr[i*3+1]=q.y;arr[i*3+2]=q.z}v.ln.geometry.attributes.position.needsUpdate=true;v.ln.geometry.computeBoundingSphere()}
+  const cv=v.cv;if(!cv)continue;
+  v.sp.forEach((s,j)=>{s.position.copy(cv.getPoint(((t*.35)+j/4)%1))})}}
+
+/* ---------- etiquetas ---------- */
+let nombres=true,etiq=[];
+function nombreDe(k){const m=k.match(/^([LRB]):(.+)$/);if(m)return RN[m[2]][0];const s=k.match(/^(\w+?)(L|R)?$/);return (LB[k]||LB[s[1]]||[k])[0]}
+function puntoEti(k){
+  const m=k.match(/^([LRB]):(.+)$/);
+  if(m){let h=m[1];if(h==='B')h=(cam.position.x>T.x&&modo!=='mitad')?'R':'L';if(h==='R'&&modo==='mitad')return null;return (h==='L'?L:R).localToWorld(P(anc[(h==='L'?'lh:':'rh:')+m[2]]))}
+  if(SIDEK[k]){const h=(cam.position.x>T.x&&modo!=='mitad')?'R':'L';return punto(k+h)}
+  if(k==='tronco')return C.localToWorld(P([0,-37,-34]));if(k==='cc')return C.localToWorld(P([0,-10,18]));
+  if(k==='ojos')return punto('ojoL');if(k==='oidos')return punto('oidoL');if(k==='bulbo')return punto('bulboL');if(k==='medula')return C.localToWorld(P([0,-48,-100]));
+  if(NERV[k]){const a=NERV[k][0];return C.localToWorld(P(a[Math.floor(a.length/2)]))}
+  if(CUST[k])return punto(k);return null}
+function ponerEtis(on){const box=$('#etis');box.innerHTML='';etiq=[];if(!on)return;
+  for(const [k,v] of Object.entries(on)){if(Math.abs(v)<.45)continue;const d=document.createElement('div');d.className='eti'+(v<0?' neg':'');d.textContent=nombreDe(k);box.appendChild(d);etiq.push({k,d})}}
+const vtmp=new THREE.Vector3();
+function animarEtis(){const w=esc.clientWidth,h=esc.clientHeight;const usados=[];
+  for(const e of etiq){const p=puntoEti(e.k);if(!p||!nombres){e.d.style.opacity=0;continue}vtmp.copy(p).project(cam);
+    let x=(vtmp.x*.5+.5)*w,y=(-vtmp.y*.5+.5)*h;for(const u of usados){if(Math.abs(u[0]-x)<120&&Math.abs(u[1]-y)<26)y=u[1]-28}usados.push([x,y]);
+    e.d.style.opacity=vtmp.z<1?1:0;e.d.style.transform=`translate(${x}px,${y-6}px) translate(-50%,-100%)`}}
+
+/* ---------- modos y cámara ---------- */
+const camObj=new THREE.Vector3();let mover=0;
+function verVista(v){const a=esc.clientWidth/esc.clientHeight;camObj.set(...VIS[v]).multiplyScalar(1.3*Math.max(1,1.35/a)).add(T);mover=1}
+function ponerModo(m,vista){modo=m;document.querySelectorAll('#barra [data-m]').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  if(vista)verVista(vista);else if(m==='mitad')verVista('medial');else if(m==='separar')verVista('sep')}
+document.querySelectorAll('#barra [data-m]').forEach(b=>b.onclick=()=>{oc.autoRotate=false;ponerModo(b.dataset.m,b.dataset.m==='entero'||b.dataset.m==='dentro'?null:undefined)});
+$('#bNom').onclick=()=>{nombres=!nombres;$('#bNom').classList.toggle('on',nombres)};
+oc.addEventListener('start',()=>{mover=0;oc.autoRotate=false});
+
+/* ---------- tooltip ---------- */
+const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let ultimo=0;
+let tTip=0;ren.domElement.addEventListener('pointermove',e=>{$('#tip').style.display='none';clearTimeout(tTip);if(e.pointerType!=='mouse'||e.buttons)return;tTip=setTimeout(()=>tooltip(e),220)});
+function tooltip(e){
+  const r=ren.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,cam);
+  const hits=ray.intersectObjects([L,R,C],true).filter(h=>h.object.visible&&h.object.isMesh&&(!h.object.material.transparent||h.object.material.opacity>.3||Array.isArray(h.object.material)));
+  const tip=$('#tip');if(!hits.length){tip.style.display='none';return}
+  const h=hits[0],o=h.object;let n;
+  if(o.userData.cort){if(kD>.5){const h2=hits.find(x=>!x.object.userData.cort);if(h2&&h2.object.userData.k)n=LB[h2.object.userData.k]}if(!n){const ri=o.userData.lab[h.face.a];n=RN[J.reg[ri]];n=[n[0]+(o.userData.cort==='lh'?' · izquierdo':' · derecho'),n[1]]}}
+  else if(o.userData.k)n=LB[o.userData.k];
+  if(!n){tip.style.display='none';return}
+  tip.innerHTML=`<b>${n[0]}</b>${n[1]}`;tip.style.display='block';tip.style.left=Math.min(e.clientX-r.left+14,r.width-270)+'px';tip.style.top=(e.clientY-r.top+14)+'px'}
+ren.domElement.addEventListener('pointerleave',()=>$('#tip').style.display='none');
+
+/* ---------- panel y reproductor ---------- */
+const panel=$('#panel');let act=null,iP=0,play=true,tPaso=0,durPaso=6000;
+function lista(){act=null;activar({});ponerVias([]);ponerEtis(null);chips({});
+  const GA=[['Instinto y razón',['instinto','lento','enojo','procrastinar']],['Ansiedad y miedo',['panico','preocupar','toc','trauma']],['Ánimo y pérdida',['rumiar','duelo','estres']],['Impulsos y atención',['adiccion','atracon','tdah']],['Vínculos',['apego','amor','rechazo','empatia']],['Percepción y mente',['voces','meditar','placebo']]];
+  panel.innerHTML=`<h2>¿Qué le pasa a la persona?</h2><p>Elige una situación y el cerebro te muestra, paso a paso, qué se enciende y qué se apaga.</p>${GA.map(([t,ids])=>`<h4 class="gacc">${t}</h4><div class="acciones">${ids.map(id=>ACC.find(a=>a.id===id)).map(a=>`<button class="acc" data-a="${a.id}"><b>${a.t}</b><span>${a.s}</span><i>${a.g}</i></button>`).join('')}</div>`).join('')}`;
+  panel.querySelectorAll('.acc').forEach(b=>b.onclick=()=>abrir(b.dataset.a))}
+function chips(p){const cx=$('#chipCx'),ms=$('#chipMs');cx.className='chip cx';
+  if(p.cx==='off'){cx.classList.add('off');cx.textContent='Corteza: todavía en silencio'}else if(p.cx==='on'){cx.classList.add('on');cx.textContent='Corteza: activa'}
+  ms.style.display=p.ms?'inline-flex':'none';ms.textContent=p.ms||''}
+function abrir(id){act=ACC.find(a=>a.id===id);oc.autoRotate=false;
+  panel.innerHTML=`<div class="det"><button class="volver">← Todas las acciones</button><h2>${act.t}</h2><p class="sub">${act.s}</p>
+   <div class="ctrl"><button id="bAnt">Anterior</button><button id="bPlay" class="pr">Pausa</button><button id="bSig">Siguiente</button></div>
+   <ol class="pasos">${act.p.map((p,i)=>`<li class="paso" data-i="${i}"><h3>${p.h}</h3><div class="tx">${p.x}</div><div class="bar"><i></i></div></li>`).join('')}</ol></div>`;
+  panel.querySelector('.volver').onclick=()=>{lista();ponerModo('entero','lat')};
+  $('#bAnt').onclick=()=>irPaso(Math.max(0,iP-1));$('#bSig').onclick=()=>irPaso(Math.min(act.p.length-1,iP+1));
+  $('#bPlay').onclick=()=>{play=!play;$('#bPlay').textContent=play?'Pausa':'Seguir'};
+  panel.querySelectorAll('.paso').forEach(li=>li.onclick=()=>irPaso(+li.dataset.i));
+  play=true;irPaso(0);if(innerWidth>1100)panel.scrollIntoView({block:'nearest'})}
+function irPaso(i){iP=i;const p=act.p[i];tPaso=0;durPaso=Math.max(6500,p.x.length*62);
+  panel.querySelectorAll('.paso').forEach((li,j)=>{li.classList.toggle('on',j===i);li.classList.toggle('hecho',j<i);li.querySelector('.bar i').style.width='0'});
+  ponerModo(p.m||'entero',p.v||'lat');activar(p.on);ponerVias(p.p);ponerEtis(p.on);chips(p);
+  if(innerWidth<=1100){const li=panel.querySelectorAll('.paso')[i];const y=li.getBoundingClientRect().top+scrollY-esc.getBoundingClientRect().height-90;scrollTo({top:y,behavior:'smooth'})}}
+
+/* ---------- partes ---------- */
+const GR=[['Lóbulo frontal',['precentral','caudalmiddlefrontal','rostralmiddlefrontal','superiorfrontal','parsopercularis','parstriangularis','medialorbitofrontal','lateralorbitofrontal','frontalpole']],
+ ['Parietal, temporal y occipital',['postcentral','superiorparietal','inferiorparietal','supramarginal','precuneus','transversetemporal','superiortemporal','bankssts','middletemporal','inferiortemporal','fusiform','pericalcarine','lateraloccipital']],
+ ['Límbico y profundo',['insula','caudalanteriorcingulate','rostralanteriorcingulate','posteriorcingulate','entorhinal','parahippocampal','amig','hipo','tal','hipot','hipof','cau','put','pal','acc','cc']],
+ ['Tronco, cerebelo y nervios',['tronco','vta','pag','lc','cereb','medula','n1','n2','n5','n7','n8','n10','n12']]];
+$('#grupos').innerHTML=GR.map(([t,l])=>`<div class="grupo"><h3>${t}</h3>${l.map(k=>{const n=RN[k]||LB[k];const key=RN[k]?'B:'+k:k;return `<button class="parte" data-k="${key}"><b>${n[0]}</b><span>${n[1]}</span></button>`}).join('')}</div>`).join('');
+document.querySelectorAll('.parte').forEach(b=>b.onclick=()=>{const k=b.dataset.k;lista();const prof=!k.includes(':')&&!['cereb','bulbo'].includes(k);
+  const medial=/cingulate|entorhinal|parahippocampal|precuneus|cc$/.test(k);
+  ponerModo(medial?'mitad':prof?'dentro':'entero',medial?'medial':/fusiform|orbitofrontal|inferiortemporal/.test(k)?'abajo':/pericalcarine|lateraloccipital|cereb/.test(k)?'atras':'lat');
+  const on={[k]:1};activar(on);ponerEtis(on);oc.autoRotate=false;scrollTo({top:esc.getBoundingClientRect().top+scrollY-90,behavior:'smooth'})});
+
+/* ---------- bucle ---------- */
+const reloj=new THREE.Clock();let enVista=true;new IntersectionObserver(es=>{enVista=es[0].isIntersecting}).observe(esc);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reloj.getDelta()});
+function bucle(){const dt=reloj.getDelta(),t=reloj.elapsedTime;
+  kM+=((modo==='mitad'?1:0)-kM)*.07;kS+=((modo==='separar'?1:0)-kS)*.07;kD+=((modo==='dentro'?1:0)-kD)*.08;
+  R.position.set(280*kM+62*kS,0,-6*kS);R.rotation.y=-.95*kS;R.visible=kM<.97;L.position.set(-62*kS,0,-6*kS);L.rotation.y=.95*kS;
+  if(CORT.lh)CORT.lh.mats[1].visible=kM<.5;
+  if(mover){cam.position.lerp(camObj,.07);if(cam.position.distanceTo(camObj)<1)mover=0}
+  if(J){animarActiv(t);animarVias(t);animarEtis()}
+  if(act&&play){tPaso+=dt*1000;const li=panel.querySelectorAll('.paso')[iP];if(li)li.querySelector('.bar i').style.width=Math.min(100,tPaso/durPaso*100)+'%';
+    if(tPaso>durPaso){if(iP<act.p.length-1)irPaso(iP+1);else{play=false;const b=$('#bPlay');if(b)b.textContent='Seguir'}}}
+  if(enVista&&!document.hidden){oc.update();ren.render(sc,cam)}requestAnimationFrame(bucle)}
+lista();await cargar();
+const h0=location.hash.slice(1).split('/');if(h0[0]&&ACC.find(a=>a.id===h0[0])){abrir(h0[0]);if(h0[1])irPaso(+h0[1]);play=!h0[1]}
+bucle();
+</script>
+</body>
+</html>

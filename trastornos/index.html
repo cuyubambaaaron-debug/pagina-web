@@ -154,7 +154,7 @@ body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
 .meca{position:sticky;top:98px;background:#fff;border-radius:32px;padding:26px 26px 22px;box-shadow:var(--sombra)}
 .meca h2{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;margin:0 0 4px}
 .meca .sub{margin:0 0 10px;color:var(--mut);font-size:14.5px}
-.cer{position:relative;margin:4px auto 0;max-width:420px}
+.cer{position:relative;margin:4px 0 0;width:100%}@media(min-width:1001px){#ficha .cer-g{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:start}#ficha .cer-g .cer{position:sticky;top:96px}}.cer3d{display:block;width:100%;height:clamp(340px,62vw,560px);border:0;border-radius:24px;background:#eef3fb}
 .cer svg{width:100%;display:block;overflow:visible}
 .cer .tex{opacity:.33;mix-blend-mode:multiply}
 .zona{cursor:pointer}
@@ -184,7 +184,7 @@ body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
 .veredicto.e{background:#ffe9e9}.veredicto.t{background:#fff4dc}.veredicto.m,.veredicto.x{background:#e2f7f1}
 
 /* ===== ficha (filas de documento) ===== */
-#ficha .f-cab{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end;margin:14px 0 10px;padding-bottom:44px}
+#ficha .f-cab>*{min-width:0}#ficha .f-cab{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;align-items:end;margin:14px 0 10px;padding-bottom:44px}
 #ficha .f-cab h1{font-family:var(--disp);font-weight:800;font-size:clamp(42px,5vw,90px);letter-spacing:-.04em;line-height:.96;margin:18px 0 22px}
 #ficha .f-cab .lead{font-size:clamp(19px,1.5vw,24px);line-height:1.5;margin:0 0 26px;max-width:680px}
 .codigos{display:flex;gap:28px;flex-wrap:wrap}
@@ -332,12 +332,12 @@ body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
 #ficha .cley .o{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--c);display:inline-block}
 #ficha .cley .o.d{border-style:dashed;margin-left:12px}
 @media(max-width:1000px){#ficha .sec>h2 .desc{max-width:none}}
-#ficha .cnota{text-align:left}#ficha .cer-g.vacio .cley{display:none}#ficha .fxt tbody tr{cursor:default}
+#ficha .cnota{text-align:left}#ficha .cer-g.vacio .cley{display:block}.cer-i{margin:0 0 26px;max-width:880px}#ficha .fxt tbody tr{cursor:default}
 /* ===== v6: filas llenas ===== */
 #ficha{max-width:1560px;margin:0 auto}
 #ficha .f-cab{grid-template-columns:1fr 1fr;align-items:stretch;gap:40px;padding-bottom:40px}
 #ficha .f-cab>div:first-child{display:flex;flex-direction:column;justify-content:center}
-#ficha .f-foto{height:100%;min-height:420px}
+#ficha .f-foto{height:100%;min-height:420px;aspect-ratio:auto}
 #ficha .f-foto img{width:100%;height:100%;object-fit:cover}
 #ficha .f-cab .lead{font-size:clamp(20px,1.5vw,26px)}
 #ficha .codigos b{font-size:34px}
@@ -365,6 +365,10 @@ body.en-ficha #indice{display:none}body.en-ficha #ficha{display:block}
 #ficha .stj p{margin:0;font-size:15.5px;line-height:1.5;color:#5a4a1a}
 #ficha .stj.oro{background:linear-gradient(145deg,#ffe9a8,#ffc94a);justify-content:flex-start;transition:transform .35s var(--ease),box-shadow .35s}
 #ficha .stj.oro:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(255,180,30,.35)}
+.stj.nar{background:linear-gradient(145deg,#ffb36b,#ff7a1a);justify-content:flex-start;transition:transform .35s var(--ease),box-shadow .35s}
+.stj.nar p{color:#4a2200}
+.stj.nar:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(255,122,26,.4)}
+#ficha .stj.nar .ver{color:#3d1a00}
 #ficha .stj .ver{margin-top:auto;padding-top:8px;display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:#4a3500}
 #ficha .cri li{padding:16px 0}
 #ficha .cer-g{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:40px}
@@ -1224,6 +1228,287 @@ const CER2={
 'f60-7':{ev:'e',z:{},n:'Casi no hay estudios cerebrales de este trastorno; no hay un patrón demostrado.'},
 'f60-5':{ev:'e',z:{},n:'Casi no hay estudios cerebrales de este trastorno; no hay un patrón demostrado.'}
 };
+const CER3={
+'tdah':{i:'En el TDAH no hay una lesión: hay diferencias sutiles, en promedio, en las redes que regulan la atención, la motivación y el freno. Salen de comparar grupos grandes de personas; una resonancia no sirve para diagnosticar a nadie en concreto.',z:[
+ ['Prefrontal dorsolateral','Sostiene la atención y la memoria de trabajo. En el TDAH se activa menos en tareas largas o aburridas, y la corteza alcanza su grosor máximo unos 3 años más tarde de media (Philip Shaw, 2007). Por eso muchos síntomas mejoran con la edad.','B:rostralmiddlefrontal B:caudalmiddlefrontal=.6'],
+ ['Estriado y dopamina','El caudado, el putamen y el núcleo accumbens responden menos a recompensas lejanas o pequeñas. Cuesta empezar lo aburrido y, en cambio, se puede pasar horas con lo que engancha. Los estimulantes aumentan la dopamina justo aquí.','cau put acc vta=.6'],
+ ['El freno de respuestas','El giro frontal inferior derecho y el área motora presuplementaria frenan lo que estaba a punto de hacerse. Se activan menos en las pruebas de inhibición: de ahí interrumpir, responder antes de tiempo o decidir sin pensar.','R:parsopercularis R:parstriangularis=.8 B:superiorfrontal=.6'],
+ ['Red por defecto','La red de soñar despierto (cíngulo posterior, precuña y prefrontal medial) debería apagarse al hacer una tarea. En el TDAH se cuela una y otra vez: son los «me fui» en mitad de algo.','B:posteriorcingulate B:precuneus=.9 B:medialorbitofrontal=.6'],
+ ['Cerebelo','Ayuda a calcular el tiempo y a coordinar. Algunos estudios lo encuentran algo más pequeño, y se relaciona con la mala noción del tiempo que describen muchas personas con TDAH.','cereb']]},
+'tea':{i:'El autismo es una forma distinta de desarrollo del cerebro, no una zona dañada. Lo más constante es una conectividad diferente: más conexiones cercanas y menos entre regiones lejanas, sobre todo en las redes que procesan a los demás. Hay mucha variación de una persona a otra.',z:[
+ ['Surco temporal superior','Lee la voz, la mirada y el movimiento de los demás para deducir intenciones. Responde distinto a los estímulos sociales, por eso «leer» a la gente es menos automático.','B:bankssts B:superiortemporal=.8'],
+ ['Giro fusiforme','Se especializa en reconocer caras. Muchas personas autistas lo activan menos ante rostros y miran menos a los ojos, quizá porque el contacto visual resulta demasiado intenso.','B:fusiform'],
+ ['Amígdala','En algunos niños autistas crece más rápido en los primeros años. Participa en dar importancia a las caras y en la ansiedad, que es muy frecuente en el autismo.','amig'],
+ ['Red de la teoría de la mente','La unión temporoparietal y el prefrontal medial permiten pensar en lo que otro piensa. Se coordinan de otra forma, lo que ayuda a entender la dificultad con dobles sentidos y normas que nadie dice.','R:supramarginal B:superiorfrontal=.8 B:temporalpole=.6'],
+ ['Ínsula y sentidos','La ínsula integra lo que llega de los sentidos y del cuerpo. Sus diferencias se relacionan con la hipersensibilidad o hiposensibilidad a ruidos, luces o texturas.','B:insula'],
+ ['Cerebelo','Es una de las regiones con hallazgos más repetidos. Además de coordinar el movimiento, participa en la cognición social y en la previsión de lo que va a pasar.','cereb=.8']]},
+'f95-2':{i:'Los tics nacen en el circuito que une la corteza con los ganglios basales, el mismo que elige qué movimientos se hacen y cuáles se frenan. En el Tourette ese filtro deja escapar movimientos y sonidos.',z:[
+ ['Ganglios basales','El caudado y el putamen deberían frenar los movimientos que no tocan. Suelen ser algo más pequeños y su señal de dopamina está aumentada; por eso los fármacos que bloquean la dopamina reducen los tics.','cau put pal=.8'],
+ ['Corteza motora','La corteza motora y el área motora suplementaria envían la orden. Están más excitables, y la suplementaria se activa justo antes del tic.','B:precentral B:superiorfrontal=.8'],
+ ['La sensación previa','Muchas personas sienten un picor o una tensión antes del tic que se alivia al hacerlo. En ese momento se activan la ínsula y el cíngulo anterior.','B:insula B:caudalanteriorcingulate=.8'],
+ ['El freno prefrontal','Las zonas frontales trabajan de más para contener los tics: por eso se pueden retener un rato, aunque luego salgan con más fuerza. La intervención conductual para tics (CBIT) entrena este control.','B:rostralmiddlefrontal R:parsopercularis=.7'],
+ ['Tálamo','Cierra el circuito devolviendo la señal a la corteza.','tal']]},
+'aprendizaje':{i:'Los trastornos del aprendizaje afectan a redes concretas que se aprenden a usar en la escuela: leer, escribir o calcular. La buena noticia es que esas redes cambian con la enseñanza adecuada; tras la intervención su actividad se normaliza en parte.',z:[
+ ['Temporoparietal izquierda','Une el sonido de las palabras con las letras. En la dislexia se activa menos, y es la diferencia más repetida en los estudios.','L:supramarginal L:inferiorparietal=.8 L:bankssts=.8'],
+ ['Forma visual de las palabras','En el giro fusiforme izquierdo se reconocen las palabras escritas de un vistazo. En la dislexia se activa menos, y la lectura se queda en descifrar letra a letra.','L:fusiform L:inferiortemporal=.6'],
+ ['Frontal inferior izquierdo','Trabaja de más, como compensación, cuando leer cuesta: es el esfuerzo de articular las palabras por dentro.','L:parsopercularis L:parstriangularis=.8'],
+ ['Surco intraparietal','Representa las cantidades: el «sentido del número». En la discalculia funciona distinto y comparar cantidades o estimar cuesta más.','B:superiorparietal B:inferiorparietal=.7'],
+ ['Memoria de trabajo','El prefrontal sostiene los pasos intermedios de un cálculo o de una frase larga; en muchas personas con trastornos del aprendizaje esta memoria es más corta.','B:rostralmiddlefrontal=.8']]},
+'f20':{i:'La esquizofrenia afecta a varias redes a la vez. El hallazgo más sólido es un exceso de dopamina en el estriado, que explica las voces y los delirios. La apatía y la dificultad para concentrarse se relacionan más con el prefrontal y con una conexión pobre entre regiones.',z:[
+ ['Estriado y dopamina','Se libera más dopamina en el estriado, sobre todo en el caudado. Según Shitij Kapur, eso hace que cosas neutras parezcan cargadas de significado, y la mente construye explicaciones: es el terreno de los delirios. Los antipsicóticos bloquean aquí los receptores D2.','cau acc=.8 put=.6 vta=.8'],
+ ['Prefrontal dorsolateral','Menos actividad y conexión durante las tareas de memoria. Cuesta organizar el pensamiento, planificar y mantener la atención: es lo que más afecta a la vida diaria y lo que menos mejora con la medicación.','B:rostralmiddlefrontal B:caudalmiddlefrontal=.6'],
+ ['Corteza auditiva','Durante las voces se activan el giro de Heschl y el temporal superior aunque no haya sonido. El temporal superior izquierdo suele tener menos volumen, tanto menos cuanto más intensas son las alucinaciones.','B:transversetemporal B:superiortemporal'],
+ ['Hipocampo','Algo más pequeño y, al inicio de la enfermedad, hiperactivo. Esa hiperactividad podría empujar la dopamina del estriado.','hipo'],
+ ['Tálamo','Filtra lo que llega a la corteza. Sus conexiones con el prefrontal están reducidas, lo que se asocia a la sobrecarga de estímulos.','tal'],
+ ['Pérdida de materia gris','Se ve una reducción leve y repartida del grosor de la corteza, con la ínsula y el temporal entre las zonas más afectadas. Parte se debe a la enfermedad y parte a la medicación y al estilo de vida.','B:insula=.6 B:middletemporal=.6 B:superiorfrontal=.5']]},
+'f25':{i:'El trastorno esquizoafectivo mezcla síntomas de psicosis y de trastorno del ánimo, y su cerebro también: los estudios lo sitúan a medio camino entre la esquizofrenia y el trastorno bipolar.',z:[
+ ['Estriado y dopamina','Comparte la dopamina aumentada de las psicosis, que da las voces y los delirios.','cau acc=.8 vta=.7'],
+ ['Amígdala','Comparte con el trastorno bipolar una reactividad emocional más intensa, que se ve en los episodios de manía o depresión.','amig'],
+ ['Prefrontal ventral','El freno de la emoción es más débil, como en el trastorno bipolar.','B:lateralorbitofrontal B:parsorbitalis=.8'],
+ ['Prefrontal dorsolateral','Menos actividad en tareas de memoria y planificación, como en la esquizofrenia.','B:rostralmiddlefrontal'],
+ ['Hipocampo','Algo más pequeño, un hallazgo común a las psicosis y a los trastornos del ánimo graves.','hipo']]},
+'f22':{i:'En el trastorno delirante la persona mantiene una creencia falsa y firme (persecución, celos, que alguien la ama) mientras el resto del pensamiento funciona bien. Hay pocos estudios; se propone una mezcla de la dopamina de las psicosis con un sistema de amenaza y de razonamiento sesgados.',z:[
+ ['Estriado','Se cree que comparte el exceso de dopamina que hace que ciertos detalles parezcan llenos de significado.','cau acc=.7'],
+ ['Amígdala','En los delirios de persecución se propone una amígdala más sensible a las amenazas sociales: miradas, gestos o comentarios se leen como hostiles.','amig'],
+ ['Teoría de la mente','La unión temporoparietal y el prefrontal medial atribuyen intenciones. Un exceso de atribución podría convertir casualidades en complots.','R:supramarginal B:superiorfrontal=.7'],
+ ['Prefrontal dorsolateral','Contrasta las creencias con las pruebas. Se cree que este control funciona peor en el tema del delirio: se salta a conclusiones con muy pocos datos.','B:rostralmiddlefrontal=.8']]},
+'f31':{i:'En el trastorno bipolar el sistema de las emociones y el de la recompensa oscilan entre dos extremos, y el freno prefrontal que debería estabilizarlos es más débil. Algunas diferencias aparecen incluso entre episodios, cuando la persona está estable.',z:[
+ ['Amígdala','Más reactiva a lo emocional, incluso entre episodios: es parte de la intensidad emocional del trastorno.','amig'],
+ ['Prefrontal ventrolateral','El frontal inferior y la orbitofrontal regulan la emoción. Trabajan menos, sobre todo en la manía, y el freno no llega.','B:parsorbitalis B:lateralorbitofrontal=.9 B:parstriangularis=.6'],
+ ['Sistema de recompensa','En la manía el accumbens responde de más a la anticipación de premios: todo parece posible y arriesgarse parece buena idea.','acc vta=.8 B:medialorbitofrontal=.6'],
+ ['Cíngulo anterior','Une emoción y control. Sus diferencias de volumen y actividad están entre los hallazgos más repetidos.','B:rostralanteriorcingulate B:caudalanteriorcingulate=.7'],
+ ['Hipocampo','El litio, el tratamiento clásico, se asocia a más volumen del hipocampo y de la corteza, quizá por un efecto protector.','hipo=.8'],
+ ['Hipotálamo y ritmos','Regula el sueño y el reloj del día. Dormir poco puede disparar la manía, por eso mantener horarios regulares es parte del tratamiento.','hipot hipof=.5']]},
+'f31-8':{i:'El bipolar II alterna depresiones con hipomanías, que son subidas más leves. Sus hallazgos se parecen a los del bipolar I, con más peso de la parte depresiva.',z:[
+ ['Amígdala','Más reactiva a los estímulos emocionales.','amig'],
+ ['Prefrontal ventral','Regulación más débil del ánimo, como en el bipolar I.','B:parsorbitalis B:lateralorbitofrontal=.8'],
+ ['Cíngulo subgenual','Comparte con la depresión la hiperactividad de esta zona en las fases bajas.','B:rostralanteriorcingulate'],
+ ['Recompensa','En la hipomanía responde de más a los premios; en la depresión, de menos.','acc vta=.7'],
+ ['Hipotálamo y ritmos','Los cambios de sueño y de ritmo diario suelen anunciar los episodios.','hipot']]},
+'f34-0':{i:'La ciclotimia son altibajos del ánimo durante al menos dos años, más leves que en el trastorno bipolar. Casi no hay estudios propios: lo que sigue se supone a partir del espectro bipolar.',z:[
+ ['Amígdala','Se supone una reactividad emocional aumentada, como en el espectro bipolar.','amig'],
+ ['Prefrontal ventral','Se supone un freno de la emoción menos estable.','B:lateralorbitofrontal B:parsorbitalis=.8'],
+ ['Recompensa','Las subidas podrían relacionarse con una respuesta mayor a los premios.','acc=.8 vta=.6'],
+ ['Hipotálamo y ritmos','Los cambios de sueño suelen acompañar a los altibajos.','hipot=.8']]},
+'f32':{i:'La depresión no es solo «química»: es una red que se desequilibra. Las zonas que generan emoción negativa y pensamientos sobre uno mismo trabajan de más, y las que regulan y dan placer trabajan de menos. Casi todo esto se revierte, al menos en parte, con el tratamiento.',z:[
+ ['Cíngulo subgenual','Está hiperactivo y se asocia a la tristeza profunda. Helen Mayberg lo usó como diana de la estimulación cerebral profunda en depresiones que no respondían a nada.','B:rostralanteriorcingulate'],
+ ['Amígdala','Más reactiva a lo negativo: caras tristes, críticas, malas noticias. La atención se va sola a lo malo.','amig'],
+ ['Prefrontal dorsolateral','Se activa menos, sobre todo el izquierdo: cuesta concentrarse, decidir y cambiar de perspectiva. Es la diana de la estimulación magnética transcraneal.','B:rostralmiddlefrontal'],
+ ['Red por defecto','El cíngulo posterior, la precuña y el prefrontal medial están más conectados entre sí: es la base biológica de la rumiación, darle vueltas sin parar.','B:posteriorcingulate B:precuneus=.8 B:medialorbitofrontal=.6'],
+ ['Recompensa','El núcleo accumbens responde menos a lo agradable: es la anhedonia, que nada entusiasme. La activación conductual trabaja justo esto.','acc vta=.7 cau=.5'],
+ ['Hipocampo y estrés','El cortisol alto durante meses reduce su volumen, ligado a fallos de memoria y concentración. Se recupera con el tratamiento; los antidepresivos favorecen que nazcan neuronas nuevas aquí.','hipo hipot=.7 hipof=.5']]},
+'f34-1':{i:'La distimia es una depresión más leve que dura años. Se ha estudiado mucho menos; lo disponible se parece a la depresión mayor, de forma más suave.',z:[
+ ['Amígdala','Hallazgos parecidos a la depresión mayor: más atención a lo negativo.','amig'],
+ ['Cíngulo subgenual','Se supone la misma hiperactividad que en la depresión, con menor intensidad.','B:rostralanteriorcingulate=.8'],
+ ['Prefrontal','Regulación de la emoción algo más débil.','B:rostralmiddlefrontal=.7 B:medialorbitofrontal=.6'],
+ ['Recompensa','Una respuesta a lo agradable algo apagada explicaría el tono gris constante.','acc=.7']]},
+'f32-81':{i:'En el trastorno disfórico premenstrual las hormonas están en niveles normales. Lo distinto es cómo responde el cerebro a la subida y la caída del estradiol y la progesterona en los días anteriores a la menstruación.',z:[
+ ['Amígdala','Responde con más intensidad a lo emocional en la fase premenstrual.','amig'],
+ ['Prefrontal','Regula peor la emoción esos días: irritabilidad, conflictos, sensación de perder el control.','B:rostralmiddlefrontal=.8 B:medialorbitofrontal=.8'],
+ ['Hipotálamo e hipófisis','Controlan el ciclo hormonal. El ciclo es normal; el cerebro es más sensible a sus cambios, incluidos los del GABA, el freno químico del cerebro.','hipot hipof'],
+ ['Serotonina','En este trastorno los antidepresivos ISRS funcionan en días y no en semanas, lo que apunta a una sensibilidad especial del sistema de serotonina, que nace en el tronco encefálico.','tronco=.7']]},
+'f41-1':{i:'En la ansiedad generalizada el cerebro vive en modo «anticipar». No hay un gran miedo puntual sino una alarma baja y constante, y un prefrontal que intenta controlarla dándole vueltas.',z:[
+ ['Amígdala','Responde de más ante lo incierto y lo ambiguo.','amig'],
+ ['Ínsula anterior','Anticipa lo malo que puede venir y amplifica la tensión del cuerpo.','B:insula'],
+ ['Prefrontal y lenguaje','La preocupación es pensamiento en palabras. El prefrontal intenta controlarla pensando, y se agota.','L:rostralmiddlefrontal L:parstriangularis=.7'],
+ ['El freno ventromedial','La conexión entre la amígdala y el prefrontal ventromedial está debilitada: el freno no llega con fuerza.','B:medialorbitofrontal B:rostralanteriorcingulate=.7'],
+ ['Hipotálamo','Mantiene el estrés activado durante mucho tiempo: tensión muscular, cansancio y mal sueño.','hipot lc=.6']]},
+'f41-0':{i:'En el trastorno de pánico la red del miedo se dispara sin peligro externo. Casi siempre empieza por una sensación del cuerpo que se interpreta como catástrofe, y esa interpretación enciende una alarma que produce más sensaciones.',z:[
+ ['Amígdala','Centro de la red del miedo: dispara la alarma.','amig'],
+ ['Ínsula','Lee el latido, la respiración o el mareo; en el pánico los amplifica como señal de peligro.','B:insula'],
+ ['Hipotálamo','Activa la respuesta de estrés: adrenalina, taquicardia y sudor.','hipot hipof=.5'],
+ ['Tronco encefálico','El locus coeruleus libera noradrenalina y la sustancia gris periacueductal prepara huir o quedarse quieto. Aquí se controla también la respiración, muy sensible al CO2 en el pánico.','tronco lc pag'],
+ ['Prefrontal ventromedial','Debería frenar la alarma. Con la TCC y la exposición a las sensaciones temidas recupera ese papel.','B:medialorbitofrontal B:rostralanteriorcingulate=.7']]},
+'f40-0':{i:'La agorafobia es miedo a lugares de donde sería difícil escapar o pedir ayuda. Se ha estudiado casi siempre junto al pánico; lo particular es que el miedo queda atado a contextos.',z:[
+ ['Amígdala','Comparte la red del miedo del trastorno de pánico.','amig'],
+ ['Hipocampo','Asocia el miedo a lugares concretos: el metro, el supermercado, el puente. Por eso el miedo llega antes de entrar.','hipo B:parahippocampal=.7'],
+ ['Ínsula','Amplifica las sensaciones del cuerpo que se teme tener en esos lugares.','B:insula'],
+ ['Prefrontal ventromedial','La exposición gradual le enseña recuerdos nuevos de seguridad en esos contextos.','B:medialorbitofrontal']]},
+'f40-1':{i:'En la ansiedad social el peligro son los demás: sus miradas y su juicio. El cerebro combina una alarma muy sensible a las caras con una red que se vigila a sí misma sin parar.',z:[
+ ['Amígdala','Se activa de más ante caras y miradas, sobre todo críticas o enfadadas: es uno de los hallazgos más replicados en ansiedad.','amig'],
+ ['Giro fusiforme','Procesa las caras y se activa más ante rostros con emoción.','B:fusiform'],
+ ['Ínsula','Amplifica el rubor, el temblor y el latido, que la persona cree que todos notan.','B:insula'],
+ ['Prefrontal medial','Junto con la precuña dedica mucho esfuerzo a vigilarse a uno mismo: «¿qué estarán pensando de mí?».','B:superiorfrontal B:medialorbitofrontal=.8 B:precuneus=.6'],
+ ['Cíngulo anterior dorsal','Procesa el rechazo social como dolor, y aquí está más sensible.','B:caudalanteriorcingulate']]},
+'f40-2':{i:'Una fobia es un miedo aprendido y muy concreto. El cerebro reacciona al objeto temido por la vía rápida del miedo, antes de pensar, aunque la persona sepa que el peligro es pequeño.',z:[
+ ['Amígdala','Responde con fuerza al estímulo temido, incluso si se muestra tan rápido que no se ve conscientemente.','amig'],
+ ['Ínsula','Muy activa, sobre todo en la fobia a la sangre, a las inyecciones o a animales que dan asco.','B:insula'],
+ ['Corteza visual','Detecta antes el objeto temido: para quien tiene fobia, las arañas «saltan a la vista».','B:lateraloccipital B:fusiform=.7'],
+ ['Cíngulo anterior','Participa en la reacción de miedo y en anticiparla.','B:caudalanteriorcingulate=.8'],
+ ['Prefrontal ventromedial','La exposición crea un recuerdo nuevo de seguridad que inhibe el antiguo; tras unas sesiones la amígdala reacciona menos.','B:medialorbitofrontal'],
+ ['Nervio vago','En la fobia a la sangre, tras una subida inicial el vago baja de golpe la tensión y puede producir un desmayo.','tronco n10']]},
+'f93-0':{i:'La ansiedad por separación es un miedo intenso a separarse de las figuras de apego. Hay muy pocos estudios cerebrales; se supone que usa la misma red del miedo, con el sistema del apego como disparador.',z:[
+ ['Amígdala','Se cree que comparte la red del miedo de otros trastornos de ansiedad. En los niños, la presencia del cuidador calma la amígdala.','amig'],
+ ['Prefrontal medial','Aún está madurando en la infancia: el niño depende del adulto para regular el miedo.','B:medialorbitofrontal B:rostralanteriorcingulate=.7'],
+ ['Hipotálamo y oxitocina','El sistema del apego, con la oxitocina, regula la calma en presencia del cuidador.','hipot hipof=.6'],
+ ['Cíngulo anterior','La separación duele de forma parecida al rechazo social.','B:caudalanteriorcingulate=.8']]},
+'f42':{i:'En el TOC un circuito se queda atascado: va de la corteza orbitofrontal a los ganglios basales, de ahí al tálamo y de vuelta a la corteza. La señal de «algo está mal» da vueltas sin cerrarse, y la compulsión la calma solo un momento.',z:[
+ ['Orbitofrontal','Envía una señal de «algo está mal» que no se apaga. Está hiperactiva en reposo y más aún ante lo que se teme.','B:lateralorbitofrontal B:medialorbitofrontal=.8'],
+ ['Núcleo caudado','Debería filtrar la alarma y dejarla pasar. En el TOC mantiene el bucle. Tras la terapia o los antidepresivos ISRS su actividad se normaliza (Baxter y Schwartz).','cau'],
+ ['Tálamo','Cierra el circuito devolviendo la señal a la corteza.','tal'],
+ ['Cíngulo anterior','Detecta errores de más: hasta un acto bien hecho deja la sensación de incompleto.','B:caudalanteriorcingulate'],
+ ['Putamen y hábitos','Con la repetición, las compulsiones pasan al circuito de los hábitos y se vuelven casi automáticas.','put'],
+ ['El freno de la acción','El frontal inferior derecho y el prefrontal lateral frenan peor la conducta una vez que empieza.','R:parsopercularis B:rostralmiddlefrontal=.7']]},
+'f45-22':{i:'En el trastorno dismórfico corporal la persona ve un defecto en su aspecto que los demás no ven o apenas notan. El cerebro procesa su propia imagen con exceso de detalle, y la emoción ligada a ella está disparada, con un circuito parecido al del TOC.',z:[
+ ['Corteza visual','Procesa la imagen con exceso de detalle y pierde la visión de conjunto (Jamie Feusner): un poro o una pequeña asimetría ocupan toda la cara.','B:lateraloccipital B:pericalcarine=.7 B:fusiform=.8'],
+ ['Orbitofrontal y caudado','Comparte con el TOC el circuito de la preocupación repetida: mirarse al espejo, compararse, buscar que alguien lo confirme.','B:lateralorbitofrontal cau=.8'],
+ ['Amígdala','Pone angustia y vergüenza al ver el «defecto».','amig=.8'],
+ ['Ínsula','Asco y malestar ante la propia imagen.','B:insula=.7']]},
+'f42-3':{i:'En el trastorno de acumulación cuesta muchísimo desprenderse de las cosas. El problema aparece sobre todo al tener que decidir: tirar algo dispara una angustia que la persona evita guardándolo.',z:[
+ ['Cíngulo anterior','Se activa de más al decidir si tirar algo propio, y de menos con cosas ajenas (David Tolin).','B:caudalanteriorcingulate B:rostralanteriorcingulate=.6'],
+ ['Ínsula','Aumenta la angustia de desprenderse: los objetos se viven como parte de uno.','B:insula'],
+ ['Prefrontal','Organizar, clasificar y decidir cuesta más; muchas personas con este trastorno tienen también problemas de atención y planificación.','B:rostralmiddlefrontal=.8 B:caudalmiddlefrontal=.5'],
+ ['Orbitofrontal','Valora en exceso la utilidad o el valor sentimental de los objetos.','B:medialorbitofrontal=.7']]},
+'f63-3':{i:'En la tricotilomanía la persona se arranca el pelo una y otra vez aunque intente parar. Funciona como un hábito que se dispara con tensión o aburrimiento y deja alivio. Hay pocos estudios.',z:[
+ ['Estriado','Se cree que implica el circuito de los hábitos automáticos: el putamen y el caudado.','put cau=.8'],
+ ['El freno motor','El frontal inferior derecho y el área motora presuplementaria frenan peor el gesto una vez que empieza.','R:parsopercularis B:superiorfrontal=.6'],
+ ['Recompensa','El alivio o el placer al arrancar el pelo refuerza la conducta.','acc=.8'],
+ ['Cerebelo','Algunos estudios hallan diferencias en el cerebelo, que coordina los movimientos repetidos.','cereb=.6']]},
+'f43-1':{i:'En el estrés postraumático el recuerdo del trauma no se archivó como «pasado». La alarma reacciona como si siguiera ocurriendo, el contexto que dice «eso fue entonces» falla y el freno prefrontal llega débil.',z:[
+ ['Amígdala','Responde de más ante señales que recuerdan el trauma, incluso parecidas o lejanas: un portazo, un olor.','amig'],
+ ['Hipocampo','Le cuesta situar el recuerdo en su tiempo y lugar, y suele ser más pequeño. Por eso el recuerdo vuelve como si fuera presente.','hipo B:parahippocampal=.5'],
+ ['Prefrontal ventromedial','Frena poco la alarma y le cuesta aprender que una señal ya es segura.','B:medialorbitofrontal B:rostralanteriorcingulate=.7'],
+ ['Ínsula y cíngulo dorsal','Más activos: hipervigilancia y sensaciones del cuerpo muy intensas.','B:insula B:caudalanteriorcingulate=.8'],
+ ['Área de Broca','Al revivir el trauma se apaga (Rauch y van der Kolk, 1996): es el «terror sin palabras», sentirlo todo sin poder contarlo.','L:parsopercularis=-1 L:parstriangularis=-1'],
+ ['Eje del estrés','El sistema del cortisol queda alterado y el locus coeruleus mantiene alta la noradrenalina: sobresaltos, insomnio, irritabilidad.','hipot lc hipof=.6']]},
+'f43-0':{i:'El trastorno de estrés agudo aparece en el primer mes tras un trauma. Se ha estudiado poco: se asume que es como el inicio del TEPT, y muchas personas se recuperan sin que llegue a cronificarse.',z:[
+ ['Amígdala','Alarma muy activa en los días posteriores.','amig'],
+ ['Hipocampo','La forma de grabar el recuerdo se altera: fragmentos sueltos y muy vivos.','hipo'],
+ ['Eje del estrés','Cortisol y noradrenalina altos: sobresalto, insomnio, tensión.','hipot lc hipof=.6'],
+ ['Prefrontal','Si el freno prefrontal se recupera, el recuerdo se integra; si no, puede convertirse en TEPT.','B:medialorbitofrontal=.8']]},
+'f43-2':{i:'El trastorno adaptativo es una reacción emocional más intensa de lo esperable ante un cambio: un despido, una ruptura, una mudanza. No tiene hallazgos cerebrales propios: es el sistema del estrés funcionando más tiempo de la cuenta.',z:[
+ ['Eje del estrés','Activa el eje hipotálamo-hipófisis-suprarrenal, como cualquier estrés intenso.','hipot hipof'],
+ ['Amígdala','Más reactiva mientras dura la situación.','amig=.8'],
+ ['Prefrontal','Las estrategias para afrontar y reinterpretar el cambio pasan por aquí: es lo que se trabaja en terapia.','B:rostralmiddlefrontal=.8 B:medialorbitofrontal=.7']]},
+'f44-81':{i:'El trastorno de identidad disociativo se relaciona casi siempre con trauma grave y repetido en la infancia. Hay pocos estudios y bastante debate; algunos encuentran actividad cerebral distinta según el estado de identidad.',z:[
+ ['Hipocampo','Algunos estudios encuentran menor volumen, como en el trauma grave.','hipo B:parahippocampal=.6'],
+ ['Amígdala','También se ha descrito menos volumen y respuestas distintas según el estado de identidad.','amig=.8'],
+ ['Prefrontal','Se cree que frena la emoción y separa el recuerdo: la información queda en compartimentos.','B:medialorbitofrontal B:rostralmiddlefrontal=.7'],
+ ['Precuña y cíngulo posterior','Sostienen el sentido de uno mismo y la memoria de la propia vida; se activan distinto en cada estado.','B:precuneus B:posteriorcingulate=.8']]},
+'f44-0':{i:'En la amnesia disociativa la persona no recuerda información personal importante, casi siempre ligada a algo traumático o muy estresante. Hay pocos casos estudiados, pero apuntan a un recuerdo que no se borra sino que queda bloqueado.',z:[
+ ['Prefrontal lateral','Frena la actividad del hipocampo al intentar recordar, igual que en los experimentos de suprimir recuerdos a propósito.','B:rostralmiddlefrontal B:parstriangularis=.7'],
+ ['Hipocampo','Queda bloqueado para esos recuerdos, aunque sigue funcionando para lo nuevo.','hipo=-.8'],
+ ['Amígdala','La carga emocional extrema del momento altera cómo se grabó el recuerdo.','amig=.7'],
+ ['Polo temporal','En algunos casos de amnesia de la propia vida se ha visto menos actividad en el temporal anterior derecho.','R:temporalpole=-.7']]},
+'f48-1':{i:'En la despersonalización uno se siente separado de sí mismo, como un observador; en la desrealización, el mundo parece irreal. Es como si el cerebro bajara el volumen de las emociones para protegerse y no supiera volver a subirlo.',z:[
+ ['Prefrontal','La corteza prefrontal frena de más las zonas emocionales y aplana la experiencia (Mauricio Sierra).','B:rostralmiddlefrontal B:parstriangularis=.7'],
+ ['Ínsula','Llega menos la señal del cuerpo: el cuerpo y las emociones no se sienten como propios.','B:insula=-.8'],
+ ['Amígdala','Responde menos a imágenes emocionales: el mundo pierde su color afectivo.','amig=-.8'],
+ ['Unión temporoparietal','Integra lo que se ve, lo que se siente y la posición del cuerpo. Funciona distinto, y por eso uno se siente «fuera» de sí.','B:supramarginal B:inferiorparietal=.8']]},
+'f45-1':{i:'En el trastorno de síntomas somáticos los síntomas físicos son reales, pero la atención, la preocupación y el malestar que generan son desproporcionados. El cerebro amplifica las señales del cuerpo.',z:[
+ ['Ínsula','Amplifica las señales del cuerpo: una molestia se siente más intensa.','B:insula'],
+ ['Cíngulo anterior','Presta más atención al dolor y le da más carga desagradable.','B:caudalanteriorcingulate'],
+ ['Amígdala','Interpreta las sensaciones como amenaza, lo que aumenta la vigilancia del cuerpo.','amig=.8'],
+ ['Corteza somatosensorial','Algunos estudios ven más activación ante estímulos leves.','B:postcentral=.7'],
+ ['Prefrontal','La TCC trabaja la atención y la interpretación de los síntomas y reduce el malestar.','B:rostralmiddlefrontal=.6']]},
+'f45-21':{i:'En la ansiedad por enfermedad el miedo es a tener o desarrollar una enfermedad grave, aunque los síntomas sean mínimos o no existan. Hay pocos estudios; se parece a la ansiedad generalizada, centrada en el cuerpo.',z:[
+ ['Ínsula','Amplifica las sensaciones normales del cuerpo.','B:insula'],
+ ['Amígdala','Las interpreta como amenaza.','amig'],
+ ['Prefrontal y preocupación','Buscar en internet y pedir pruebas alivia un momento y alimenta el ciclo, como la preocupación en la ansiedad.','L:rostralmiddlefrontal=.8'],
+ ['Cíngulo anterior','Mantiene la atención fija en el cuerpo.','B:caudalanteriorcingulate=.8']]},
+'f44-4':{i:'En el trastorno neurológico funcional hay parálisis, temblores o crisis reales que no se deben a un daño en el cerebro sino a cómo funciona: el «hardware» está sano y falla el «software». No es fingir: la persona no controla los síntomas.',z:[
+ ['Unión temporoparietal','Da la sensación de que un movimiento es propio. Se activa menos durante el temblor funcional, y por eso se siente involuntario (Valerie Voon, 2010).','R:supramarginal=-.8 R:inferiorparietal=-.6'],
+ ['Amígdala','Está más conectada de lo normal con las zonas del movimiento: la emoción influye directamente en él.','amig'],
+ ['Área motora suplementaria','Prepara el movimiento voluntario y se coordina de otra manera.','B:superiorfrontal B:precentral=.6'],
+ ['Ínsula y cíngulo','Más atención al cuerpo y a los síntomas, lo que los mantiene.','B:insula=.7 B:caudalanteriorcingulate=.7']]},
+'f50-0':{i:'En la anorexia nerviosa el cerebro procesa de otra manera el hambre, la recompensa y la imagen del cuerpo. Parte de lo que se ve es efecto de la desnutrición y mejora al recuperar el peso; otra parte parece previa.',z:[
+ ['Ínsula','Procesa de otra manera el hambre, el sabor y el cuerpo: las señales de hambre llegan, pero se leen distinto.','B:insula'],
+ ['Estriado','Restringir la comida se vuelve gratificante; la comida, en cambio, da más ansiedad que placer (Walter Kaye).','cau acc=.8'],
+ ['Control prefrontal','Hay exceso de control y rigidez: el prefrontal dorsolateral mantiene las reglas sobre la comida.','B:rostralmiddlefrontal B:caudalmiddlefrontal=.6'],
+ ['Parietal y esquema corporal','El parietal superior construye la imagen del propio cuerpo, que en la anorexia se percibe más grande de lo que es.','B:superiorparietal B:precuneus=.6'],
+ ['Hipotálamo','Regula el apetito y las hormonas. La desnutrición altera el ciclo menstrual, el sueño y la temperatura.','hipot hipof=.7']]},
+'f50-2':{i:'En la bulimia hay atracones seguidos de conductas para compensar, como vomitar o hacer ejercicio extremo. El ciclo combina un freno que falla con un sistema de recompensa y alivio.',z:[
+ ['Estriado','Ciclo de recompensa con la comida y alivio después.','acc cau=.7'],
+ ['El freno prefrontal','Frena menos durante el atracón, sobre todo el frontal inferior derecho.','R:parsopercularis B:rostralmiddlefrontal=.7'],
+ ['Ínsula','Sabor y señales del cuerpo procesados distinto; cuesta notar la saciedad.','B:insula'],
+ ['Orbitofrontal','Valora de otra manera la comida y la sensación de estar lleno.','B:medialorbitofrontal B:lateralorbitofrontal=.7'],
+ ['Amígdala','El malestar emocional y la preocupación por el peso disparan el ciclo.','amig=.7']]},
+'f50-81':{i:'En el trastorno por atracón hay episodios de comer mucho, rápido y sin control, sin conductas para compensar. En el cerebro se parece a otras conductas compulsivas.',z:[
+ ['Estriado','Responde más a la comida apetecible, a su imagen o a su olor.','acc cau=.7 vta=.6'],
+ ['Prefrontal','Frena menos en el momento, sobre todo con estrés o cansancio.','B:rostralmiddlefrontal R:parsopercularis=.7'],
+ ['Orbitofrontal','Da más valor a la comida y menos a la saciedad.','B:medialorbitofrontal B:lateralorbitofrontal=.6'],
+ ['Ínsula','Confunde el malestar emocional con ganas de comer.','B:insula'],
+ ['Amígdala','Las emociones difíciles disparan el atracón como forma de alivio.','amig=.8']]},
+'f51-0':{i:'En el insomnio el cerebro no consigue apagar la alerta por la noche. Se habla de «hiperactivación»: más actividad, más cortisol y más pensamiento justo cuando todo debería bajar.',z:[
+ ['Hipotálamo','Tiene el interruptor del sueño y la vigilia. En el insomnio mantiene los sistemas de alerta encendidos de noche.','hipot'],
+ ['Tálamo','No filtra los estímulos lo suficiente para apagar la conciencia: un ruido pequeño despierta.','tal'],
+ ['Tronco encefálico','El locus coeruleus, que da la alerta, sigue activo.','tronco lc'],
+ ['Prefrontal y rumiación','Las preocupaciones al acostarse mantienen encendidos el prefrontal y la red por defecto.','B:rostralmiddlefrontal=.7 B:posteriorcingulate=.7'],
+ ['Amígdala','Más reactiva tras dormir poco: el mal sueño empeora la ansiedad, y la ansiedad, el sueño.','amig=.7']]},
+'f51-5':{i:'En el trastorno de pesadillas los sueños aterradores se repiten y despiertan a la persona. Durante el sueño REM el cerebro emocional está muy activo y el prefrontal, muy apagado.',z:[
+ ['Amígdala','Muy activa durante el sueño REM, cuando se sueña.','amig'],
+ ['Prefrontal apagado','En el REM el prefrontal dorsolateral se apaga: por eso aceptamos lo absurdo de los sueños y no podemos frenar el miedo.','B:rostralmiddlefrontal=-.8'],
+ ['Hipocampo','Reactiva recuerdos, a veces del trauma, que dan material a las pesadillas.','hipo=.8'],
+ ['Prefrontal medial','Debería calmar el miedo dentro del sueño. La terapia de ensayo en imaginación cambia el guion de la pesadilla estando despierto.','B:medialorbitofrontal=.7'],
+ ['Tronco encefálico','El puente del tronco genera el sueño REM; tras un trauma el locus coeruleus, que debería estar en silencio, a veces sigue activo.','tronco lc=.7']]},
+'f10':{i:'El alcohol actúa sobre el GABA, el freno químico del cerebro, y libera dopamina y endorfinas. Con el consumo repetido el cerebro se adapta: la recompensa se apaga, el freno se debilita y la abstinencia trae ansiedad.',z:[
+ ['Estriado','El alcohol secuestra el sistema de recompensa; con el tiempo el control pasa al circuito de los hábitos.','acc vta=.8 put=.7'],
+ ['Prefrontal','El freno se debilita: cuesta parar en la segunda copa. El consumo prolongado reduce la materia gris frontal.','B:rostralmiddlefrontal B:medialorbitofrontal=.8'],
+ ['Amígdala','En la abstinencia genera ansiedad y malestar, que empujan a volver a beber (George Koob).','amig'],
+ ['Ínsula','Convierte el deseo en una sensación física urgente.','B:insula=.8'],
+ ['Cerebelo','Muy sensible al alcohol: por eso se pierde el equilibrio. El consumo crónico puede dañarlo.','cereb'],
+ ['Hipocampo','El alcohol bloquea la formación de recuerdos (las «lagunas») y el consumo crónico reduce su volumen.','hipo=.8']]},
+'f12':{i:'El THC del cannabis actúa sobre los receptores cannabinoides, que el cerebro usa para regular la memoria, la motivación, el apetito y la emoción. Las zonas con más receptores son las más afectadas.',z:[
+ ['Estriado','El sistema de recompensa se adapta al THC y responde menos a otras cosas.','acc vta=.7 cau=.6'],
+ ['Hipocampo','Está lleno de receptores del cannabis: por eso la memoria se resiente.','hipo'],
+ ['Prefrontal','Atención y planificación más lentas. Si el consumo empieza en la adolescencia, cuando el prefrontal aún madura, los efectos son mayores.','B:rostralmiddlefrontal'],
+ ['Amígdala','En dosis altas o en personas sensibles el THC puede dar ansiedad y paranoia.','amig=.8'],
+ ['Cerebelo','Tiene muchos receptores: explica la torpeza en la coordinación.','cereb=.7']]},
+'f63-0':{i:'El juego patológico es una adicción sin sustancia. Lo que engancha es la incertidumbre: el cerebro libera más dopamina cuando el premio puede llegar o no.',z:[
+ ['Estriado','La incertidumbre de la apuesta activa la recompensa como una droga, y los «casi aciertos» la activan casi como un premio.','acc vta cau=.6'],
+ ['Prefrontal ventromedial','Valora peor el riesgo y las pérdidas.','B:medialorbitofrontal B:lateralorbitofrontal=.7'],
+ ['Ínsula','Se relaciona con las distorsiones del jugador, como la sensación de estar en racha.','B:insula=.8'],
+ ['El freno prefrontal','El prefrontal dorsolateral frena menos la decisión de seguir jugando para recuperar lo perdido.','B:rostralmiddlefrontal=.8']]},
+'f60-0':{i:'El trastorno paranoide de la personalidad es una desconfianza constante hacia los demás. Casi no hay estudios cerebrales: lo que sigue son hipótesis basadas en los mecanismos de la desconfianza y del espectro psicótico.',z:[
+ ['Amígdala','Se cree que reacciona más ante caras ambiguas y las lee como hostiles.','amig'],
+ ['Teoría de la mente','La unión temporoparietal y el prefrontal medial atribuyen intenciones; se supone un sesgo a atribuir mala intención.','R:supramarginal B:superiorfrontal=.7'],
+ ['Ínsula','La desconfianza y la sensación de injusticia se procesan aquí en los juegos económicos de confianza.','B:insula=.7']]},
+'f60-1':{i:'El trastorno esquizoide de la personalidad es un desinterés por las relaciones con una expresión emocional limitada. Casi no hay estudios; las hipótesis apuntan a una respuesta menor a la recompensa social.',z:[
+ ['Recompensa social','Se supone que el núcleo accumbens responde menos a las relaciones: estar con gente no resulta gratificante.','acc=-.7 vta=-.5'],
+ ['Red social','Se ha propuesto menos actividad en la red que procesa a los demás.','B:bankssts=-.6 B:superiorfrontal=-.5'],
+ ['Amígdala','Menor reactividad emocional en general.','amig=-.6']]},
+'f21':{i:'El trastorno esquizotípico combina rarezas en el pensamiento y la percepción con distancia social. Pertenece al espectro de la esquizofrenia, con hallazgos parecidos pero más leves y sin psicosis franca.',z:[
+ ['Temporal superior','Tiene menos volumen, como en la esquizofrenia pero más leve; se relaciona con las percepciones inusuales.','B:superiortemporal B:transversetemporal=.6'],
+ ['Estriado','Desregulación leve de la dopamina, que favorece las ideas de referencia («eso va por mí»).','cau acc=.6'],
+ ['Prefrontal','A diferencia de la esquizofrenia, suele conservar su volumen; se cree que eso protege de la psicosis.','B:rostralmiddlefrontal=.7'],
+ ['Amígdala','Una ansiedad social que no baja con la confianza.','amig=.7']]},
+'f60-2':{i:'El trastorno antisocial de la personalidad es un patrón de saltarse las normas y los derechos de los demás. Los hallazgos son más claros con rasgos psicopáticos: poca respuesta al miedo y a la culpa y un freno débil.',z:[
+ ['Prefrontal ventromedial y orbitofrontal','Menos materia gris (Adrian Raine): menos freno, menos juicio moral y menos aprendizaje del castigo.','B:medialorbitofrontal B:lateralorbitofrontal=.8'],
+ ['Amígdala','Responde menos al miedo y al sufrimiento ajeno, sobre todo con rasgos psicopáticos.','amig=-.8'],
+ ['Estriado','Responde más a la recompensa: se busca el premio inmediato aunque tenga consecuencias.','acc cau=.6'],
+ ['Ínsula y cíngulo','Menos activos al ver dolor ajeno: la empatía emocional está reducida.','B:insula=-.6 B:caudalanteriorcingulate=-.5'],
+ ['Polo temporal','Participa en el juicio moral y en entender lo social; se han descrito diferencias de volumen.','B:temporalpole=.7']]},
+'f60-3':{i:'En el trastorno límite la emoción sube rápido, muy alto y tarda en bajar. El cerebro combina una alarma emocional muy sensible, sobre todo al rechazo, con un freno prefrontal que llega tarde. Tras la terapia dialéctica conductual la amígdala reacciona menos.',z:[
+ ['Amígdala','Reacciona rápido y fuerte, también ante caras neutras, que pueden leerse como hostiles.','amig'],
+ ['Prefrontal','Tarda en frenar la emoción; su conexión con la amígdala es más débil.','B:medialorbitofrontal B:rostralmiddlefrontal=.7'],
+ ['Cíngulo anterior','Procesa el rechazo social con más dolor.','B:caudalanteriorcingulate B:rostralanteriorcingulate=.7'],
+ ['Ínsula','Intensifica la emoción en el cuerpo y la sensación de vacío.','B:insula=.8'],
+ ['Hipocampo','Suele ser algo más pequeño, en relación con el estrés y el trauma temprano.','hipo=.7']]},
+'f60-4':{i:'El trastorno histriónico de la personalidad es una búsqueda constante de atención con emociones intensas y cambiantes. Casi no hay estudios cerebrales; lo siguiente son hipótesis.',z:[
+ ['Recompensa social','Se supone un sistema de recompensa muy sensible a la atención y la aprobación de los demás.','acc vta=.6'],
+ ['Amígdala','Expresión emocional intensa y rápida.','amig=.7'],
+ ['Prefrontal','La regulación de la emoción y del impulso sería más débil.','B:medialorbitofrontal=.6']]},
+'f60-81':{i:'El trastorno narcisista combina una imagen grandiosa de uno mismo con una autoestima frágil y poca empatía. Hay pocos estudios.',z:[
+ ['Ínsula','Un estudio (Schulze, 2013) encontró menos materia gris en la ínsula anterior izquierda, ligada a la empatía emocional.','L:insula'],
+ ['Cíngulo y prefrontal medial','Se han descrito diferencias en zonas que procesan la imagen de uno mismo y el rechazo: la crítica dolería más de lo que se muestra.','B:rostralanteriorcingulate B:caudalanteriorcingulate=.8 B:superiorfrontal=.6'],
+ ['Recompensa','La admiración de los demás funcionaría como una recompensa muy necesaria.','acc=.7']]},
+'f60-6':{i:'La personalidad evitativa es timidez extrema, sentirse inferior y miedo intenso a la crítica. Se ha estudiado casi siempre junto a la ansiedad social, con la que se solapa mucho.',z:[
+ ['Amígdala','Se cree que comparte la reactividad de la ansiedad social ante caras y críticas.','amig'],
+ ['Cíngulo anterior','El rechazo y la crítica duelen más.','B:caudalanteriorcingulate'],
+ ['Prefrontal medial','Vigilancia constante de uno mismo y de cómo le ven.','B:superiorfrontal B:medialorbitofrontal=.7'],
+ ['Ínsula','Amplifica la vergüenza en el cuerpo.','B:insula=.8']]},
+'f60-7':{i:'La personalidad dependiente es una necesidad excesiva de que otros cuiden y decidan por uno, con miedo a la separación. Casi no hay estudios cerebrales; se proponen hipótesis.',z:[
+ ['Amígdala','Miedo intenso a quedarse solo, parecido a la ansiedad por separación.','amig'],
+ ['Cíngulo anterior','La posibilidad de separación o desaprobación dolería como un rechazo.','B:caudalanteriorcingulate=.8'],
+ ['Prefrontal dorsolateral','Tomar decisiones sin apoyo genera mucha inseguridad.','B:rostralmiddlefrontal=.6']]},
+'f60-5':{i:'La personalidad obsesivo-compulsiva es perfeccionismo, rigidez y necesidad de control, sin las obsesiones y compulsiones del TOC. Casi no hay estudios cerebrales; las hipótesis la relacionan con el control y la flexibilidad.',z:[
+ ['Prefrontal dorsolateral','Exceso de control y planificación; cuesta cambiar de plan.','B:rostralmiddlefrontal B:caudalmiddlefrontal=.6'],
+ ['Orbitofrontal','Se supone una sensibilidad mayor al error y a lo «mal hecho».','B:lateralorbitofrontal=.8'],
+ ['Cíngulo anterior','Detectaría errores de más, como en el TOC.','B:caudalanteriorcingulate=.7'],
+ ['Estriado','La rigidez de hábitos y rutinas implicaría al caudado.','cau=.6']]}
+
+};
+
 /* Correcciones de criterios DSM-5-TR (revisión 28-nov) */
 (()=>{const F={
 'tdah':{cri:['Al menos 6 síntomas de inatención (5 desde los 17 años): se distrae, pierde cosas, no termina tareas, olvida lo cotidiano, evita el esfuerzo mental sostenido.','Y/o al menos 6 de hiperactividad-impulsividad (5 desde los 17): inquietud, no para, habla de más, interrumpe, no espera su turno.','Varios síntomas estaban presentes antes de los 12 años.','Se notan en dos o más ámbitos (casa, estudio, trabajo, relaciones).','Interfieren claramente y no se explican mejor por otro trastorno.'],dur:'Al menos 6 meses, de forma inadaptada para el nivel de desarrollo.'},
@@ -1307,16 +1592,12 @@ const TERMAP=[[/TCC-E/i,'tcce'],[/TCC-I|tiempo en cama|control de est[ií]mulos|
 const terId=n=>{for(const [r,k] of TERMAP)if(r.test(n))return k;return null};
 /* ---------- ficha ---------- */
 let demo=null;
-function cerebroSVG(t){
-  const zs=Object.keys(CER2[t.id].z);
-  return `<svg viewBox="-14 -14 ${CER_W+28} ${CER_H+28}"><defs><clipPath id="cc"><path d="${CER_PATH}"/></clipPath>
-  <radialGradient id="rg"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#eaf2fe"/></radialGradient></defs>
-  <path d="${CER_PATH}" fill="url(#rg)" stroke="#c9d9f2" stroke-width="2"/>
-  <image class="tex" href="${CER_TEX}" width="${CER_W}" height="${CER_H}" clip-path="url(#cc)" preserveAspectRatio="none"/>
-  ${zs.map((z,i)=>{const [x,y]=ZXY[z];return `<g class="zona${PROF.includes(z)?' prof':''}" data-z="${z}"><circle class="halo" cx="${x}" cy="${y}" r="14"/><circle class="p" cx="${x}" cy="${y}" r="12"/><text x="${x}" y="${y+4.5}" text-anchor="middle">${i+1}</text></g>`}).join('')}</svg>`;
-}
+function cerebroSVG(t){const zs=Object.keys(CER2[t.id].z);
+  return `<iframe class="cer3d" id="cer3d" src="/biologia/visor.html" title="Cerebro 3D con las zonas implicadas" loading="lazy"></iframe>`}
 const XPS={anhedonia:'gris',humor:'mania',panico:'panico',gente:'aula-real',intrusivos:'ene',revisar:'revisar',dormir:'insomnio',irreal:'desrealizacion',lagunas:'lagunas',voces:'voces',concentrar:'concentrar',recuerdos:'flashback'};
 const SINTD={tristeza:'Una pena que pesa todo el día y no se va aunque pase algo bueno.',anhedonia:'Lo que antes gustaba ya no dice nada: ni amigos, ni música, ni comida.',humor:'El ánimo cambia de golpe, por dentro, sin que la persona lo controle.',ira:'Una rabia que sube en segundos y luego deja culpa.',vacio:'Un hueco por dentro que nada llena.',panico:'Corazón a mil, falta de aire y la certeza de que algo terrible va a pasar.',preocupacion:'La mente salta de un problema a otro y no descansa.',gente:'Miedo a ser juzgado, a quedar en ridículo, a que se note.',intrusivos:'Ideas o imágenes que llegan solas, angustian y no se van.',revisar:'La necesidad de comprobar, lavar u ordenar hasta que «se sienta bien».',dormir:'Dar vueltas en la cama, despertar de madrugada, no descansar.',cansancio:'Agotamiento que no se quita durmiendo.',comer:'La comida se vuelve un campo de batalla: de más, de menos o a escondidas.',irreal:'El mundo se ve lejano, plano o brillante, como detrás de un vidrio.',lagunas:'Momentos que no se recuerdan o en los que uno «se va».',voces:'Oír o ver cosas que los demás no perciben.',vigilan:'La sensación de que otros observan, hablan de uno o planean algo.',concentrar:'Leer una página tres veces y no retener nada.',impulsos:'Actuar antes de pensar: gastar, decir, comer, consumir.',dejarlo:'Querer parar y no poder, aunque haga daño.',abandono:'El terror a que la gente se vaya, que lleva a aferrarse.',recuerdos:'Imágenes del pasado que irrumpen como si pasaran ahora.',danio:'Hacerse daño para aliviar un dolor que no se puede decir. Si te pasa, pide ayuda: Línea 113, opción 5.',morir:'Pensar que sería mejor no estar. Si te pasa, habla hoy con alguien: Línea 113, opción 5.'};
+/* síntomas con experiencia interactiva (van en naranja) */
+const VIVO={irreal:'/experiencias/desrealizacion/',gente:'/experiencias/aula-real/',intrusivos:'/experiencias/ene/',panico:'/experiencias/panico/',voces:'/experiencias/voces/',vigilan:'/experiencias/voces/',anhedonia:'/experiencias/gris/',tristeza:'/experiencias/gris/',recuerdos:'/experiencias/flashback/',revisar:'/experiencias/revisar/',humor:'/experiencias/mania/',concentrar:'/experiencias/concentrar/',dormir:'/experiencias/insomnio/',lagunas:'/experiencias/lagunas/'};
 const cols=n=>n<=4?n:(n<=6?3:4);
 const criLi=c=>{const m=c.match(/^(.*?\d+ de \d+[^:]*):\s*(.+)$/);if(m&&m[2].includes(';'))return `<li><div>${m[1]}:<ul class="subc">${m[2].replace(/\.$/,'').split(';').map(s=>`<li>${s.trim()}</li>`).join('')}</ul></div></li>`;return `<li>${c}</li>`};
 const EVN={s:['sólida','muchos estudios coinciden.'],m:['moderada','varios estudios lo apoyan, con matices.'],e:['escasa','hay pocos estudios; tómalo como hipótesis.']};
@@ -1325,7 +1606,7 @@ const TIT={e:'Lo empeora',t:'La trampa',x:'Cuesta, pero cura',m:'Lo mejora'};
 const fl=d=>`<span class="fle ${d}">${d==='sube'?'↑':'↓'}</span>`;
 function abrir(id){
   const t=porId[id];if(!t)return cerrar();
-  const f=BL[t.id],x=EX[t.id],xx=XX[t.id],cb=CER2[t.id];document.body.classList.add('en-ficha');scrollTo(0,0);
+  const f=BL[t.id],x=EX[t.id],xx=XX[t.id],cb=CER2[t.id],c3=CER3[t.id];ZACT=c3.z.map(z=>z[2]);document.body.classList.add('en-ficha');scrollTo(0,0);
   document.title=t.n+' · Psyches AI';
   const sint=x.sin.map(s=>SINT[s]?`<div class="stj oro${XPS[s]?' nar':''}"><a class="stj-a" href="/sintomas/#${s}" aria-label="${SINT[s]}"></a><b>${SINT[s]}</b><p>${SINTD[s]}</p><span class="ver">Entiéndelo →${XPS[s]?`<a class="stj-x" href="/experiencias/${XPS[s]}/"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg>Vívelo en primera persona</a>`:''}</span></div>`:`<div class="stj"><b>${s}</b></div>`).join('');
   const ord='etxm',fx=[...x.fx].sort((a,b)=>ord.indexOf(a[0])-ord.indexOf(b[0]));
@@ -1354,10 +1635,11 @@ function abrir(id){
 
     <section class="sec"><h2>Qué pasa en el cerebro<small class="desc">Las zonas implicadas según la investigación, con su nivel de evidencia.</small></h2>
       <div class="evid ev-${cb.ev}"><span>Evidencia ${EVN[cb.ev][0]}</span>${EVN[cb.ev][1]}</div>
-      <div class="cer-g${Object.keys(cb.z).length?'':' vacio'}"><div class="cer">${cerebroSVG(t)}${Object.keys(cb.z).length?'':'<p class="sinz">Sin zonas que señalar</p>'}</div>
-      <div><ol class="zl">${Object.entries(cb.z).map(([z,s],i)=>`<li data-z="${z}"><i class="${PROF.includes(z)?'prof':''}">${i+1}</i><div><b>${ZON[z]}${PROF.includes(z)?' <em>en profundidad</em>':''}</b><p>${s}</p></div></li>`).join('')}</ol>
+      <p class="expl cer-i">${c3.i}</p>
+      <div class="cer-g"><div class="cer">${cerebroSVG(t)}</div>
+      <div><ol class="zl">${c3.z.map(([n,s,k],i)=>{const pr=k.split(' ').some(x=>!x.includes(':'));return `<li data-z="${i}"><i class="${pr?'prof':''}">${i+1}</i><div><b>${n}${pr?' <em>en profundidad</em>':''}</b><p>${s}</p></div></li>`}).join('')}</ol>
       ${cb.n?`<p class="cnota">${cb.n}</p>`:''}
-      <p class="cley"><span class="o"></span> en la superficie <span class="o d"></span> en profundidad, vista a través</p></div></div></section>
+      <p class="cley">Toca una zona para verla en el cerebro; tócala otra vez para volver a verlas todas. Puedes girarlo, mirarlo por dentro o cortarlo a la mitad.</p></div></div></section>
 
     <section class="sec"><h2>Qué lo empeora y qué lo mejora<small class="desc">Lo que alimenta el problema y lo que lo deshace.</small></h2>
       <p class="intro">No todo lo que alivia ayuda. Las flechas muestran qué pasa con el malestar <b>ahora</b> y <b>a la larga</b>.</p>
@@ -1377,13 +1659,13 @@ function abrir(id){
       <p class="aviso">Esto explica, no diagnostica. Si te reconoces aquí, un psicólogo o psiquiatra puede evaluarlo contigo. En crisis, en Perú: <b>Línea 113, opción 5</b> (gratuita).</p></section>
   </div>`;
   document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.tab').forEach(e=>e.classList.toggle('on',e.dataset.t===b.dataset.t))});
-  const zon=z=>document.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('act',e.dataset.z===z));
-  document.querySelectorAll('[data-z]').forEach(e=>{e.addEventListener('mouseenter',()=>zon(e.dataset.z));e.addEventListener('click',()=>zon(e.dataset.z))});
-  if(Object.keys(cb.z).length)zon(Object.keys(cb.z)[0]);
+  const zon=(z,enviar=true)=>{document.querySelectorAll('[data-z]').forEach(e=>e.classList.toggle('act',e.dataset.z===z));const f=$('#cer3d');if(enviar&&f&&f.contentWindow)f.contentWindow.postMessage({cer:'foco',i:+z},'*')};
+  document.querySelectorAll('[data-z]').forEach(e=>e.addEventListener('click',()=>{if(e.classList.contains('act')){e.classList.remove('act');$('#cer3d').contentWindow.postMessage({cer:'todas'},'*')}else zon(e.dataset.z)}));
   const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}}),{threshold:.08});
   document.querySelectorAll('.sec').forEach(s=>io2.observe(s));
   if(location.search.includes('todo'))document.querySelectorAll('.sec').forEach(s=>s.classList.add('in'));
 }
+let ZACT=[];addEventListener('message',e=>{if(e.data&&e.data.cer==='listo'){const f=$('#cer3d');if(f&&e.source===f.contentWindow)f.contentWindow.postMessage({cer:'zonas',z:ZACT,ya:1},'*')}});
 function cerrar(){document.body.classList.remove('en-ficha');document.title='Trastornos · Psyches AI';clearTimeout(demo)}
 function ruta(){let h=location.hash.replace(/^#\/?/,'');h=ALIAS[h]||h;if(h&&porId[h])abrir(h);else{const volver=document.body.classList.contains('en-ficha');cerrar();if(volver)scrollTo(0,0)}}
 
